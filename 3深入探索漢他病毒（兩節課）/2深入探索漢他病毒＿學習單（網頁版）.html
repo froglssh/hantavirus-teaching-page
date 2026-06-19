@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>深入探索漢他病毒：從鼠疫荒野到郵輪風暴</title>
+    <style>
+        :root {
+            --bg-page: #f4f6f9;
+            --bg-card: #ffffff;
+            --text-main: #1f2937;
+            --text-light: #4b5563;
+            --primary: #1e3a8a;
+            --accent: #2563eb;
+            --accent-soft: #dbeafe;
+            --border: #e5e7eb;
+            --warn: #b45309;
+            --warn-bg: #fff7ed;
+            --success: #047857;
+            --success-bg: #ecfdf5;
+            --font-stack: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+            --shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-stack);
+            background: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.75;
+            font-size: 18px;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #2563eb 100%);
+            color: #fff;
+            padding: 60px 20px 40px;
+            text-align: center;
+            border-radius: 0 0 24px 24px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+        header h1 { font-size: 2.4rem; font-weight: 700; margin-bottom: 12px; letter-spacing: 1px; }
+        header .subtitle { font-size: 1.15rem; opacity: 0.92; margin-bottom: 16px; }
+        header .meta { font-size: 0.95rem; opacity: 0.75; font-style: italic; }
+
+        /* Layout & Container */
+        .container { max-width: 880px; margin: 0 auto; padding: 0 20px 60px; }
+        
+        /* Navigation / TOC */
+        nav.toc {
+            background: var(--bg-card);
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            border: 1px solid var(--border);
+        }
+        nav.toc h2 { font-size: 1.3rem; color: var(--primary); margin-bottom: 15px; border-bottom: 2px solid var(--accent); display: inline-block; padding-bottom: 5px; }
+        nav.toc ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; padding-left: 0; }
+        nav.toc a { text-decoration: none; color: var(--text-main); padding: 10px 15px; border-radius: 8px; background: #f9fafb; border: 1px solid var(--border); display: block; transition: all 0.2s; font-weight: 500; }
+        nav.toc a:hover { background: var(--accent-soft); color: var(--primary); border-color: var(--accent); transform: translateY(-2px); }
+
+        /* Sections */
+        section {
+            background: var(--bg-card);
+            padding: 35px;
+            margin-bottom: 28px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+        section h2 { font-size: 1.8rem; color: var(--primary); margin-bottom: 24px; padding-bottom: 10px; border-bottom: 3px solid var(--accent-soft); }
+        section h3 { font-size: 1.4rem; color: var(--accent); margin: 30px 0 16px; font-weight: 600; }
+        p { margin-bottom: 16px; text-align: justify; }
+        ul, ol { margin: 16px 0 20px 24px; }
+        li { margin-bottom: 8px; }
+        strong { color: #111827; font-weight: 600; }
+        em { color: var(--text-light); }
+
+        /* Highlight Boxes */
+        .callout {
+            padding: 20px 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+            border-left: 5px solid var(--accent);
+            background: var(--accent-soft);
+        }
+        .callout.analogy { border-left-color: var(--warn); background: var(--warn-bg); }
+        .callout-title { display: block; font-weight: 700; font-size: 1.1rem; margin-bottom: 10px; color: var(--primary); }
+        .callout.analogy .callout-title { color: var(--warn); }
+
+        /* Table */
+        .table-wrapper { overflow-x: auto; margin: 24px 0; border-radius: 10px; border: 1px solid var(--border); }
+        table { width: 100%; border-collapse: collapse; background: var(--bg-card); }
+        th { background: var(--primary); color: #fff; padding: 14px 16px; text-align: left; font-weight: 600; }
+        td { padding: 14px 16px; border-bottom: 1px solid var(--border); color: var(--text-main); }
+        tr:last-child td { border-bottom: none; }
+        tr:nth-child(even) { background: #f8fafc; }
+        tr:hover td { background: var(--accent-soft); }
+
+        /* Questions & Discussion */
+        .q-box {
+            background: var(--success-bg);
+            border-left: 5px solid var(--success);
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+        .q-title { font-weight: 700; color: var(--success); font-size: 1.15rem; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+        .q-title::before { content: "💡"; font-size: 1.2rem; }
+        .hint { margin-top: 12px; font-size: 0.92rem; color: #5a6c7d; font-style: italic; background: rgba(255,255,255,0.6); padding: 10px; border-radius: 8px; }
+        
+        .disc-item { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px dashed var(--border); }
+        .disc-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .disc-tag { display: inline-block; background: var(--primary); color: #fff; padding: 4px 10px; border-radius: 20px; font-size: 0.85rem; margin-bottom: 8px; font-weight: 500; }
+
+        /* Footer */
+        footer { text-align: center; padding: 30px; color: var(--text-light); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 20px; }
+
+        /* Responsive & Projection */
+        @media (max-width: 768px) {
+            body { font-size: 16px; }
+            header h1 { font-size: 1.8rem; }
+            section { padding: 24px; }
+            nav.toc ul { grid-template-columns: 1fr; }
+            th, td { padding: 10px 12px; font-size: 0.9rem; }
+        }
+        @media print {
+            body { background: #fff; color: #000; font-size: 14pt; }
+            section { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; margin-bottom: 20px; padding: 20px; }
+            header { background: #eee; color: #222; padding: 30px 20px; }
+            nav.toc { display: none; }
+            .callout, .q-box { border: 2px solid #888; background: #fff !important; }
+            a { color: #000; text-decoration: none; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>深入探索漢他病毒：從鼠疫荒野到郵輪風暴</h1>
+    <div class="subtitle">時事生物教學補充｜洪迪亞斯號郵輪安地斯漢他病毒爆發事件完整解析</div>
+    <div class="meta">作者：臺北市立麗山高中生物科林獻升老師使用 Claude 整理生成</div>
+</header>
+
+<div class="container">
+    <nav class="toc">
+        <h2>📑 快速導覽</h2>
+        <ul>
+            <li><a href="#a">【素材 A】科普文章</a></li>
+            <li><a href="#b">【素材 B】深度思考五題</a></li>
+            <li><a href="#c">【素材 C】課本連結小組討論</a></li>
+        </ul>
+    </nav>
+
+    <!-- 素材 A -->
+    <section id="a">
+        <h2>【素材 A】科普文章</h2>
+        
+        <div class="callout analogy">
+            <span class="callout-title">🎬 開場：一場「借刀殺人」的分子陰謀</span>
+            <p>在你的高中生物課本中，免疫系統被描述為人體最精銳的「三道防線」——皮膜屏障如同城牆，吞噬細胞如同巡邏士兵，而 B細胞與 T細胞組成的特種部隊，則能針對特定敵人發動精準的殲滅行動。這套防禦系統在絕大多數情況下表現得忠誠而高效。然而，有一種極為狡猾的敵人，卻能精準地找到防禦系統的弱點，讓這群忠誠的士兵失控暴走，反過來「攻擊」人體自身的血管——這個敵人，就是<strong>漢他病毒（Hantavirus）</strong>。</p>
+            <p>2026年春天，一艘名為「洪迪亞斯號」（MV Hondius）的荷蘭籍豪華郵輪在跨大西洋航程中爆發了群聚感染，造成多人死亡，引發全球公共衛生警報。這起事件完美示範了現代傳染病最令人恐懼的面貌：一種來自南美洲荒野田鼠尿液中的病毒，如何透過<strong>氣溶膠（aerosol）</strong>在封閉的郵輪上人傳人，誘發一場宿主自己殺死自己的「<strong>免疫風暴（Cytokine Storm）</strong>」。</p>
+            <p>讓我們用一個核心比喻來理解整個故事：想像你的免疫系統是一間擁有先進武裝的消防站。正常情況下，消防員（免疫細胞）接到火警通報（病毒入侵），就會出動滅火（清除病原體）。但漢他病毒做了一件極為詭異的事——它入侵消防站的廣播系統（發炎信號通路），不斷廣播「大火！緊急！」，召集全部的消防車（免疫細胞與發炎介質）傾巢而出，卻沒有真正的大火可以撲滅。最終，這些出動的「消防車」反而撞毀了城市的水管（微血管），造成洪水（血漿滲漏）淹沒整個肺部，病人就溺斃在自己的體液之中。</p>
+        </div>
+
+        <h3>一、病毒基礎概念：什麼是病毒？</h3>
+        <p>在進入漢他病毒的故事之前，讓我們先回顧課本中病毒的核心概念。</p>
+        <p>病毒（Virus）是一種極度精簡的非細胞生命體，其結構簡單到令人驚訝：最基本的病毒僅由兩種成分組成——</p>
+        <ul>
+            <li><strong>核酸（Nucleic acid）</strong>：攜帶遺傳訊息，可以是去氧核糖核酸（DNA）或核糖核酸（RNA）。</li>
+            <li><strong>蛋白質外殼（Capsid）</strong>：由多個蛋白質次單元組成，負責保護核酸並協助病毒辨識與進入宿主細胞。</li>
+        </ul>
+        <p>許多感染動物的病毒（包含漢他病毒）還在蛋白質外殼外擁有一層額外的<strong>脂質包膜（Lipid envelope）</strong>，這層包膜衍生自宿主細胞膜，上面鑲嵌著特殊的<strong>醣蛋白（Glycoprotein）突刺</strong>——就像鑰匙一樣，用來辨識並開啟宿主細胞的「鎖」（受體）。</p>
+        <p>病毒本身無法進行獨立的代謝與複製，它完全依賴侵入宿主細胞後，劫持宿主的核糖體、酵素與原料，才能複製出大量子代病毒粒子。這種寄生關係，使得病毒成為生物學上最特殊、也最難以對付的感染源。</p>
+        <p>病毒依據核酸種類可分為兩大類：</p>
+        <ul>
+            <li><strong>DNA病毒</strong>：如天花病毒、人類乳突病毒（HPV）——遺傳物質為雙股或單股 DNA。</li>
+            <li><strong>RNA病毒</strong>：如流感病毒、新冠肺炎病毒（SARS-CoV-2）、漢他病毒——遺傳物質為 RNA，突變速率通常較 DNA病毒高，因為 RNA聚合酶缺乏校正能力。</li>
+        </ul>
+
+        <h3>二、病原體傳播途徑：病毒如何從老鼠身上跳到人類？</h3>
+        <p>病毒要從自然界傳播到人體，需要一條「傳染鏈」。在流行病學（Epidemiology）中，我們將這條鏈拆解為：<strong>儲蓄宿主（Reservoir host）→傳播途徑（Mode of transmission）→易感宿主（Susceptible host）</strong>。</p>
+        <p>漢他病毒的傳染鏈，在大多數情況下如下：</p>
+        <ol>
+            <li><strong>儲蓄宿主：野生齧齒類動物（老鼠）</strong><br>漢他病毒的天然儲蓄宿主是各種野生齧齒類（Rodents），包含老鼠、倉鼠等。病毒在鼠類體內建立的是一種無症狀的持續性感染（Asymptomatic persistent infection）——病毒大量在鼠類的腎臟與腺體中複製，卻不使宿主生病。被感染的鼠類會長期透過尿液、糞便與唾液持續將大量病毒排出體外，污染周遭環境。</li>
+            <li><strong>傳播途徑：氣溶膠吸入（最主要）</strong><br>當含有病毒的鼠類排泄物在乾燥後形成細小的粉末微粒，或人類在打掃廢棄空間時揚起這些沾染排泄物的塵埃，極微小的含毒微粒就會懸浮在空氣中形成氣溶膠。人類若不慎吸入這些氣溶膠，病毒便可穿越呼吸道黏膜進入血液循環，開始感染旅程。此外，直接接觸鼠類排泄物再觸碰眼睛、鼻子或口腔（接觸傳播），以及被感染齧齒類咬傷（直接接觸），也是可能的傳播途徑，但氣溶膠吸入仍是最主要的感染方式。</li>
+            <li><strong>高危情境</strong><br>當人類進行農業開墾、打掃久未使用的廢棄倉庫、在野外露營，或在鼠類活躍的原野地帶活動時，感染風險顯著提升。</li>
+        </ol>
+
+        <h3>三、漢他病毒的發現科學史：從朝鮮戰場到諾貝爾殿堂前的故事</h3>
+        <p>漢他病毒的發現史，是一段橫跨數十年的科學偵探故事。</p>
+        <p>1950至1953年間，韓戰期間，超過三千名聯合國士兵（主要是美軍）在朝鮮半島出現了一種神秘的嚴重疾病：高燒、出血、腎衰竭，致死率高達 5–10%。當時的醫學界稱之為「韓國出血熱」，卻無法找到病因。</p>
+        <p>直到 1978年，韓國科學家李鎬汪（Lee Ho-Wang）團隊才取得了突破性進展。他們從韓國漢灘江（Hantan River）流域捕獲的黑線姬鼠（Apodemus agrarius）體內，成功分離並培養出致病病毒，命名為<strong>漢灘病毒（Hantaan virus）</strong>——「漢他病毒」這個名稱，即源於此。這項發現不僅解開了韓戰之謎，更開啟了整個漢他病毒科學研究的大門。</p>
+        <p>1993年，美國西南部的納瓦霍保留地爆發了一場神秘的急性呼吸道疾病，多名年輕健康的原住民在數日內死於嚴重的肺水腫。美國疾病管制與預防中心（CDC）緊急介入調查，最終在鹿鼠（Peromyscus maniculatus）體內找到了一種從未被記錄的新型漢他病毒，命名為<strong>辛諾柏病毒（Sin Nombre virus）</strong>，其引發的疾病稱為<strong>漢他病毒肺症候群（Hantavirus Pulmonary Syndrome, HPS）</strong>，致死率高達 40–50%。</p>
+        <p>此後，科學家陸續在全球各地發現了超過 50 種漢他病毒，它們各自與特定的齧齒類宿主形成緊密的共同演化關係。</p>
+
+        <h3>四、漢他病毒的構造、傳染途徑與感染方式</h3>
+        <p><strong>結構特徵</strong><br>漢他病毒屬於布尼亞病毒綱（Bunyaviricetes）、正漢他病毒屬（Orthohantavirus），是一種具有脂質包膜的球狀病毒，直徑約 80–160奈米。</p>
+        <p>其遺傳物質為單股負鏈 RNA（-ssRNA），基因體採用獨特的「三分體」（Tripartite）結構，由三個獨立的 RNA片段組成：</p>
+        
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>片段</th>
+                        <th>名稱</th>
+                        <th>編碼蛋白質</th>
+                        <th>主要功能</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>S片段</td>
+                        <td>Small</td>
+                        <td>核蛋白（N protein）、NSs</td>
+                        <td>包覆並保護 RNA；NSs蛋白可抑制干擾素生成，協助病毒逃避先天免疫</td>
+                    </tr>
+                    <tr>
+                        <td>M片段</td>
+                        <td>Medium</td>
+                        <td>醣蛋白前驅物（GPC→Gn、Gc）</td>
+                        <td>Gn負責辨識宿主細胞受體；Gc具有融合胜肽，介導病毒包膜與內體膜融合</td>
+                    </tr>
+                    <tr>
+                        <td>L片段</td>
+                        <td>Large</td>
+                        <td>RNA依賴性 RNA聚合酶（RdRp）</td>
+                        <td>病毒基因體的複製引擎；因人體細胞無法複製負鏈 RNA，病毒必須自帶此酵素</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p>這裡有一個值得注意的重點：漢他病毒的 S片段編碼的 <strong>NSs蛋白</strong>，能夠抑制宿主細胞內干擾素（Interferon, IFN）的生成路徑。干擾素是人體先天免疫系統中最重要的抗病毒「警報蛋白」之一，正常情況下，細胞感受到病毒 RNA的存在後，會立即分泌干擾素，通知周圍細胞進入戒備狀態。漢他病毒透過關閉這個「警報系統」，在感染初期成功隱匿自己，讓免疫系統來不及即時反應。</p>
+        
+        <p><strong>進入細胞的步驟</strong><br>漢他病毒如何進入人體細胞？整個過程分為以下步驟：</p>
+        <ol>
+            <li><strong>受體辨識</strong>：病毒包膜上的 Gn醣蛋白辨識並結合宿主微血管內皮細胞（Microvascular endothelial cells）表面的<strong>αvβ3整合素（Integrin）</strong>受體——整合素是人體細胞膜上一種通常負責調節細胞黏附的蛋白質複合體。</li>
+            <li><strong>內吞作用（Endocytosis）</strong>：病毒與受體結合後，細胞膜向內凹陷，形成包裹病毒的<strong>內體（Endosome）</strong>囊泡，將整個病毒粒子吞入細胞質。</li>
+            <li><strong>酸性環境觸發膜融合</strong>：內體在細胞內逐漸酸化（pH值降低）。這種酸性環境是「生化開關」，觸發 Gc醣蛋白的構型改變，暴露出隱藏的融合胜肽（Fusion peptide），插入內體膜，使病毒包膜與內體膜發生物理融合。</li>
+            <li><strong>基因體釋放</strong>：融合後，病毒的核醣核蛋白複合體（含有三個 RNA片段）被釋放至細胞質中，開始複製週期。</li>
+        </ol>
+
+        <h3>五、漢他病毒對人體的影響：分為舊世界與新世界</h3>
+        <p>科學家依據地理分佈與臨床表現，將漢他病毒分為兩大類：</p>
+        <ul>
+            <li><strong>舊世界漢他病毒（主要在歐洲與亞洲）</strong><br>以漢灘病毒（Hantaan virus）、普馬拉病毒（Puumala virus）等為代表。主要侵犯腎臟與微血管，引發腎症候性出血熱（Hemorrhagic Fever with Renal Syndrome, HFRS），症狀包含發燒、出血點、蛋白尿與急性腎衰竭。全球每年約有 15–20萬病例，致死率約 1–15%。</li>
+            <li><strong>新世界漢他病毒（主要在南北美洲）</strong><br>以辛諾柏病毒（Sin Nombre virus）與安地斯病毒（Andes orthohantavirus, ANDV）為代表。主要侵犯肺部微血管內皮細胞，引發漢他病毒肺症候群（HPS）。HPS的病程分為四個階段：
+                <ul>
+                    <li><strong>潛伏期（4–42天）</strong>：無症狀，但已具感染性。中位數約 18天。</li>
+                    <li><strong>前驅期（3–6天）</strong>：發燒、嚴重肌肉痠痛、頭痛、噁心、腹痛——症狀非特異性，極易誤判為流感。</li>
+                    <li><strong>心肺期（24–48小時）</strong>：病情急轉直下，出現嚴重乾咳、呼吸困難、低血壓、非心因性肺水腫。這是致命階段，死亡多發生於此期，致死率高達 40–50%。</li>
+                    <li><strong>恢復期（數週至數月）</strong>：若度過心肺期，肺部液體逐漸排出，功能緩慢恢復。</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>六、免疫風暴：人體自殺的分子機制</h3>
+        <p>漢他病毒引起 HPS 的致死機制，存在一個令人震驚的「病理學弔詭」：即使在患者瀕死的最嚴重階段，肺部微血管內皮細胞在顯微鏡下竟然形態上保持相對完整——<strong>病毒並未直接殺死這些細胞！</strong></p>
+        <p>真正的殺手是宿主自己的免疫系統失控——即<strong>免疫風暴（Cytokine Storm）</strong>，其分子機制如下：</p>
+        <ol>
+            <li><strong>第一步：免疫系統偵測到病毒 RNA（病原體相關分子模式，PAMPs）</strong><br>肺泡巨噬細胞（Macrophages）偵測到大量病毒 RNA後，先天免疫通路被強烈活化，立即分泌大量促發炎細胞激素（Pro-inflammatory cytokines）：
+                <ul>
+                    <li>腫瘤壞死因子-α（TNF-α）</li>
+                    <li>介白素-1β（IL-1β）</li>
+                    <li>介白素-6（IL-6）</li>
+                </ul>
+            </li>
+            <li><strong>第二步：正回饋迴路使免疫反應失控</strong><br>這些細胞激素進一步刺激更多的免疫細胞（嗜中性白血球、活化的 T細胞）向肺部聚集，釋放更多的發炎介質，形成不斷放大的正回饋迴路（Positive feedback loop）。</li>
+            <li><strong>第三步：VEGF摧毀微血管屏障</strong><br>在大量被活化的免疫細胞浸泡下，肺部微血管內皮細胞被迫大量分泌血管內皮生長因子（VEGF）。VEGF正常情況下調節血管生成與修復，但此時過量的 VEGF與其受體 VEGF-R2結合後，卻引發了一連串破壞性事件：
+                <ul>
+                    <li>VEGF-R2活化 →與維持內皮細胞緊密連接的<strong>血管內皮鈣黏蛋白（VE-cadherin）</strong>發生解離</li>
+                    <li>VE-cadherin被標記上泛素（Ubiquitination）→送入蛋白酶體（Proteasome）降解</li>
+                    <li>相鄰內皮細胞之間的緊密連接崩潰 →<strong>微觀裂隙（Interendothelial gaps）</strong>形成</li>
+                </ul>
+            </li>
+            <li><strong>第四步：血漿海嘯淹沒肺泡</strong><br>微血管屏障崩潰後，富含蛋白質的血漿如海嘯般穿過裂隙，大量滲漏至肺泡與肺間質，造成非心因性肺水腫（Non-cardiogenic pulmonary edema），患者最終因缺氧而死亡。</li>
+        </ol>
+
+        <h3>七、追蹤第 0號病患：流行病學的偵探工作</h3>
+        <p>2026年的洪迪亞斯號事件中，流行病學家首先面臨的謎題是：病毒從哪裡來的？</p>
+        <p>「<strong>指標病例（Index Case）</strong>」的概念，在傳染病學中等同於找到「第 0號病患（Patient Zero）」——即群聚感染中最早的感染源頭。追蹤 Patient Zero 的意義在於：</p>
+        <ul>
+            <li>確認病原體的類型與毒性</li>
+            <li>找出感染源（動物、環境、人）</li>
+            <li>重建傳播鏈，識別所有暴露者</li>
+            <li>預防二次傳播</li>
+        </ul>
+        <p>在洪迪亞斯號事件中，由於郵輪上找不到任何齧齒類動物活動的跡象，且基因定序確認致病原為安地斯病毒（ANDV），流行病學家推斷：指標病例是某位乘客在阿根廷或智利等安地斯病毒的地方性流行區旅遊時，吸入受污染的氣溶膠而被原發性感染，再於潛伏期中登上郵輪，在封閉環境中發生了人傳人的次級傳播。</p>
+        <div class="callout">
+            <span class="callout-title">🌍 關鍵事實</span>
+            <p>安地斯病毒是全球已知唯一被確認可「<strong>人傳人</strong>」的漢他病毒。其人際傳播途徑主要依賴長時間近距離密切接觸，透過感染者呼吸、說話、咳嗽時所產生的飛沫或氣溶膠傳播，有別於其他漢他病毒需透過鼠類排泄物傳染。</p>
+        </div>
+
+        <h3>八、防疫隔離措施與治療現況</h3>
+        <p><strong>為什麼是 42天隔離？</strong><br>安地斯病毒 HPS的潛伏期可從 4天至 42天不等（中位數 18天）。根據傳染病動力學，隔離觀察期需涵蓋最長可能的潛伏期，才能確保所有晚發型感染者都能被及時識別。各國因此一致採取 42天的嚴格健康監測標準。</p>
+        <p><strong>治療現況（截至 2026年）：無特效藥，仰賴支持性療法</strong><br>目前全球尚無經核准的 HPS特效抗病毒藥物或預防性疫苗。臨床治療完全依賴：</p>
+        <ul>
+            <li>謹慎的靜脈輸液管理：防止加劇肺水腫，同時維持血壓</li>
+            <li>高濃度氧氣與機械通氣：協助呼吸</li>
+            <li>葉克膜（體外膜氧合，ECMO）：對最重症患者，ECMO是目前唯一被證實能顯著提升存活率的醫療介入，若早期使用，存活率可提升至 80%</li>
+        </ul>
+        <p>廣效性抗病毒藥物<strong>立巴韋林（Ribavirin）</strong>雖在體外細胞實驗中顯示對安地斯病毒有效，但在臨床試驗中完全無法壓制免疫風暴中 TNF-α誘發的 IL-6惡性釋放，因此對 HPS重症患者的死亡率無顯著改善。</p>
+        <p><strong>未來展望：標靶宿主反應療法</strong><br>基於對 VEGF/VE-cadherin 路徑的深入理解，未來最有希望的治療策略包含：</p>
+        <ul>
+            <li>VEGF-R2中和抗體：阻斷 VE-cadherin降解，維持微血管屏障完整</li>
+            <li>RhoA激酶抑制劑（法舒地爾，Fasudil）：穩定內皮細胞骨架，防止細胞收縮形成裂隙</li>
+            <li>AI驅動的表型藥物篩選：透過人工智慧快速篩選能逆轉血管滲漏表型的現有藥物</li>
+        </ul>
+        <div class="callout">
+            <span class="callout-title">📜 總結：「單一健康」理念的最後警鐘</span>
+            <p>洪迪亞斯號事件向我們展示了一個殘酷的現實：病毒學、生態學、免疫學與流行病學，從來不是互不相干的學科。一隻棲息在巴塔哥尼亞荒野中的小小齧齒類動物，可以透過氣溶膠、封閉的郵輪空調、跨洲航班，在幾週之內將一種致死率 40%的病毒送達荷蘭、英國、德國與美國。漢他病毒讓我們深刻理解：保護野生動物棲地、建立全球病原體監測網路，以及深入理解病毒如何「借刀殺人」，是 21世紀最迫切的生命科學任務。</p>
+        </div>
+    </section>
+
+    <!-- 素材 B -->
+    <section id="b">
+        <h2>【素材 B】深度思考五題</h2>
+        
+        <div class="q-box">
+            <div class="q-title">1. 類比與思辨</div>
+            <p>文章中用「失控消防車撞毀水管」來比喻免疫風暴。請你嘗試設計一個全新的比喻，來解釋「病毒並未直接殺死細胞，卻導致宿主死亡」這個病理學弔詭。你的比喻中，必須能分別對應：①病毒、②免疫細胞（巨噬細胞/T細胞）、③VEGF/VE-cadherin路徑、④肺部微血管屏障崩潰。</p>
+            <div class="hint">（提示：可以從「網路駭客」「音樂廳廣播」「水壩工程師」等角度出發，思考「間接傷害」的機制）</div>
+        </div>
+
+        <div class="q-box">
+            <div class="q-title">2. 科學的本質</div>
+            <p>1950年代韓戰士兵大規模感染的「韓國出血熱」，直到 1978年才找到病原體；1993年美國西南部的 HPS 疫情，CDC 則在幾週內就鑑定出新型病毒。請分析：是什麼樣的科學技術突破（可思考 PCR 技術、基因定序、電子顯微鏡等），使得 1993 年的病因鑑定速度如此大幅提升？這個例子反映了科學進展的什麼規律？</p>
+            <div class="hint">（提示：思考「工具的進步」如何改變科學研究的速度，以及「站在巨人肩膀上」的累積效應）</div>
+        </div>
+
+        <div class="q-box">
+            <div class="q-title">3. 技術與倫理</div>
+            <p>安地斯病毒目前仍無疫苗。若科學家希望研發疫苗，最常見的方式是在動物實驗中建立感染模型——而目前敘利亞倉鼠（Syrian hamster）是唯一能完美模擬人類 HPS病程的動物模型。請從以下兩個角度探討此研究的倫理面向：①使用動物實驗的必要性與限制；②若某生技公司聲稱已開發出 HPS疫苗，但僅在倉鼠實驗中有效，是否應該在人體緊急試驗？</p>
+            <div class="hint">（提示：思考「緊急授權使用」的倫理標準，以及 COVID-19疫苗快速研發的前例）</div>
+        </div>
+
+        <div class="q-box">
+            <div class="q-title">4. 知識的連結</div>
+            <p>漢他病毒的 M片段編碼的 Gc醣蛋白，其功能高度依賴內體（Endosome）酸化後的構型改變才能發揮融合作用。請查找資料，比較漢他病毒的「pH依賴性膜融合」與流感病毒的血球凝集素（Hemagglutinin, HA）在細胞進入機制上的異同，比較維度至少包含：①受體類型、②是否需要酸性環境、③融合發生的位置。</p>
+            <div class="hint">（提示：可搜尋「流感病毒 HA蛋白酸鹼值構型改變」「Hantavirus Gc fusion mechanism」等關鍵詞）</div>
+        </div>
+
+        <div class="q-box">
+            <div class="q-title">5. 創新的挑戰</div>
+            <p>假設你是一位獲得充足研究經費的生技公司研發主管，你得知漢他病毒的 NSs蛋白可以抑制宿主的干擾素生成，導致病毒在感染初期成功「隱身」。請提出一個基於此知識點的創新藥物設計方向，說明：①你要針對什麼分子靶點？②預期的作用機制是什麼？③可能的副作用或技術挑戰是什麼？</p>
+            <div class="hint">（提示：干擾素路徑的核心分子 IRF3、STING、RIG-I等都可能是潛在靶點；也可以考慮「反向策略」——直接補充人工合成干擾素的可行性）</div>
+        </div>
+    </section>
+
+    <!-- 素材 C -->
+    <section id="c">
+        <h2>【素材 C】課本連結小組討論</h2>
+        
+        <div class="disc-item">
+            <span class="disc-tag">連結概念</span> 人體的三道防禦——先天性免疫與後天性免疫（選修生物 III第 5章防禦）
+            <p>漢他病毒的 NSs蛋白能抑制干擾素的生成。干擾素屬於先天性免疫（非專一性防禦）的重要組成。請討論：<strong>若先天免疫的「早期預警」失效，後天免疫（細胞媒介免疫與體液免疫）是否能彌補這個缺口？為什麼漢他病毒感染中，即使 T細胞被大量活化，反而加劇了疾病嚴重程度？</strong></p>
+        </div>
+
+        <div class="disc-item">
+            <span class="disc-tag">連結概念</span> 細胞的構造與功能——內吞作用與囊泡運輸（選修生物 I第 1章細胞）
+            <p>漢他病毒透過「網格蛋白介導的內吞作用（Clathrin-mediated endocytosis）」進入細胞，形成內體（Endosome）囊泡，並在內體酸化後釋放基因體。請比較此進入方式與課本中「胞吞（phagocytosis）」及「胞飲（pinocytosis）」的異同。<strong>內體酸化的過程，在細胞的正常生理功能（如溶體分解）中是否也扮演類似角色？</strong></p>
+        </div>
+
+        <div class="disc-item">
+            <span class="disc-tag">連結概念</span> 傳染病防治與公共衛生——人畜共通傳染病與 One Health理念（生命科學領域素養）
+            <p>漢他病毒從野生齧齒類「溢出」到人類的途徑，與近年來 COVID-19（蝙蝠→中間宿主→人類）、伊波拉（蝙蝠→非人類靈長類→人類）的傳播模式有相似之處。請小組討論：<strong>「單一健康（One Health）」的理念是什麼？若要降低下一次人畜共通傳染病（Zoonotic disease）大流行的風險，從生態保育、野生動物監測、人類行為改變三個層面，各應採取什麼措施？</strong></p>
+        </div>
+    </section>
+
+    <footer>
+        <p>📚 本學習單由臺北市立麗山高中生物科林獻升老師授課使用｜整理與生成輔助：Claude<br>
+        © 2026 教學用途開放分享，請尊重智慧財產權並註明出處。</p>
+    </footer>
+</div>
+
+</body>
+</html>

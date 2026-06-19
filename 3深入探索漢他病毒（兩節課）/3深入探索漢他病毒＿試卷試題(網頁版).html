@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>深入探索漢他病毒：試卷試題</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --error: #b91c1c;
+      --error-bg: #fee2e2;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --text-light: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 6px 12px -4px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.04);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 18px;
+      padding: 24px;
+    }
+    header {
+      text-align: center;
+      padding: 40px 20px 30px;
+      max-width: 900px;
+      margin: 0 auto 40px;
+      border-bottom: 3px solid var(--primary);
+    }
+    h1 { font-size: 2.4rem; color: #0b1120; margin-bottom: 12px; font-weight: 800; }
+    .subtitle { font-size: 1.15rem; color: var(--text-light); margin-bottom: 10px; }
+    .meta { font-size: 0.95rem; color: #64748b; }
+    main { max-width: 900px; margin: 0 auto; }
+    section { margin-bottom: 50px; }
+    .part-title {
+      font-size: 1.7rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 10px;
+      margin-bottom: 24px;
+      font-weight: 700;
+    }
+    .question-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px;
+      margin-bottom: 28px;
+      border-left: 6px solid var(--primary);
+      transition: transform 0.2s ease;
+    }
+    .q-header { font-weight: 700; margin-bottom: 14px; font-size: 1.08rem; }
+    .options { display: flex; flex-direction: column; gap: 10px; margin: 14px 0 18px; }
+    .option-label {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 14px 16px; background: #f1f5f9; border-radius: 10px;
+      cursor: pointer; transition: all 0.2s; border: 2px solid transparent;
+      line-height: 1.6;
+    }
+    .option-label:hover { background: #e2e8f0; }
+    .option-label input { margin-top: 4px; transform: scale(1.2); flex-shrink: 0; }
+    .option-label.selected { border-color: var(--primary); background: #dbeafe; }
+    .btn-check, .show-answer-btn {
+      border: none; padding: 12px 20px; border-radius: 8px;
+      cursor: pointer; font-size: 1rem; font-weight: 600; transition: 0.2s;
+    }
+    .btn-check { background: var(--primary); color: white; }
+    .btn-check:hover:not(:disabled) { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-check:disabled { background: #94a3b8; cursor: not-allowed; transform: none; }
+    .show-answer-btn { background: #475569; color: white; margin-top: 12px; }
+    .show-answer-btn:hover { background: #334155; }
+    .feedback {
+      margin-top: 16px; padding: 16px; border-radius: 8px;
+      display: none; font-weight: 600; font-size: 1.05rem;
+    }
+    .feedback.correct { background: var(--success-bg); color: var(--success); border: 1px solid #86efac; }
+    .feedback.incorrect { background: var(--error-bg); color: var(--error); border: 1px solid #fca5a5; }
+    .explanation {
+      margin-top: 12px; padding: 18px; background: #f0f9ff;
+      border-radius: 8px; border-left: 5px solid #0ea5e9;
+      display: none; line-height: 1.8; color: #1e293b; font-size: 0.98rem;
+      white-space: pre-wrap;
+    }
+    .short-input {
+      width: 100%; padding: 12px; border: 2px solid var(--border); border-radius: 8px;
+      font-size: 1rem; min-height: 100px; margin: 12px 0; font-family: inherit;
+    }
+    .rubric-box {
+      margin-top: 14px; padding: 16px; background: #fefce8; border: 1px solid #fde047;
+      border-radius: 8px; display: none; line-height: 1.7; font-size: 0.98rem;
+      white-space: pre-wrap;
+    }
+    .correct-opt { border-color: var(--success) !important; background: var(--success-bg) !important; }
+    .wrong-opt { border-color: var(--error) !important; background: var(--error-bg) !important; }
+    @media (max-width: 768px) {
+      body { font-size: 16px; padding: 16px; }
+      h1 { font-size: 1.9rem; }
+      .part-title { font-size: 1.45rem; }
+      .question-card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>深入探索漢他病毒：從鼠疫荒野到郵輪風暴</h1>
+  <div class="subtitle">時事生物教學補充｜洪迪亞斯號郵輪安地斯漢他病毒爆發事件完整解析</div>
+  <div class="meta">作者：臺北市立麗山高中生物科林獻升老師 ｜ 使用 AI 整理生成｜教學簡報與學習評量</div>
+</header>
+
+<main>
+  <!-- 第一部分 -->
+  <section id="part1">
+    <h2 class="part-title">第一部分：單選題（每題 3 分，共 15 題，45 分）</h2>
+    <div id="p1-container"></div>
+  </section>
+
+  <!-- 第二部分 -->
+  <section id="part2">
+    <h2 class="part-title">第二部分：多選題（每題 4 分，共 10 題，40 分）</h2>
+    <div id="p2-container"></div>
+  </section>
+
+  <!-- 第三部分 -->
+  <section id="part3">
+    <h2 class="part-title">第三部分：閱讀素養與圖表判讀題組</h2>
+    <div id="p3-container"></div>
+  </section>
+</main>
+
+<script>
+  const questions = [
+    // 第一部分：單選
+    { id: 'q1', type: 'single', part: 'p1', q: '下列有關漢他病毒基本結構與分類的敘述，何者正確？', opts: ['(A) 漢他病毒的遺傳物質為雙股 DNA ，外有蛋白質外殼包覆', '(B) 漢他病毒屬於「舊世界」病毒株，主要引發腎症候性出血熱（ HFRS ）', '(C) 漢他病毒的基因體由三個獨立的 RNA 片段組成，分別稱為 S 、 M 、 L 片段', '(D) 漢他病毒可在宿主細胞外進行自主代謝與 RNA 複製', '(E) 漢他病毒的 L 片段主要編碼負責辨識宿主細胞受體的醣蛋白'], ans: 'C', expl: '■ 詳解：漢他病毒的基因體確實由 S 、 M 、 L 三個獨立的 RNA 片段組成，為「三分體」結構。\n(A) 錯誤：遺傳物質為「單股負鏈 RNA 」，非 DNA 。\n(B) 錯誤：引發 HFRS 的是舊世界病毒；安地斯病毒屬新世界，引發 HPS 。\n(D) 錯誤：病毒無法在細胞外自主代謝。\n(E) 錯誤： L 片段編碼 RdRp ；醣蛋白由 M 片段編碼。' },
+    { id: 'q2', type: 'single', part: 'p1', q: '關於漢他病毒進入宿主細胞的機制，下列敘述何者最正確？', opts: ['(A) 漢他病毒的 Gn 醣蛋白直接溶解細胞膜，使病毒基因體直接進入細胞質', '(B) 漢他病毒主要利用宿主細胞表面的 ACE2 受體作為進入宿主細胞的首要受體', '(C) 漢他病毒進入細胞後， Gc 醣蛋白在中性 pH 環境下即可觸發膜融合', '(D) 漢他病毒透過 Gn 醣蛋白結合宿主細胞的整合素受體，再經內吞作用形成內體，最終在酸性環境中由 Gc 醣蛋白介導膜融合，釋放基因體', '(E) 漢他病毒的基因體在內體中直接進行複製，不需要釋放至細胞質'], ans: 'D', expl: '■ 詳解：完整過程： Gn 辨識 αvβ3 整合素 → 內吞作用 → 內體形成 → 內體酸化 → Gc 構型改變介導膜融合 → 基因體釋放至細胞質。\n(A) 錯誤：非直接溶解細胞膜。\n(B) 錯誤： ACE2 是新冠病毒受體；漢他病毒用整合素。\n(C) 錯誤：需「酸性」環境觸發融合。\n(E) 錯誤：複製發生在細胞質。' },
+    { id: 'q3', type: 'single', part: 'p1', q: '1978 年韓國科學家李鎬汪從黑線姬鼠體內成功分離出的病毒，被命名為「漢灘病毒」。此病毒與 1993 年在美國西南部發現的「辛諾柏病毒」最主要的臨床差異為何？', opts: ['(A) 漢灘病毒主要以直接接觸傳播，辛諾柏病毒主要以氣溶膠吸入傳播', '(B) 漢灘病毒主要引發腎症候性出血熱，辛諾柏病毒主要引發漢他病毒肺症候群', '(C) 漢灘病毒具有人傳人能力，辛諾柏病毒無法人傳人', '(D) 漢灘病毒屬於新世界病毒，辛諾柏病毒屬於舊世界病毒', '(E) 漢灘病毒的儲蓄宿主是蝙蝠，辛諾柏病毒的儲蓄宿主是老鼠'], ans: 'B', expl: '■ 詳解：漢灘病毒（舊世界）侵犯腎臟引發 HFRS ；辛諾柏病毒（新世界）侵犯肺部微血管引發 HPS 。\n(A) 錯誤：傳播途徑相同（氣溶膠）。\n(C) 錯誤：人傳人為安地斯病毒特性。\n(D) 錯誤：分類相反。\n(E) 錯誤：儲蓄宿主均為齧齒類。' },
+    { id: 'q4', type: 'single', part: 'p1', q: '在漢他病毒肺症候群（ HPS ）的致病機轉中，「血管內皮鈣黏蛋白（ VE-cadherin ）」扮演的角色為何？', opts: ['(A) VE-cadherin 是病毒進入內皮細胞的主要受體', '(B) VE-cadherin 負責活化巨噬細胞，促進免疫風暴的發展', '(C) VE-cadherin 是維持相鄰內皮細胞間緊密連接的關鍵蛋白；其被 VEGF 信號路徑誘導降解後，微血管屏障崩潰，血漿大量滲漏至肺泡', '(D) VE-cadherin 是一種促發炎細胞激素，可直接活化 T 細胞', '(E) VE-cadherin 的過度表現會導致肺部纖維化，是 HPS 後遺症的主因'], ans: 'C', expl: '■ 詳解： VE-cadherin 是維持黏附連接的關鍵骨架蛋白。 VEGF 與其受體結合後誘導 VE-cadherin 磷酸化並被泛素-蛋白酶體降解，導致屏障崩潰。\n(A) 錯誤：受體為整合素。\n(B)(D) 錯誤：非免疫細胞活化因子。\n(E) 錯誤：降解造成急性肺水腫，非纖維化。' },
+    { id: 'q5', type: 'single', part: 'p1', q: '2026 年洪迪亞斯號郵輪爆發的漢他病毒疫情中，各國採取「 42 天隔離觀察期」，其設計依據最主要是？', opts: ['(A) 安地斯病毒的複製週期約為 42 天，在宿主體內完成一次複製後才具感染力', '(B) 國際衛生條例（ IHR ）規定所有傳染病一律採用 42 天隔離期', '(C) 安地斯病毒引發 HPS 的最長潛伏期可達 42 天；隔離期須涵蓋最長潛伏期，以確保晚發型感染者能被及時識別', '(D) 現有抗病毒藥物立巴韋林的療程為 42 天', '(E) 郵輪上乘客接觸病毒的時間窗口為 42 天'], ans: 'C', expl: '■ 詳解：隔離期設計原則為涵蓋「最長潛伏期」，安地斯病毒最長潛伏期為 42 天。\n(A) 錯誤：42天為潛伏期上限，非複製週期。\n(B) 錯誤： IHR 依病原體設定。\n(D)(E) 錯誤：與藥物療程或接觸窗口無關。' },
+    { id: 'q6', type: 'single', part: 'p1', q: '下列關於漢他病毒「免疫風暴」的病理學描述，何者最為精確？', opts: ['(A) 免疫風暴是指病毒直接大量破壞肺部微血管內皮細胞，使微血管屏障瓦解', '(B) 免疫風暴中，巨噬細胞分泌的 TNF-α 、 IL-6 等細胞激素過度累積，透過正回饋迴路持續放大發炎反應，最終透過 VEGF 路徑造成微血管滲漏', '(C) 免疫風暴是指 B 細胞大量產生抗體，凝集病毒後引發補體過度活化', '(D) 免疫風暴主要由胞毒 T 細胞過度殺傷受感染的內皮細胞所引發', '(E) 免疫風暴是因病毒抑制了所有免疫反應，導致感染失控擴散的狀態'], ans: 'B', expl: '■ 詳解：免疫風暴核心為促發炎細胞激素（ TNF-α, IL-6 等）正回饋放大，最終 VEGF 誘導 VE-cadherin 降解造成滲漏。\n(A) 錯誤：此為病理弔詭，內皮細胞外觀相對完整。\n(C)(D) 錯誤：非 B 細胞抗體或 Tc 殺傷為主。\n(E) 錯誤：免疫風暴是「過度」活化，非抑制。' },
+    { id: 'q7', type: 'single', part: 'p1', q: '漢他病毒的天然儲蓄宿主感染漢他病毒後的典型反應為何？', opts: ['(A) 宿主會因大量病毒複製而出現急性出血熱症狀，死亡率極高', '(B) 宿主會在感染後數日內產生足夠的抗體清除病毒，完全康復', '(C) 病毒在宿主體內建立無症狀的持續性感染，宿主不發病但持續透過排泄物排出病毒', '(D) 宿主的免疫系統也會出現免疫風暴，但因鼠類微血管結構不同而不致死', '(E) 宿主感染後自然產生終生免疫，不再具有傳播能力'], ans: 'C', expl: '■ 詳解：齧齒類宿主建立無症狀持續性感染，不發病但持續排病毒。\n(A)(B)(D)(E) 錯誤：宿主不發病、不清除病毒、無免疫風暴、持續具傳播力。' },
+    { id: 'q8', type: 'single', part: 'p1', q: '關於漢他病毒的 NSs 蛋白，下列描述何者正確？', opts: ['(A) NSs 蛋白的功能是促進宿主細胞大量分泌干擾素，加速免疫清除', '(B) NSs 蛋白是病毒複製所需的 RNA 聚合酶（ RdRp ）', '(C) NSs 蛋白負責辨識並結合宿主細胞受體，協助病毒進入細胞', '(D) NSs 蛋白能抑制宿主細胞的干擾素生成路徑，使病毒在感染初期逃避先天免疫偵測', '(E) NSs 蛋白是構成病毒核蛋白外殼的主要結構蛋白'], ans: 'D', expl: '■ 詳解： NSs 抑制宿主干擾素生成，協助逃避先天免疫。\n(A) 錯誤：作用相反。\n(B) 錯誤： RdRp 由 L 片段編碼。\n(C) 錯誤：受體辨識為 M 片段 Gn 蛋白。\n(E) 錯誤：核蛋白為 N protein 。' },
+    { id: 'q9', type: 'single', part: 'p1', q: '「指標病例」在流行病學調查中的主要意義為何？', opts: ['(A) 指感染最多人的「超級傳播者」', '(B) 指病情最為嚴重、被確認為疫情代表性案例的病患', '(C) 指在群聚感染中最早的感染源頭，其確認有助於重建傳播鏈、識別暴露者並切斷後續傳播', '(D) 指第一個完全康復的病患，其抗體可用於研發血清療法', '(E) 指使用最多醫療資源的住院病患，為醫療院所的優先關注對象'], ans: 'C', expl: '■ 詳解：指標病例為群聚最早感染源，用於重建傳播鏈、識別暴露者。\n(A) 錯誤：超級傳播者≠最早病例。\n(B)(D)(E) 錯誤：定義不符。' },
+    { id: 'q10', type: 'single', part: 'p1', q: '在 HPS 的臨床病程中，下列哪個階段的致死率最高、最需要密切的加護病房監測？', opts: ['(A) 潛伏期', '(B) 前驅期', '(C) 心肺期', '(D) 利尿期', '(E) 恢復期'], ans: 'C', expl: '■ 詳解：心肺期病情在 24-48 小時內急速惡化至肺水腫、缺氧性休克，致死率最高。\n(A)(B)(D)(E) 錯誤：非致死高峰期。' },
+    { id: 'q11', type: 'single', part: 'p1', q: '下列關於「舊世界漢他病毒」與「新世界漢他病毒」的比較，何者正確？', opts: ['(A) 兩類病毒均主要攻擊腎臟微血管內皮細胞，引發腎症候性出血熱', '(B) 兩類病毒的主要傳播途徑均是被感染的齧齒類動物直接咬傷', '(C) 舊世界病毒引發 HFRS ，主要流行於歐亞大陸；新世界病毒引發 HPS ，主要流行於美洲，致死率更高', '(D) 新世界病毒的儲蓄宿主是蝙蝠，舊世界病毒的儲蓄宿主是老鼠', '(E) 只有新世界漢他病毒具有脂質包膜，舊世界病毒無脂質包膜'], ans: 'C', expl: '■ 詳解：舊世界→ HFRS (歐亞, 1-15%致死)；新世界→ HPS (美洲, 40-50%致死)。\n(A) 錯誤：新世界攻擊肺部。\n(B) 錯誤：主要為氣溶膠。\n(D) 錯誤：均為齧齒類。\n(E) 錯誤：均有包膜。' },
+    { id: 'q12', type: 'single', part: 'p1', q: '安地斯病毒在漢他病毒中最特殊的流行病學特徵為何？', opts: ['(A) 它是所有漢他病毒中致死率最低的', '(B) 它是目前全球唯一被確認具有人傳人能力的漢他病毒', '(C) 它的潛伏期固定為 7 天，比其他漢他病毒短', '(D) 它主要透過食物與飲水傳播，而非氣溶膠', '(E) 它是唯一能感染除齧齒類以外，也能在蝙蝠體內複製的漢他病毒'], ans: 'B', expl: '■ 詳解：安地斯病毒為唯一確認具人傳人能力的漢他病毒。\n(A) 錯誤：致死率極高。\n(C) 錯誤：潛伏期 4-42 天。\n(D) 錯誤：主要為氣溶膠。\n(E) 錯誤：無充分證據。' },
+    { id: 'q13', type: 'single', part: 'p1', q: '廣效性抗病毒藥物立巴韋林在 HPS 臨床治療中被證實無法降低死亡率，最主要的原因為何？', opts: ['(A) 立巴韋林無法在人體腸胃道被吸收，口服後生物利用率為零', '(B) 安地斯病毒的 RdRp 已演化出對立巴韋林的抗藥性突變', '(C) 立巴韋林雖能抑制病毒複製，但無法關閉已引爆的免疫風暴，因此在心肺期對死亡率無顯著改善', '(D) 立巴韋林會加速 VE-cadherin 的降解，反而加劇肺部滲漏', '(E) 立巴韋林對所有 RNA 病毒皆無效，其療效僅限於 DNA 病毒'], ans: 'C', expl: '■ 詳解：立巴韋林可降病毒載量，但無法阻斷已啟動的免疫風暴迴路。\n(A) 錯誤：可靜脈注射。\n(B) 錯誤：無抗藥性證據。\n(D) 錯誤：不加速降解。\n(E) 錯誤：對多種 RNA 病毒有效。' },
+    { id: 'q14', type: 'single', part: 'p1', q: '下列哪種治療方式，根據現有臨床實證，被認為是 HPS 重症患者中能夠最顯著提升存活率的終極醫療介入手段？', opts: ['(A) 靜脈注射大劑量皮質類固醇以抑制免疫風暴', '(B) 早期且積極的大量靜脈輸液以維持血壓', '(C) 早期導入葉克膜接管心肺功能', '(D) 立即使用廣譜抗生素以預防繼發性細菌感染', '(E) 輸注康復者的血漿以提供被動免疫'], ans: 'C', expl: '■ 詳解：早期導入 ECMO 可顯著扭轉死亡率，存活率達 80% 。\n(A) 錯誤：類固醇證據不足且有風險。\n(B) 錯誤：過量輸液加重肺水腫。\n(D) 錯誤：抗生素對病毒無效。\n(E) 錯誤：尚非標準治療。' },
+    { id: 'q15', type: 'single', part: 'p1', q: '下列有關「病毒與細胞生物學」的綜合推論，何者最符合漢他病毒的感染機制？', opts: ['(A) 漢他病毒在宿主細胞的核糖體上，以其單股負鏈 RNA 直接作為信使 RNA 進行蛋白質轉譯', '(B) 漢他病毒的 RdRp 先將負鏈 RNA 轉錄為正鏈 mRNA ，再由宿主核糖體進行病毒蛋白質的轉譯合成', '(C) 漢他病毒感染細胞後，其基因體整合進入宿主細胞核的染色體 DNA 中，以溶原方式持續潛伏', '(D) 漢他病毒的複製完全在宿主細胞核內進行，需要宿主的 DNA 聚合酶作為複製酵素', '(E) 漢他病毒透過分泌特殊蛋白酶，直接在細胞外水解宿主的微血管壁蛋白，造成血管滲漏'], ans: 'B', expl: '■ 詳解：負鏈 RNA 需 RdRp 轉錄為正鏈 mRNA 後才能轉譯。\n(A) 錯誤：負鏈不能直接轉譯。\n(C) 錯誤：不整合染色體。\n(D) 錯誤：複製在細胞質，用自帶 RdRp 。\n(E) 錯誤：非直接水解，為免疫介導傷害。' },
+    // 第二部分：多選
+    { id: 'q2-1', type: 'multiple', part: 'p2', q: '下列有關病毒基本特性的敘述，哪些正確？（應選 3 項）', opts: ['(A) 病毒的基因體可以是 DNA 或 RNA ，但不能同時含有兩種核酸', '(B) 具有脂質包膜的病毒，其包膜通常衍生自宿主細胞膜', '(C) 病毒在宿主細胞外的環境中可以獨立進行代謝，維持「活著」的狀態', '(D) 病毒進入宿主細胞後，劫持宿主的核糖體進行蛋白質合成', '(E) 所有病毒都必須整合進宿主染色體才能完成複製週期'], ans: 'A,B,D', expl: '■ 詳解：(A)(B)(D) 正確。(C) 錯誤：細胞外無法代謝。(E) 錯誤：僅逆轉錄病毒需整合。' },
+    { id: 'q2-2', type: 'multiple', part: 'p2', q: '漢他病毒肺症候群（ HPS ）的臨床症狀與進程，下列哪些敘述正確？（應選 3 項）', opts: ['(A) HPS 的前驅期症狀與一般流感相似，包含發燒、肌肉痠痛，難以在早期做出正確診斷', '(B) HPS 的心肺期特徵包含血小板嚴重低下、血球容積比急遽升高以及非心因性肺水腫', '(C) 所有 HPS 患者均會在感染後 72 小時內出現心肺期症狀，因此 42 天的隔離期明顯過長', '(D) 度過心肺期的 HPS 康復者，通常會永久留下嚴重的多重器官衰竭後遺症', '(E) 血液中乳酸濃度超過 4.0 mmol/L ，或心輸出量指數低於 2.2 L/min/m² ，是預測 HPS 患者預後極差的關鍵臨床指標'], ans: 'A,B,E', expl: '■ 詳解：(A)(B)(E) 正確。(C) 錯誤：潛伏期可達 42 天。(D) 錯誤：通常無永久多重器官衰竭後遺症。' },
+    { id: 'q2-3', type: 'multiple', part: 'p2', q: '關於漢他病毒的傳播途徑，下列哪些敘述正確？（應選 3 項）', opts: ['(A) 所有種類的漢他病毒都具有人傳人的能力', '(B) 吸入含有受感染齧齒類排泄物的氣溶膠，是人類感染漢他病毒最主要的途徑', '(C) 安地斯病毒的人際傳播主要依賴長時間、近距離的密切接觸，透過飛沫或氣溶膠傳播', '(D) 漢他病毒可透過消化道傳播，食用受污染的食物是主要感染途徑', '(E) 被感染的齧齒類動物在沒有任何症狀的情況下，仍可長期透過排泄物持續排出病毒'], ans: 'B,C,E', expl: '■ 詳解：(B)(C)(E) 正確。(A) 錯誤：僅安地斯病毒具人傳人能力。(D) 錯誤：非主要途徑。' },
+    { id: 'q2-4', type: 'multiple', part: 'p2', q: '在漢他病毒感染引發的免疫風暴中，下列哪些細胞激素或分子直接參與了微血管通透性的增加？（應選 2 項）', opts: ['(A) 干擾素 -γ —— 直接抑制 VEGF 的分泌', '(B) 腫瘤壞死因子 -α —— 透過正回饋促進更多促發炎介質的釋放', '(C) 介白素 -10 —— 抑制發炎反應', '(D) 血管內皮生長因子 —— 與 VEGF-R2 結合後，誘導 VE-cadherin 降解，直接破壞微血管屏障', '(E) 補體蛋白 C3 —— 直接溶解微血管內皮細胞'], ans: 'B,D', expl: '■ 詳解：(B) TNF-α 正回饋放大發炎。(D) VEGF 直接誘導 VE-cadherin 降解破壞屏障。(A)(C)(E) 非核心機制或作用相反。' },
+    { id: 'q2-5', type: 'multiple', part: 'p2', q: '關於漢他病毒 RNA 基因體三個片段（ S 、 M 、 L ）的功能，下列哪些配對正確？（應選 3 項）', opts: ['(A) S 片段編碼的核蛋白，負責包覆並保護病毒 RNA ，防止宿主核糖核酸酶降解', '(B) M 片段編碼的醣蛋白前驅物，在宿主細胞內被裂解為 Gn 與 Gc 後， Gc 負責辨識宿主受體， Gn 負責膜融合', '(C) L 片段編碼的 RdRp ，是病毒複製 RNA 基因體的核心酵素，因人體細胞缺乏此酵素，病毒必須自帶', '(D) S 片段編碼的 NSs 蛋白，能夠抑制宿主細胞干擾素的生成，協助病毒逃避先天免疫', '(E) L 片段的 RdRp 可直接作用於宿主的基因組 DNA ，將病毒序列整合進宿主染色體'], ans: 'A,C,D', expl: '■ 詳解：(A)(C)(D) 正確。(B) 錯誤：功能對調，應為 Gn 辨識、 Gc 融合。(E) 錯誤： RdRp 不作用於 DNA 且不整合。' },
+    { id: 'q2-6', type: 'multiple', part: 'p2', q: '關於流行病學中「指標病例追蹤」的意義，下列哪些敘述正確？（應選 3 項）', opts: ['(A) 找到指標病例，可以確認疫情的地理起源地與原始感染源', '(B) 指標病例的確認，有助於精確計算疫情的基本傳染數，評估病毒的傳播力', '(C) 指標病例必然是感染人數最多的「超級傳播者」', '(D) 追蹤指標病例的行程，可建立完整的傳播鏈，識別所有可能的暴露者並進行隔離', '(E) 指標病例的確認只對學術研究有意義，對實際防疫工作沒有幫助'], ans: 'A,B,D', expl: '■ 詳解：(A)(B)(D) 正確。(C) 錯誤：指標病例≠超級傳播者。(E) 錯誤：對防疫極具實際價值。' },
+    { id: 'q2-7', type: 'multiple', part: 'p2', q: '下列哪些是已知能降低漢他病毒感染風險的正確預防措施？（應選 4 項）', opts: ['(A) 進入可能有鼠類活動的廢棄建築或倉庫時，配戴 N95 口罩等呼吸道防護裝備', '(B) 定期接種「漢他病毒四價疫苗」，是目前最有效的預防方式', '(C) 避免在原野地帶直接接觸鼠類的排泄物、巢穴或屍體', '(D) 清掃可能有鼠類排泄物的環境時，避免用掃把乾掃，應用濕布或消毒液先行浸濕', '(E) 在南美洲漢他病毒流行區旅遊後出現發燒、肌肉痠痛等症狀，應主動告知醫師旅遊史'], ans: 'A,C,D,E', expl: '■ 詳解：(A)(C)(D)(E) 正確。(B) 錯誤：截至 2026 年全球尚無核准疫苗。' },
+    { id: 'q2-8', type: 'multiple', part: 'p2', q: '關於「干擾素」在抗病毒免疫中的角色，下列哪些敘述正確？（應選 3 項）', opts: ['(A) 干擾素屬於先天性免疫的重要組成，病毒感染細胞後即可誘導產生', '(B) 干擾素本身能直接殺死病毒，使其失去感染力', '(C) 干擾素可通知周圍尚未被感染的細胞提高警覺，誘導其合成抗病毒蛋白', '(D) 干擾素可增強自然殺手細胞與巨噬細胞的活性', '(E) 干擾素屬於後天性免疫，其產生需要 B 細胞與 T 細胞的參與'], ans: 'A,C,D', expl: '■ 詳解：(A)(C)(D) 正確。(B) 錯誤：干擾素不直接殺病毒，僅誘導抗病毒狀態。(E) 錯誤：屬先天免疫，非專一性。' },
+    { id: 'q2-9', type: 'multiple', part: 'p2', q: '關於「葉克膜」在 HPS 重症治療中的應用，下列哪些描述正確？（應選 2 項）', opts: ['(A) ECMO 是一種能抑制漢他病毒複製的特效藥物療法', '(B) ECMO 透過體外機器取代部分心肺功能，讓受損的心臟與肺臟獲得休息與恢復的時間窗口', '(C) 臨床實證顯示，對 HPS 重症患者早期導入 ECMO ，存活率可奇蹟般攀升至 80%', '(D) ECMO 是一種口服藥物，操作簡單，適合在偏遠地區廣泛使用', '(E) ECMO 只能在患者出現心肺衰竭後 24 小時才能啟動，早期使用反而有害'], ans: 'B,C', expl: '■ 詳解：(B)(C) 正確。(A) 錯誤：非藥物。(D) 錯誤：為有創設備，需專業團隊。(E) 錯誤：應盡早介入。' },
+    { id: 'q2-10', type: 'multiple', part: 'p2', q: '綜合漢他病毒的分子生物學與病理機制，下列哪些描述反映了 HPS 致病的「病理學弔詭」？（應選 3 項）', opts: ['(A) HPS 重症患者的肺部微血管內皮細胞，在組織切片下形態上依然保持相對完整', '(B) HPS 患者的死亡主要源於免疫系統過度活化引發的細胞激素風暴，而非病毒直接裂解細胞', '(C) 漢他病毒是典型的「溶解性病毒」，會在每次複製後直接撐破宿主細胞', '(D) 過量 VEGF 誘導 VE-cadherin 降解，是造成微血管屏障崩潰的分子機制，而非病毒直接攻擊', '(E) 即使在患者死亡後的病理解剖中，仍能在多數微血管內皮細胞中偵測到大量複製的病毒，且細胞外觀相對完整'], ans: 'A,B,D,E', expl: '■ 詳解：(A)(B)(D)(E) 正確。病毒不直接裂解細胞，而是透過宿主免疫風暴與信號路徑間接造成屏障崩潰。(C) 錯誤：漢他病毒非溶解性病毒。' },
+    // 第三部分：題組
+    { id: 'q3-1-1', type: 'single', part: 'p3', q: '【題組一】根據圖 A 、 B 、 C 的實驗結果，關於安地斯病毒感染後 HMVEC-L 微血管屏障功能下降的主要原因，下列推論何者最為合理？', opts: ['(A) 安地斯病毒直接溶解了內皮細胞，造成細胞死亡，形成物理裂隙', '(B) 安地斯病毒感染後，細胞自分泌大量 VEGF ， VEGF 誘導 VE-cadherin 降解，導致屏障功能崩潰', '(C) 安地斯病毒感染後， VEGF 的轉錄顯著下調，使內皮細胞進入凋亡狀態', '(D) VE-cadherin 的降解主要由外源性 VEGF 引起，與病毒感染本身無關', '(E) β-actin 蛋白的減少，是丙組細胞屏障功能下降的主要原因'], ans: 'B', expl: '■ 詳解：病毒感染 → 自分泌 VEGF 上升 → 與 VEGF-R2 結合 → 誘導 VE-cadherin 降解 → 通透性上升。(A) 錯誤：細胞未大規模死亡。(C) 錯誤： VEGF 上升。(D) 錯誤：病毒感染本身即可誘導。(E) 錯誤： β-actin 為內部對照。' },
+    { id: 'q3-1-2', type: 'multiple', part: 'p3', q: '【題組一】根據上述實驗設計與結果，下列哪些推論是合理的？（應選 3 項）', opts: ['(A) 圖 C 中，以 β-actin 作為「內部控制」，目的是確認三組實驗的細胞蛋白質起始量一致', '(B) 乙組與丙組的通透係數相近，支持「 VEGF 是連結病毒感染與微血管滲漏的關鍵信號分子」的假說', '(C) 若在丙組中同時加入 VEGF-R2 的特異性阻斷抗體，預期丙組的 VE-cadherin 降解程度將顯著減少', '(D) 由圖 A 可知，外源性加入 VEGF 後，細胞的自分泌 VEGF 量會同步上升，形成正回饋', '(E) 此實驗結果顯示， VE-cadherin 是一種促發炎細胞激素，其降解會誘導更多 VEGF 的分泌'], ans: 'A,B,C', expl: '■ 詳解：(A)(B)(C) 正確。(D) 錯誤：圖 A 未顯示正回饋。(E) 錯誤： VE-cadherin 為黏附蛋白，非細胞激素。' },
+    { id: 'q3-1-3', type: 'short', part: 'p3', q: '【題組一 1-3】（非選擇題）根據圖 C ，安地斯病毒感染組的 VE-cadherin 蛋白量遠低於對照組，但 mRNA 表現量無顯著差異。請解釋 VE-cadherin 蛋白減少的可能分子機制（需提及 VEGF 、 VEGF-R2 、泛素與蛋白酶體中至少兩個關鍵詞）。', ans: '', expl: '【參考答案】VEGF 與 VEGF-R2 結合啟動下游信號，使 VE-cadherin 磷酸化並被標記上泛素。帶有泛素標記的 VE-cadherin 隨後被送入蛋白酶體中降解。因轉錄未受抑制（ mRNA 正常），但蛋白質層級遭加速分解，故屏障崩潰。\n【評分要點】①說明 VEGF/VEGF-R2 為觸發信號（2分）②提及泛素標記過程（2分）③提及蛋白酶體負責降解（2分）' },
+    { id: 'q3-1-4', type: 'short', part: 'p3', q: '【題組一 1-4】（非選擇題）請設計體外細胞實驗驗證法舒地爾是否能有效維持安地斯病毒感染後 HMVEC-L 的屏障完整性。需包含：①實驗組別設計 ②偵測指標 ③預期結果趨勢。', ans: '', expl: '【參考設計】①組別：甲(陰性對照/僅培養基)、乙(病毒感染對照)、丙(病毒感染+法舒地爾)。\n②指標：微血管通透係數(Pc)或 Western Blot 偵測 VE-cadherin 蛋白量。\n③趨勢：若有效，丙組通透係數顯著低於乙組；丙組 VE-cadherin 條帶粗度介於甲乙之間。\n【評分要點】組別設計合理(3分)；指標正確(2分)；趨勢描述正確(3分)' },
+    { id: 'q3-2-1', type: 'single', part: 'p3', q: '【題組二】在疫情調查中，研究人員特別注重「追蹤乘客在郵輪上的座位、用餐安排與活動紀錄」，此調查行動最主要的目的為何？', opts: ['(A) 收集法律證據，以便對郵輪公司提出訴訟', '(B) 評估每位乘客的症狀嚴重程度以決定治療優先順序', '(C) 識別所有曾與感染者有潛在密切接觸的「暴露者」，以進行精準的隔離與追蹤，切斷傳播鏈', '(D) 評估郵輪空調系統的設計缺陷，以便向製造商求償', '(E) 確認每位乘客的國籍，以便通知各國駐外使館'], ans: 'C', expl: '■ 詳解：核心目的為接觸者追蹤，找出潛在暴露者進行隔離，防止二次傳播。' },
+    { id: 'q3-2-2', type: 'multiple', part: 'p3', q: '【題組二】關於密閉微環境對病毒傳播的影響，下列哪些描述正確？（應選 3 項）', opts: ['(A) 密閉環境通常有助於稀釋空氣中的病毒濃度，因為外部空氣會通過空調系統自動淨化', '(B) 郵輪的中央空調系統若未配備足夠等級的過濾網，可能促進氣溶膠中病毒微粒的循環傳播', '(C) 乘客在餐廳、劇院等共享社交空間的長時間密切接觸，是郵輪疫情擴散的高風險情境', '(D) 飛機機艙的氣壓較低，這使得所有病毒的傳播力在空中皆遠低於地面，無需特別防疫措施', '(E) 密閉環境中的高人員密度，使得感染者與易感宿主之間的接觸頻率顯著升高，可提高有效傳染數'], ans: 'B,C,E', expl: '■ 詳解：(B)(C)(E) 正確。(A) 錯誤：密閉環境不利稀釋，可能循環。(D) 錯誤：低氣壓不阻止傳播，飛機仍屬高風險。' },
+    { id: 'q3-2-3', type: 'short', part: 'p3', q: '【題組二 2-3】（非選擇題）計算此次郵輪疫情中前期的有效傳染數（ Rₑ ）估計值。請說明若 Rₑ > 1 ，在不採取任何防疫措施的情況下，疫情在密閉郵輪環境中的預期走向為何？', ans: '', expl: '【計算】前期三名傳播者傳染人數：2 + 1 + 2 = 5 人。Rₑ = 5 / 3 ≈ 1.67\n【走向】Rₑ > 1 代表每代感染人數增加，疫情將呈指數型增長持續擴大。在 175 人密閉環境中，若不控制將持續擴散至易感人群耗盡或靠港疏散。\n【評分要點】正確計算 Rₑ≈1.67（3分）；說明 Rₑ>1 導致指數增長（3分）' },
+    { id: 'q3-3-1', type: 'single', part: 'p3', q: '【題組三】根據上述實驗結果，關於安地斯病毒 NSs 蛋白的功能，下列推論何者最為合理？', opts: ['(A) NSs 蛋白能顯著促進宿主細胞的 IFN-β 表現，使病毒感染細胞後能更快速清除', '(B) NSs 蛋白能在沒有病毒 RNA 刺激的情況下，自動引發 IFN-β 的大量表現', '(C) NSs 蛋白能顯著抑制 poly I:C 誘導的 IFN-β mRNA 表現，說明其具有逃避先天免疫的功能', '(D) 丁組的 IFN-β 表現量低於乙組，說明質體轉染本身會抑制干擾素', '(E) NSs 蛋白的存在對宿主細胞的 IFN-β 表現沒有任何顯著影響'], ans: 'C', expl: '■ 詳解：丙組(含NSs)表現量 3.2 遠低於乙組 28.5，顯示 NSs 顯著抑制干擾素表現，具免疫逃避功能。' },
+    { id: 'q3-3-2', type: 'multiple', part: 'p3', q: '【題組三】根據上述實驗設計，下列哪些推論是合理的？（應選 3 項）', opts: ['(A) 丁組作為「載體對照」，其表現量與乙組相近，說明空質體轉染本身不影響反應，確保了丙組結果的可信度', '(B) 丙組表現量遠低於乙組，直接說明 NSs 蛋白具有抑制先天免疫干擾素信號的功能', '(C) 若進一步設計實驗，應在甲組細胞中也導入 poly I:C ，以確認細胞本身對 poly I:C 的基礎反應能力', '(D) 此實驗說明，漢他病毒感染初期， NSs 蛋白透過抑制 IFN-β 的產生，為病毒大量複製爭取了「時間窗口」', '(E) 由此結果可直接推論，若在體內實驗中靶向阻斷 NSs 蛋白，即可完全治癒 HPS ，無需其他治療'], ans: 'A,B,D', expl: '■ 詳解：(A)(B)(D) 正確。(C) 錯誤：乙組已驗證。(E) 錯誤：體外結果不可直接外推體內治癒。' },
+    { id: 'q3-3-3', type: 'short', part: 'p3', q: '【題組三 3-3】（非選擇題）請以文字說明「安地斯病毒 NSs 蛋白抑制 IFN-β 生成」對漢他病毒成功感染宿主的重要性。需包含：①干擾素的正常抗病毒功能 ②對病毒感染初期擴散的幫助 ③在先天與後天免疫啟動順序上的意義。', ans: '', expl: '【參考答案】\n①干擾素偵測病毒PAMPs後分泌，通知鄰近細胞合成抗病毒蛋白建立抗病毒狀態，並活化NK細胞。\n②NSs抑制IFN-β使細胞無法發出警報，病毒在初期「隱形」大量複製並擴散至全身內皮細胞。\n③先天免疫為後天免疫的前哨。NSs切斷此聯繫延誤後天免疫啟動，導致病毒量暴增後免疫系統過度反應，引發致死性免疫風暴。\n【評分要點】①干擾素觸發與作用(3分) ②初期隱形擴散邏輯(3分) ③時序影響與免疫風暴關聯(4分)' }
+  ];
+
+  function renderQuestions() {
+    questions.forEach(q => {
+      const container = document.getElementById(q.part + '-container');
+      const card = document.createElement('div');
+      card.className = 'question-card';
+      card.id = q.id;
+      card.dataset.type = q.type;
+      card.dataset.answer = q.ans;
+
+      let html = `<div class="q-header">${q.q}</div>`;
+      
+      if (q.type === 'short') {
+        html += `<textarea class="short-input" placeholder="請在此輸入您的答案..."></textarea>`;
+        html += `<button class="show-answer-btn" onclick="toggleShortAnswer(this)">顯示參考答案與評分要點</button>`;
+        html += `<div class="rubric-box">${q.expl}</div>`;
+      } else {
+        html += `<div class="options">`;
+        q.opts.forEach(opt => {
+          const val = opt.match(/^\([A-Ea-e]\)/)[0].replace(/[()]/g, '');
+          const typeAttr = q.type === 'single' ? `name="${q.id}"` : '';
+          const inputType = q.type === 'single' ? 'radio' : 'checkbox';
+          html += `<label class="option-label">
+            <input type="${inputType}" ${typeAttr} value="${val}">
+            <span>${opt}</span>
+          </label>`;
+        });
+        html += `</div>`;
+        html += `<button class="btn-check" onclick="checkAnswer(this)">確認答案</button>`;
+        html += `<div class="feedback"></div>`;
+        html += `<div class="explanation">${q.expl.replace(/\n/g, '<br>')}</div>`;
+      }
+      
+      card.innerHTML = html;
+      container.appendChild(card);
+    });
+  }
+
+  function checkAnswer(btn) {
+    const card = btn.closest('.question-card');
+    const type = card.dataset.type;
+    const correctStr = card.dataset.answer;
+    const feedback = card.querySelector('.feedback');
+    const explanation = card.querySelector('.explanation');
+    
+    let selected = [];
+    if (type === 'single') {
+      const checked = card.querySelector('input[type="radio"]:checked');
+      if (checked) selected.push(checked.value);
+    } else {
+      const checked = card.querySelectorAll('input[type="checkbox"]:checked');
+      checked.forEach(cb => selected.push(cb.value));
+      selected.sort();
+    }
+
+    if (selected.length === 0) {
+      alert('請先選擇答案！');
+      return;
+    }
+
+    const isCorrect = type === 'single' 
+      ? selected[0] === correctStr 
+      : selected.join(',') === correctStr;
+
+    feedback.style.display = 'block';
+    explanation.style.display = 'block';
+    feedback.className = `feedback ${isCorrect ? 'correct' : 'incorrect'}`;
+    feedback.textContent = isCorrect ? '✅ 回答正確！' : `❌ 回答錯誤！正確答案為：(${correctStr.replace(/,/g, ')( ')})`;
+
+    card.querySelectorAll('.option-label').forEach(label => {
+      const input = label.querySelector('input');
+      const val = input.value;
+      if (correctStr.includes(val)) {
+        label.classList.add('correct-opt');
+      } else if (selected.includes(val)) {
+        label.classList.add('wrong-opt');
+      }
+      input.disabled = true;
+    });
+
+    btn.disabled = true;
+    btn.textContent = '已作答';
+  }
+
+  function toggleShortAnswer(btn) {
+    const rubric = btn.nextElementSibling;
+    const isHidden = rubric.style.display === 'none' || rubric.style.display === '';
+    rubric.style.display = isHidden ? 'block' : 'none';
+    btn.textContent = isHidden ? '隱藏參考答案與評分要點' : '顯示參考答案與評分要點';
+  }
+
+  renderQuestions();
+</script>
+
+</body>
+</html>

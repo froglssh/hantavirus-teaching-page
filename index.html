@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生物時事教學：漢他病毒｜臺北市麗山高中生物科林獻升老師製作</title>
+<style>
+:root {
+  --ink:#18212f; --muted:#5d6978; --line:#d9e1e8; --paper:#fbfcf8;
+  --teal:#0e6f6d; --teal-2:#e5f4f1; --coral:#c7513a; --gold:#f4b942; --blue:#2f5f9f; --green:#3e7b4f;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","Microsoft JhengHei",Segoe UI,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65}
+a{color:var(--teal);text-decoration:none} a:hover{text-decoration:underline}
+.hero{min-height:92vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);gap:36px;align-items:center;padding:40px clamp(20px,5vw,72px);background:linear-gradient(115deg,rgba(251,252,248,.94),rgba(229,244,241,.9)),url('0%E6%BC%A2%E4%BB%96%E7%97%85%E6%AF%92%E7%B0%A1%E4%BB%8B/%E8%B3%87%E8%A8%8A%E5%9C%96/%E6%BC%A2%E4%BB%96%E7%97%85%E6%AF%92%E7%B0%A1%E4%BB%8B.png') center/cover;position:relative}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,var(--teal),var(--gold),var(--coral),var(--blue))}
+.brand{font-weight:700;color:var(--coral);letter-spacing:.04em;margin-bottom:12px} h1{font-size:clamp(2.3rem,6vw,5.8rem);line-height:1.02;margin:.1em 0 .25em;letter-spacing:0} .subtitle{font-size:clamp(1.05rem,2vw,1.35rem);max-width:760px;color:#344255}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px} .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--teal);background:var(--teal);color:#fff;padding:12px 18px;border-radius:8px;font-weight:700} .btn.alt{background:#fff;color:var(--teal)}
+.hero-panel{background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:8px;padding:22px;box-shadow:0 18px 45px rgba(31,47,63,.12)} .hero-panel h2{margin:0 0 10px;font-size:1.35rem} .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px} .stat{border-left:4px solid var(--gold);background:#fff;padding:10px;border-radius:6px} .stat strong{font-size:1.45rem;display:block}
+nav{position:sticky;top:0;z-index:5;background:rgba(251,252,248,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)} nav .wrap{display:flex;gap:12px;overflow:auto;padding:10px clamp(20px,5vw,72px)} nav a{white-space:nowrap;color:#26364a;font-weight:700;font-size:.95rem}
+section{padding:58px clamp(20px,5vw,72px)} .section-title{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:24px} h2{font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.2;margin:0} .lead{color:var(--muted);max-width:860px}
+.concept-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px} .concept{background:#fff;border:1px solid var(--line);border-top:5px solid var(--teal);border-radius:8px;padding:18px} .concept:nth-child(2){border-top-color:var(--coral)} .concept:nth-child(3){border-top-color:var(--gold)} .concept:nth-child(4){border-top-color:var(--blue)} .concept strong{display:block;font-size:1.08rem;margin-bottom:8px}
+.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px} .module-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px;position:relative;overflow:hidden} .module-index{color:var(--coral);font-weight:800;font-size:.9rem} .module-card h3{margin:4px 0 8px;font-size:1.2rem} .module-card p{color:var(--muted);margin:0 0 12px} .module-links{display:flex;flex-wrap:wrap;gap:8px;max-height:150px;overflow:auto} .module-links a{background:var(--teal-2);padding:6px 9px;border-radius:6px;font-size:.9rem}
+.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px} .video-card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}.video-thumb{position:relative;display:block;aspect-ratio:16/9;background:#1f2b35;overflow:hidden}.video-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease}.video-thumb:hover img{transform:scale(1.03)}.video-thumb::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.5))}.play-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:52px;border-radius:14px;background:#d9251d;color:#fff;display:grid;place-items:center;font-size:1.6rem;font-weight:900;box-shadow:0 10px 30px rgba(0,0,0,.28)}.video-label{position:absolute;left:16px;right:16px;bottom:14px;color:#fff;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.45)}.video-body{padding:16px} .video-body p{margin:6px 0 10px;color:var(--muted)}
+.pathway{display:grid;grid-template-columns:repeat(5,1fr);gap:10px} .step{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;min-height:150px} .step b{color:var(--coral)}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px} .image-card{margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden} .image-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block} .image-card figcaption{padding:10px 12px;font-weight:700} .image-card figcaption span{display:block;color:var(--muted);font-weight:400;font-size:.85rem}
+.media-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px} .local-media{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px} video,audio{width:100%;margin:8px 0}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px} input,select{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff;min-height:42px} input{flex:1;min-width:260px} table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden} th,td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left} th{background:#eef5f3;color:#27384c} td:nth-child(4){color:var(--muted);font-size:.93rem} .pill{display:inline-block;border-radius:999px;background:#e8eef5;color:#203247;padding:4px 9px;font-weight:700} .small{font-size:.82rem} .muted{color:var(--muted)} .mini{font-size:.84rem}
+.callout{background:#102a33;color:#fff;border-radius:8px;padding:24px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center} .callout p{margin:0;color:#d4e4e4}
+footer{padding:30px clamp(20px,5vw,72px);border-top:1px solid var(--line);color:var(--muted)}
+@media (max-width: 920px){.hero{grid-template-columns:1fr;min-height:auto;padding-top:52px}.concept-grid,.module-grid,.video-grid,.gallery,.media-grid{grid-template-columns:1fr}.pathway{grid-template-columns:1fr}table{font-size:.92rem}th:nth-child(4),td:nth-child(4){display:none}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <div>
+    <div class="brand">臺北市麗山高中生物科林獻升老師製作</div>
+    <h1>生物時事教學：漢他病毒</h1>
+    <p class="subtitle">以郵輪群聚感染時事為引子，串連漢他病毒的傳播途徑、病毒學特徵、免疫風暴、公共衛生防治與台灣本土案例，整理成可直接上課使用的教學資源入口。</p>
+    <div class="hero-actions">
+      <a class="btn" href="https://padlet.com/linxiansheng2_1/padlet-myrt8r0163v8tm6k" target="_blank">教材資源 Padlet</a>
+      <a class="btn alt" href="#resources">瀏覽全部素材</a>
+      <a class="btn alt" href="#videos">觀看教學影片</a>
+    </div>
+  </div>
+  <aside class="hero-panel">
+    <h2>課程定位</h2>
+    <p>適用於高中選修生物「防禦」、病毒與人畜共通傳染病、族群生態、公共衛生與探究實作延伸課程。</p>
+    <div class="stats">
+      <div class="stat"><strong>46</strong><span>份素材</span></div>
+      <div class="stat"><strong>6</strong><span>張資訊圖</span></div>
+      <div class="stat"><strong>4</strong><span>支外部影片</span></div>
+    </div>
+  </aside>
+</header>
+<nav><div class="wrap"><a href="#videos">教學影片</a><a href="#map">教學地圖</a><a href="#concepts">核心概念</a><a href="#images">資訊圖</a><a href="#media">本機影音</a><a href="#resources">全部素材</a></div></nav>
+
+<section id="videos">
+  <div class="section-title"><div><h2>原始教學影片</h2><p class="lead">影片可作為課前預習、課中導入或課後補強；為避免 YouTube 在本機網頁內嵌播放出現錯誤，影片改以縮圖連結方式開啟原始 YouTube 頁面。</p></div></div>
+  <div class="video-grid">
+<article class="video-card">
+  <a class="video-thumb" href="https://youtu.be/815ULIqu-OE?si=BWClt0gDVftYLPET" target="_blank" rel="noopener">
+    <img src="https://img.youtube.com/vi/815ULIqu-OE/hqdefault.jpg" alt="核心影片一縮圖" loading="lazy">
+    <span class="play-badge">▶</span>
+    <span class="video-label">前往 YouTube 觀看</span>
+  </a>
+  <div class="video-body"><strong>核心影片一</strong><p>漢他病毒的發現、致病機制與免疫風暴</p><a href="https://youtu.be/815ULIqu-OE?si=BWClt0gDVftYLPET" target="_blank">開啟原始 YouTube 影片</a></div>
+</article>
+
+<article class="video-card">
+  <a class="video-thumb" href="https://youtu.be/wVD8JoLeLnE?si=uctu0fCZyobWIDPc" target="_blank" rel="noopener">
+    <img src="https://img.youtube.com/vi/wVD8JoLeLnE/hqdefault.jpg" alt="核心影片二縮圖" loading="lazy">
+    <span class="play-badge">▶</span>
+    <span class="video-label">前往 YouTube 觀看</span>
+  </a>
+  <div class="video-body"><strong>核心影片二</strong><p>搭配時事事件與公共衛生討論</p><a href="https://youtu.be/wVD8JoLeLnE?si=uctu0fCZyobWIDPc" target="_blank">開啟原始 YouTube 影片</a></div>
+</article>
+
+<article class="video-card">
+  <a class="video-thumb" href="https://youtu.be/SkY1bqFeQUw?si=IBheeI8BVAnRXDKr" target="_blank" rel="noopener">
+    <img src="https://img.youtube.com/vi/SkY1bqFeQUw/hqdefault.jpg" alt="台灣案例影片縮圖" loading="lazy">
+    <span class="play-badge">▶</span>
+    <span class="video-label">前往 YouTube 觀看</span>
+  </a>
+  <div class="video-body"><strong>台灣案例影片</strong><p>台灣確診、都市鼠害與防治策略</p><a href="https://youtu.be/SkY1bqFeQUw?si=IBheeI8BVAnRXDKr" target="_blank">開啟原始 YouTube 影片</a></div>
+</article>
+
+<article class="video-card">
+  <a class="video-thumb" href="https://youtu.be/Uz8D3G9Qrgk?si=U2alwpfCpUBOY-lO" target="_blank" rel="noopener">
+    <img src="https://img.youtube.com/vi/Uz8D3G9Qrgk/hqdefault.jpg" alt="延伸影片縮圖" loading="lazy">
+    <span class="play-badge">▶</span>
+    <span class="video-label">前往 YouTube 觀看</span>
+  </a>
+  <div class="video-body"><strong>延伸影片</strong><p>補充比較與課後延伸探究</p><a href="https://youtu.be/Uz8D3G9Qrgk?si=U2alwpfCpUBOY-lO" target="_blank">開啟原始 YouTube 影片</a></div>
+</article></div>
+</section>
+
+
+<section id="map">
+  <div class="section-title"><div><h2>教學資源地圖</h2><p class="lead">依資料夾結構整理成七個教學模組，教師可選擇一節課快講、兩節課探究，或作為時事閱讀與評量素材包。</p></div></div>
+  <div class="module-grid">
+<article class="module-card">
+  <div class="module-index">01</div>
+  <h3>概念啟動與情境導入</h3>
+  <p>以郵輪群聚、研究史與病毒簡介圖像建立共同背景，適合作為首頁暖身、課前預習或第一節課前 10 分鐘導入。</p>
+  <div class="module-links">
+    <a href="https://drive.google.com/file/d/11GD58gdzFKVGkoztaMuc8VvU9ZsH_Ian/view?usp=sharing" target="_blank">洪迪厄斯號之謎：解碼漢他危機.mp4</a><a href="https://drive.google.com/file/d/1EHIiZhvHOn35oM11CU2gl3aOPo-Zl9Xg/view?usp=sharing" target="_blank">漢他病毒人傳人郵輪危機.m4a</a><a href="https://drive.google.com/file/d/1K7O3CSbJYrGb7Q36J5YDiIjhjrooORRV/view?usp=sharing" target="_blank">漢他病毒教學_LM簡報.pdf</a><a href="https://drive.google.com/file/d/1yFRYtN1fK0WtSPF7pUbwj-ONU5LmGK6-/view?usp=sharing" target="_blank">漢他郵輪事件_LM簡報.pdf</a><a href="https://drive.google.com/file/d/1hnqbPVMonWB_d1bWYKA-6C1Vc0bstQ5j/view?usp=sharing" target="_blank">漢他病毒研究史.png</a><a href="https://drive.google.com/file/d/1HWm_Na6aRkh7oATezxf9MPMf8BmQQHuR/view?usp=sharing" target="_blank">漢他病毒簡介.png</a><a href="https://drive.google.com/file/d/19jyEJAQ6i8iRaQ2T7xikbGBAvT7Kl6eJ/view?usp=sharing" target="_blank">漢他病毒簡單說明.png</a><a href="https://drive.google.com/file/d/1T_2lIOnvgnLYYYqPoUevoo2ewKJynCPg/view?usp=sharing" target="_blank">漢他病毒詳細説明.png</a><a href="https://drive.google.com/file/d/1PFpwqILoB-fo9u8NqS9gmjXDjLqwY_ZX/view?usp=sharing" target="_blank">漢他郵輪.png</a>
+  </div>
+</article>
+
+<article class="module-card">
+  <div class="module-index">02</div>
+  <h3>時事事件與病理深讀</h3>
+  <p>整理洪迪亞斯號郵輪事件、安地斯漢他病毒、跨國檢疫與病理機制，適合教師備課與學生延伸閱讀。</p>
+  <div class="module-links">
+    <a href="https://drive.google.com/file/d/132Zi4FGCSi91esG1znIQ76IOTakqX5AX/view?usp=sharing" target="_blank">漢他病毒時事教學補充資料.docx</a><a href="https://drive.google.com/file/d/1-LRnh5t8ONo76gOxoP24eqs1WgWGvesq/view?usp=sharing" target="_blank">漢他病毒時事教學補充資料.html</a><a href="https://drive.google.com/file/d/1BMOEEBBeVpe1YH4uvY68waqE4OARl7Vo/view?usp=sharing" target="_blank">漢他病毒時事教學補充資料.pdf</a>
+  </div>
+</article>
+
+<article class="module-card">
+  <div class="module-index">03</div>
+  <h3>一節課版本</h3>
+  <p>以「致命的潛伏者」作為主軸，將病毒傳播、免疫風暴、防疫策略與評量濃縮成 50 分鐘課程。</p>
+  <div class="module-links">
+    <a href="https://drive.google.com/file/d/1mZX7g8zoxQh2bam4UlhN-il5bVl9Ow1A/view?usp=sharing" target="_blank">看影片學生物教案-漢他病毒.docx</a><a href="https://drive.google.com/file/d/1r3-uCkYZbheLs3vkmNl30Ihc_WYzH8op/view?usp=sharing" target="_blank">看影片學生物教案-漢他病毒.pdf</a><a href="https://drive.google.com/file/d/12a55aAqWcpHHEXPho8qfBtohYVd2wjJi/view?usp=sharing" target="_blank">致命的潛伏者-漢他病毒科普與評量.docx</a><a href="https://drive.google.com/file/d/1FgpqXACODIDjMqjUKP062zJ38vYjxBIx/view?usp=sharing" target="_blank">致命的潛伏者-漢他病毒科普與評量.html</a><a href="https://drive.google.com/file/d/14_X2nYzndB0rPnHYIpfDWH0kxXvRtBYf/view?usp=sharing" target="_blank">致命的潛伏者-漢他病毒科普與評量.pdf</a><a href="https://drive.google.com/file/d/1Z5eFPM3CGLA0rHi_lXuP5fYW15sktYuK/view?usp=sharing" target="_blank">致命的潛伏者-漢他病毒科普與評量＿LM簡報.pdf</a>
+  </div>
+</article>
+
+<article class="module-card">
+  <div class="module-index">04</div>
+  <h3>兩節課探究版</h3>
+  <p>從鼠疫荒野到郵輪風暴，深化病毒學、內皮細胞、干擾素、細胞因子風暴與試題演練。</p>
+  <div class="module-links">
+    <a href="https://drive.google.com/file/d/1n7CPVXVrN1ra7oZrMkbSVqdS7S1nJQAq/view?usp=sharing" target="_blank">0看影片學生物教案：深入探索漢他病毒.docx</a><a href="https://drive.google.com/file/d/1WwoyfGX_oPIKDiJMzLmJWUKekAgotT4Z/view?usp=sharing" target="_blank">0看影片學生物教案：深入探索漢他病毒.pdf</a><a href="https://drive.google.com/file/d/1VPo3ijUl8POHcVwCJD-wCjNlayKJ5Tps/view?usp=sharing" target="_blank">1深入探索漢他病毒＿學習單與試題（完整版）_Claude.docx</a><a href="https://drive.google.com/file/d/1NpkUrDXPcnZ7j-e4fswgXdlmcYp9hvvP/view?usp=sharing" target="_blank">1深入探索漢他病毒＿學習單與試題（完整版）_Claude.pdf</a><a href="https://drive.google.com/file/d/1FaAGfGmS6ylxPKIXK7Dmp8lXmjnmtF9Q/view?usp=sharing" target="_blank">2深入探索漢他病毒＿學習單.docx</a><a href="https://drive.google.com/file/d/1ObR2CXQ7nEqMc4N3bclAQI1M0sNSysXc/view?usp=sharing" target="_blank">2深入探索漢他病毒＿學習單.pdf</a><a href="https://drive.google.com/file/d/1y3C0tCuMwcD0KpRpwBQ636p36JvNsga2/view?usp=sharing" target="_blank">2深入探索漢他病毒＿學習單（網頁版）.html</a><a href="https://drive.google.com/file/d/1kUhUkgOkSSvHRjbuEIeYLh7UXhRLtv8j/view?usp=sharing" target="_blank">2深入探索漢他病毒＿學習單＿LM簡報.pdf</a><a href="https://drive.google.com/file/d/1hRZIcKUTpoGbj8in69F2pNQa43Oryy7R/view?usp=sharing" target="_blank">3深入探索漢他病毒＿試卷試題(網頁版).html</a><a href="https://drive.google.com/file/d/1Yfu6iLb0-H0wPbvw6s1l_y0mBRrTRHcf/view?usp=sharing" target="_blank">3深入探索漢他病毒＿試卷試題.docx</a><a href="https://drive.google.com/file/d/1cPdxjN_7cidjZ0uG9u0Cgp_gSTFGvilW/view?usp=sharing" target="_blank">3深入探索漢他病毒＿試卷試題.pdf</a><a href="https://drive.google.com/file/d/1lrKAydUHhz_r0R1QxdKvvy5ZTjTEB8X8/view?usp=sharing" target="_blank">3深入探索漢他病毒＿試卷試題＿LM簡報.pdf</a>
+  </div>
+</article>
+
+<article class="module-card">
+  <div class="module-index">05</div>
+  <h3>科普與評量設計</h3>
+  <p>提供更完整的科學史、病毒分類、致病機轉與評量設計，可做為教師自編教材母稿。</p>
+  <div class="module-links">
+    <a href="https://drive.google.com/file/d/1x0U1_--9JC-Xj2O2sxfus6jH4SmHm7x5/view?usp=sharing" target="_blank">漢他病毒科普與評量設計(網頁版).html</a><a href="https://drive.google.com/file/d/1iQGgQo7MB1ZZLfCaZGJQ2fK35Sy-0Nrj/view?usp=sharing" target="_blank">漢他病毒科普與評量設計_gemini.docx</a><a href="https://drive.google.com/file/d/1Cj9hGde-4kLjYrAaQnfNx6qR4UNl9moQ/view?usp=sharing" target="_blank">漢他病毒科普與評量設計_gemini.pdf</a>
+  </div>
+</article>
+
+<article class="module-card">
+  <div class="module-index">06</div>
+  <h3>看 YT 影片學生物</h3>
+  <p>對應台灣漢他病毒影片，提供觀看前暖身、影片導讀、核心概念整理與學習評量。</p>
+  <div class="module-links">
+    <a href="https://drive.google.com/file/d/1h6MldDO5uI6TZew9-3nEOQumFGHE7dCX/view?usp=sharing" target="_blank">漢他病毒YT影片_挺健康.docx</a><a href="https://drive.google.com/file/d/1me8E4jaeMI-ESF2uJNyEgjZUiroOKlYj/view?usp=sharing" target="_blank">漢他病毒YT影片_挺健康.pdf</a><a href="https://drive.google.com/file/d/1SiOLq-1kGfJzj0jE3IrUdE81UHbu7t15/view?usp=sharing" target="_blank">漢他病毒YT影片_看影片學生物學習單_GPT.docx</a><a href="https://drive.google.com/file/d/1ByFCRUXjFHC0Sv9g_4ynHYWLnnGUyNC7/view?usp=sharing" target="_blank">漢他病毒YT影片_看影片學生物學習單_GPT.pdf</a><a href="https://drive.google.com/file/d/1uxyOABVOPEj4-VGo9vewv0vySwIX7F9Z/view?usp=sharing" target="_blank">漢他病毒影片網頁.html</a><a href="https://drive.google.com/file/d/1W7h5qw5kK0Tnmv58G6zWevVEiXczUJLM/view?usp=sharing" target="_blank">看YT學生物學習單＿Claude.docx</a><a href="https://drive.google.com/file/d/1PyHLG9QhHnlTkna_UHtbEEuHre7LVhAg/view?usp=sharing" target="_blank">看YT學生物學習單＿Claude.pdf</a><a href="https://drive.google.com/file/d/1GLYgFZF8MLsqpFcpM_9frbLiv2uxUr0D/view?usp=sharing" target="_blank">看YT影片學生物：漢他病毒科普與評量_Gemini.docx</a><a href="https://drive.google.com/file/d/1IAP6g1_I5SkvO7mbSAQGEiGpCx66rw_d/view?usp=sharing" target="_blank">看YT影片學生物：漢他病毒科普與評量_Gemini.pdf</a>
+  </div>
+</article>
+
+<article class="module-card">
+  <div class="module-index">07</div>
+  <h3>台灣案例與防治</h3>
+  <p>聚焦台灣漢他病毒症候群、首爾型病毒、本土案例、職業暴露與居家／校園防鼠策略。</p>
+  <div class="module-links">
+    <a href="https://drive.google.com/file/d/1YlDiBAIZu9kL4V4PXB2gVmfZL5fujiFR/view?usp=sharing" target="_blank">台灣漢他病毒.png</a><a href="https://drive.google.com/file/d/1X25vNL1BXRNB_tZgDft_xm-RFQlFhWvo/view?usp=sharing" target="_blank">台灣漢他病毒疫情分析與防治.docx</a><a href="https://drive.google.com/file/d/1eS-edSx_1sDLhrSSZblXCtSEAgK7JbfX/view?usp=sharing" target="_blank">台灣漢他病毒疫情分析與防治.pdf</a><a href="https://drive.google.com/file/d/1rficjaSiYOHZ-lfWjDyVsHrV4K3ilQhQ/view?usp=sharing" target="_blank">台灣漢他病毒＿簡報.pdf</a>
+  </div>
+</article></div>
+</section>
+
+<section id="concepts">
+  <div class="section-title"><div><h2>從資料文字萃取出的教學主軸</h2><p class="lead">綜合教案、科普文章、學習單、台灣案例與評量文件後，本教材可聚焦在以下四組概念。</p></div></div>
+  <div class="concept-grid">
+    <article class="concept"><strong>時事進場</strong>洪迪亞斯號郵輪群聚事件提供封閉空間、跨國檢疫與高致死率病原的真實情境，適合引出「為何局部病原也可能成為全球公衛議題」。</article>
+    <article class="concept"><strong>病毒與宿主</strong>漢他病毒屬有套膜 RNA 病毒，自然宿主多為齧齒類，主要透過帶原鼠排泄物、分泌物乾燥後形成的氣膠或飛沫微粒感染人類。</article>
+    <article class="concept"><strong>免疫風暴</strong>資料多次強調重症關鍵不只是病毒複製，而是內皮細胞受影響、血管通透性增加與細胞因子風暴造成的肺水腫、休克或器官損傷。</article>
+    <article class="concept"><strong>台灣防治</strong>台灣素材把首爾型漢他病毒、本土病例、職業暴露、環境清潔、防鼠滅鼠與正確消毒連結起來，能把抽象病毒學落到生活防疫行動。</article>
+  </div>
+</section>
+
+<section>
+  <div class="section-title"><div><h2>建議教學流程</h2><p class="lead">可依班級時間彈性取用。若只有一節課，採用 1 到 3；若有兩節課，加入 4 與 5 的探究評量。</p></div></div>
+  <div class="pathway">
+    <div class="step"><b>1. 情境導入</b><br>播放郵輪事件或台灣案例影片，讓學生先寫下感染途徑與防疫疑問。</div>
+    <div class="step"><b>2. 概念建構</b><br>使用資訊圖說明病毒、宿主、氣膠傳播、HFRS 與 HPS 的差異。</div>
+    <div class="step"><b>3. 機制解析</b><br>以科普文章講解內皮細胞、干擾素、NSs 蛋白與細胞因子風暴。</div>
+    <div class="step"><b>4. 小組探究</b><br>閱讀補充文章，討論郵輪檢疫、台灣鼠害與校園環境風險。</div>
+    <div class="step"><b>5. 評量收束</b><br>使用學習單、試卷與詳解簡報檢核學生是否能從機制推回防治策略。</div>
+  </div>
+</section>
+
+<section id="images">
+  <div class="section-title"><div><h2>資訊圖與視覺素材</h2><p class="lead">點選圖片可開啟原圖，適合投影、匯入簡報或放入學習單。</p></div></div>
+  <div class="gallery">
+<figure class="image-card">
+  <a href="https://drive.google.com/file/d/1hnqbPVMonWB_d1bWYKA-6C1Vc0bstQ5j/view?usp=sharing" target="_blank"><img src="0%E6%BC%A2%E4%BB%96%E7%97%85%E6%AF%92%E7%B0%A1%E4%BB%8B/%E8%B3%87%E8%A8%8A%E5%9C%96/%E6%BC%A2%E4%BB%96%E7%97%85%E6%AF%92%E7%A0%94%E7%A9%B6%E5%8F%B2.png" alt="漢他病毒研究史.png" loading="lazy"></a>
+  <figcaption>漢他病毒研究史.png<span>2752 x 1536</span></figcaption>
+</figure>
+
+<figure class="image-card">
+  <a href="https://drive.google.com/file/d/1HWm_Na6aRkh7oATezxf9MPMf8BmQQHuR/view?usp=sharing" target="_blank"><img src="0%E6%BC%A2%E4%BB%96%E7%97%85%E6%AF%92%E7%B0%A1%E4%BB%8B/%E8%B3%87%E8%A8%8A%E5%9C%96/%E6%BC%A2%E4%BB%96%E7%97%85%E6%AF%92%E7%B0%A1%E4%BB%8B.png" alt="漢他病毒簡介.png" loading="lazy"></a>
+  <figcaption>漢他病毒簡介.png<span>2752 x 1536</span></figcaption>
+</figure>
+
+<figure class="image-card">
+  <a href="https://drive.google.com/file/d/19jyEJAQ6i8iRaQ2T7xikbGBAvT7Kl6eJ/view?usp=sharing" target="_blank"><img src="0%E6%BC%A2%E4%BB%96%E7%97%85%E6%AF%92%E7%B0%A1%E4%BB%8B/%E8%B3%87%E8%A8%8A%E5%9C%96/%E6%BC%A2%E4%BB%96%E7%97%85%E6%AF%92%E7%B0%A1%E5%96%AE%E8%AA%AA%E6%98%8E.png" alt="漢他病毒簡單說明.png" loading="lazy"></a>
+  <figcaption>漢他病毒簡單說明.png<span>1672 x 941</span></figcaption>
+</figure>
+
+<figure class="image-card">
+  <a href="https://drive.google.com/file/d/1T_2lIOnvgnLYYYqPoUevoo2ewKJynCPg/view?usp=sharing" target="_blank"><img src="0%E6%BC%A2%E4%BB%96%E7%97%85%E6%AF%92%E7%B0%A1%E4%BB%8B/%E8%B3%87%E8%A8%8A%E5%9C%96/%E6%BC%A2%E4%BB%96%E7%97%85%E6%AF%92%E8%A9%B3%E7%B4%B0%E8%AA%AC%E6%98%8E.png" alt="漢他病毒詳細説明.png" loading="lazy"></a>
+  <figcaption>漢他病毒詳細説明.png<span>1672 x 941</span></figcaption>
+</figure>
+
+<figure class="image-card">
+  <a href="https://drive.google.com/file/d/1PFpwqILoB-fo9u8NqS9gmjXDjLqwY_ZX/view?usp=sharing" target="_blank"><img src="0%E6%BC%A2%E4%BB%96%E7%97%85%E6%AF%92%E7%B0%A1%E4%BB%8B/%E8%B3%87%E8%A8%8A%E5%9C%96/%E6%BC%A2%E4%BB%96%E9%83%B5%E8%BC%AA.png" alt="漢他郵輪.png" loading="lazy"></a>
+  <figcaption>漢他郵輪.png<span>2752 x 1536</span></figcaption>
+</figure>
+
+<figure class="image-card">
+  <a href="https://drive.google.com/file/d/1YlDiBAIZu9kL4V4PXB2gVmfZL5fujiFR/view?usp=sharing" target="_blank"><img src="6%E5%8F%B0%E7%81%A3%E6%BC%A2%E4%BB%96%E7%97%85%E6%AF%92/%E5%8F%B0%E7%81%A3%E6%BC%A2%E4%BB%96%E7%97%85%E6%AF%92.png" alt="台灣漢他病毒.png" loading="lazy"></a>
+  <figcaption>台灣漢他病毒.png<span>2048 x 2048</span></figcaption>
+</figure></div>
+</section>
+
+<section id="media">
+  <div class="section-title"><div><h2>本機影音素材</h2><p class="lead">資料夾內已有可播放影音，可作為課堂導入或教師備課使用。</p></div></div>
+  <div class="media-grid">
+<article class="local-media">
+  <h3>洪迪厄斯號之謎：解碼漢他危機.mp4</h3>
+  <iframe src="https://drive.google.com/file/d/11GD58gdzFKVGkoztaMuc8VvU9ZsH_Ian/preview" width="100%" height="320" allow="autoplay" style="border:1px solid #d9e1e8; border-radius:8px;"></iframe>
+  <a href="https://drive.google.com/file/d/11GD58gdzFKVGkoztaMuc8VvU9ZsH_Ian/view?usp=sharing" target="_blank">開啟原始檔</a>
+</article>
+
+<article class="local-media">
+  <h3>漢他病毒人傳人郵輪危機.m4a</h3>
+  <iframe src="https://drive.google.com/file/d/1EHIiZhvHOn35oM11CU2gl3aOPo-Zl9Xg/preview" width="100%" height="80" allow="autoplay" style="border:1px solid #d9e1e8; border-radius:8px;"></iframe>
+  <a href="https://drive.google.com/file/d/1EHIiZhvHOn35oM11CU2gl3aOPo-Zl9Xg/view?usp=sharing" target="_blank">開啟原始檔</a>
+</article></div>
+</section>
+
+<section id="resources">
+  <div class="section-title"><div><h2>全部原始素材清單</h2><p class="lead">下表整合資料夾中所有文件、圖片、影片與網頁素材；可搜尋檔名、摘要或資料夾名稱。</p></div></div>
+  <div class="toolbar"><input id="search" type="search" placeholder="搜尋：學習單、試卷、台灣、簡報、免疫風暴..." aria-label="搜尋素材"><select id="kind"><option value="">全部類型</option><option>教師教案</option><option>科普文章與評量</option><option>學生學習單</option><option>試卷考題與詳解</option><option>教學簡報</option><option>補充文章</option><option>資訊圖</option><option>影音素材</option></select></div>
+  <table><thead><tr><th>格式</th><th>檔案</th><th>用途</th><th>文字重點或說明</th></tr></thead><tbody id="resourceBody">
+<tr data-kind="教師教案" data-section="0漢他病毒簡介/影音介紹">
+  <td><span class="pill small">影片</span></td>
+  <td><a href="https://drive.google.com/file/d/11GD58gdzFKVGkoztaMuc8VvU9ZsH_Ian/view?usp=sharing" target="_blank">洪迪厄斯號之謎：解碼漢他危機.mp4</a><div class="muted mini">0漢他病毒簡介/影音介紹</div></td>
+  <td>教師教案</td>
+  <td>原始素材，可直接開啟使用。</td>
+</tr>
+
+<tr data-kind="教師教案" data-section="0漢他病毒簡介/影音介紹">
+  <td><span class="pill small">音訊</span></td>
+  <td><a href="https://drive.google.com/file/d/1EHIiZhvHOn35oM11CU2gl3aOPo-Zl9Xg/view?usp=sharing" target="_blank">漢他病毒人傳人郵輪危機.m4a</a><div class="muted mini">0漢他病毒簡介/影音介紹</div></td>
+  <td>教師教案</td>
+  <td>原始素材，可直接開啟使用。</td>
+</tr>
+
+<tr data-kind="教學簡報" data-section="0漢他病毒簡介/簡報">
+  <td><span class="pill small">PDF</span></td>
+  <td><a href="https://drive.google.com/file/d/1K7O3CSbJYrGb7Q36J5YDiIjhjrooORRV/view?usp=sharing" target="_blank">漢他病毒教學_LM簡報.pdf</a><div class="muted mini">0漢他病毒簡介/簡報</div></td>
+  <td>教學簡報</td>
+  <td>原始素材，可直接開啟使用。</td>
+</tr>
+
+<tr data-kind="教學簡報" data-section="0漢他病毒簡介/簡報">
+  <td><span class="pill small">PDF</span></td>
+  <td><a href="https://drive.google.com/file/d/1yFRYtN1fK0WtSPF7pUbwj-ONU5LmGK6-/view?usp=sharing" target="_blank">漢他郵輪事件_LM簡報.pdf</a><div class="muted mini">0漢他病毒簡介/簡報</div></td>
+  <td>教學簡報</td>
+  <td>原始素材，可直接開啟使用。</td>
+</tr>
+
+<tr data-kind="教師教案" data-section="0漢他病毒簡介/資訊圖">
+  <td><span class="pill small">圖片</span></td>
+  <td><a href="https://drive.google.com/file/d/1hnqbPVMonWB_d1bWYKA-6C1Vc0bstQ5j/view?usp=sharing" target="_blank">漢他病毒研究史.png</a><div class="muted mini">0漢他病毒簡介/資訊圖</div></td>
+  <td>教師教案</td>
+  <td>2752 x 1536</td>
+</tr>
+
+<tr data-kind="教師教案" data-section="0漢他病毒簡介/資訊圖">
+  <td><span class="pill small">圖片</span></td>
+  <td><a href="https://drive.google.com/file/d/1HWm_Na6aRkh7oATezxf9MPMf8BmQQHuR/view?usp=sharing" target="_blank">漢他病毒簡介.png</a><div class="muted mini">0漢他病毒簡介/資訊圖</div></td>
+  <td>教師教案</td>
+  <td>2752 x 1536</td>
+</tr>
+
+<tr data-kind="教師教案" data-section="0漢他病毒簡介/資訊圖">
+  <td><span class="pill small">圖片</span></td>
+  <td><a href="https://drive.google.com/file/d/19jyEJAQ6i8iRaQ2T7xikbGBAvT7Kl6eJ/view?usp=sharing" target="_blank">漢他病毒簡單說明.png</a><div class="muted mini">0漢他病毒簡介/資訊圖</div></td>
+  <td>教師教案</td>
+  <td>1672 x 941</td>
+</tr>
+
+<tr data-kind="教師教案" data-section="0漢他病毒簡介/資訊圖">
+  <td><span class="pill small">圖片</span></td>
+  <td><a href="https://drive.google.com/file/d/1T_2lIOnvgnLYYYqPoUevoo2ewKJynCPg/view?usp=sharing" target="_blank">漢他病毒詳細説明.png</a><div class="muted mini">0漢他病毒簡介/資訊圖</div></td>
+  <td>教師教案</td>
+  <td>1672 x 941</td>
+</tr>
+
+<tr data-kind="教師教案" data-section="0漢他病毒簡介/資訊圖">
+  <td><span class="pill small">圖片</span></td>
+  <td><a href="https://drive.google.com/file/d/1PFpwqILoB-fo9u8NqS9gmjXDjLqwY_ZX/view?usp=sharing" target="_blank">漢他郵輪.png</a><div class="muted mini">0漢他病毒簡介/資訊圖</div></td>
+  <td>教師教案</td>
+  <td>2752 x 1536</td>
+</tr>
+
+<tr data-kind="教師教案" data-section="1時事教學補充資料">
+  <td><span class="pill small">Word</span></td>
+  <td><a href="https://drive.google.com/file/d/132Zi4FGCSi91esG1znIQ76IOTakqX5AX/view?usp=sharing" target="_blank">漢他病毒時事教學補充資料.docx</a><div class="muted mini">1時事教學補充資料</div></td>
+  <td>教師教案</td>
+  <td>豪華郵輪「洪迪亞斯號」安地斯漢他病毒爆發事件暨病理學深度解析與生物學教學應用 第一章：洪迪亞斯號（MV Hondius）跨國群聚感染事件之流行病學紀實與公衛應對 1.1 疫情爆發時序與全球擴散軌跡 2026年春季，全球公共衛生體系面臨了一場前所未有的非典型傳染病挑戰。一艘名為「洪迪亞斯號」（MV Hondius）的荷蘭籍豪華郵輪，在跨大西洋的航程中爆發了罕見的漢他病毒（Hantavirus）群聚感染事件，引發世界衛生組織（WHO）與多國疾病管制單位的緊急介入。該郵輪於2026年4月1日自阿根廷南部啟航，原訂進行為期33至35天的漫長航程，最終目的地為加那利群島與西班牙。然而，在航行初期，船上即陸續有乘客出現不明原因的嚴重急性呼吸道症候群（Severe Acute Respiratory Illness），隨著病</td>
+</tr>
+
+<tr data-kind="教師教案" data-section="1時事教學補充資料">
+  <td><span class="pill small">網頁</span></td>
+  <td><a href="https://drive.google.com/file/d/1-LRnh5t8ONo76gOxoP24eqs1WgWGvesq/view?usp=sharing" target="_blank">漢他病毒時事教學補充資料.html</a><div class="muted mini">1時事教學補充資料</div></td>
+  <td>教師教案</td>
+  <td>洪迪亞斯號漢他病毒事件 — 病理學深度解析與生物學教學模組 HANTAVIRUS / 教學版 疫情紀實 病毒結構 致病機轉 臨床處置 教學模組 總結展望</td>
+</tr>
+
+<tr data-kind="教師教案" data-section="1時事教學補充資料">
+  <td><span class="pill small">PDF</span></td>
+  <td><a href="https://drive.google.com/file/d/1BMOEEBBeVpe1YH4uvY68waqE4OARl7Vo/view?usp=sharing" target="_blank">漢他病毒時事教學補充資料.pdf</a><div class="muted mini">1時事教學補充資料</div></td>
+  <td>教師教案</td>
+  <td>豪華郵輪「洪迪亞斯號」安地斯漢他病毒爆 發事件暨病理學深度解析與生物學教學應用 第一章：洪迪亞斯號（MV Hondius）跨國群聚感染事件之 流行病學紀實與公衛應對 1.1 疫情爆發時序與全球擴散軌跡 2026年春季，全球公共衛生體系面臨了一場前所未有的非典型傳染病挑戰。一艘名為「洪迪亞斯 號」（MV Hondius）的荷蘭籍豪華郵輪，在跨大西洋的航程中爆發了罕見的漢他病毒 （Hantavirus）群聚感染事件，引發世界衛生組織（WHO）與多國疾病管制單位的緊急介入。該</td>
+</tr>
+
+<tr data-kind="教師教案" data-section="2漢他病毒科普與評量（一節課）">
+  <td><span class="pill small">Word</span></td>
+  <td><a href="https://drive.google.com/file/d/1mZX7g8zoxQh2bam4UlhN-il5bVl9Ow1A/view?usp=sharing" target="_blank">看影片學生物教案-漢他病毒.docx</a><div class="muted mini">2漢他病毒科普與評量（一節課）</div></td>
+  <td>教師教案</td>
+  <td>看影片學生物教案： 漢他病毒與免疫風暴的科學解析 臺北市麗山高中林獻升老師 使用Gemini生成 授課對象： 高中生物（選修生物：細胞與遺傳、動物體的構造與功能） 課程時間： 一節課（50 分鐘） 核心媒材： YouTube 影片【科普生物】漢坦病毒：兩次被誤認為生化武器！ （影片網址：https://youtu.be/815ULIqu-OE?si=1nt6Cy-kIDigakZ4） 一、 教學設計理念與目標</td>
+</tr>
+
+<tr data-kind="教師教案" data-section="2漢他病毒科普與評量（一節課）">
+  <td><span class="pill small">PDF</span></td>
+  <td><a href="https://drive.google.com/file/d/1r3-uCkYZbheLs3vkmNl30Ihc_WYzH8op/view?usp=sharing" target="_blank">看影片學生物教案-漢他病毒.pdf</a><div class="muted mini">2漢他病毒科普與評量（一節課）</div></td>
+  <td>教師教案</td>
+  <td>看影片學生物教案： 漢他病毒與免疫風暴的科學解析 臺北市麗山高中林獻升老師 使用 Gemini生成 授課對象： 高中生物（選修生物：細胞與遺傳、動物體的構造與功能） 課程時間： 一節課（50 分鐘） 核心媒材： YouTube 影片【科普生物】漢坦病毒：兩次被誤認為生化武器！ （影片網址：https://youtu.be/815ULIqu-OE?si=1nt6Cy-kIDigakZ4） 一、 教學設計理念與目標</td>
+</tr>
+
+<tr data-kind="教師教案" data-section="2漢他病毒科普與評量（一節課）">
+  <td><span class="pill small">Word</span></td>
+  <td><a href="https://drive.google.com/file/d/12a55aAqWcpHHEXPho8qfBtohYVd2wjJi/view?usp=sharing" target="_blank">致命的潛伏者-漢他病毒科普與評量.docx</a><div class="muted mini">2漢他病毒科普與評量（一節課）</div></td>
+  <td>教師教案</td>
+  <td>致命的潛伏者 從豪華郵輪群聚感染看漢他病毒的科學與防疫 影片資訊 網頁說明 教學簡報 壹、 郵輪上的隱形殺手：洪迪亞斯號事件 2026年春季，一艘名為「洪迪亞斯號」的豪華極地郵輪自阿根廷南部啟航，原訂橫跨大西洋前往歐洲。然而，航行不久後，船上陸續有乘客出現發燒、咳嗽、肌肉痠痛等類似重感冒的症狀。在封閉的郵輪微環境中，疫情迅速擴散，部分病患的病情在24到48小時內急遽惡化，引發嚴重的急性呼吸道症候群甚至死亡。 經過世界衛生組織（WHO）與多國專家的緊急介入與PCR檢測，證實這並非一般的流感或新冠病毒，而是令人聞之色變的安地斯株漢他病毒（Andes orthohantavirus）。這起事件震驚了全球公衛界，因為它打破了我們對傳統漢他病毒的認知。 貳、 認識病毒與病原體傳播 在生物學的分類中，病毒（Virus）是介</td>
+</tr>
+
+<tr data-kind="教師教案" data-section="2漢他病毒科普與評量（一節課）">
+  <td><span class="pill small">網頁</span></td>
+  <td><a href="https://drive.google.com/file/d/1FgpqXACODIDjMqjUKP062zJ38vYjxBIx/view?usp=sharing" target="_blank">致命的潛伏者-漢他病毒科普與評量.html</a><div class="muted mini">2漢他病毒科普與評量（一節課）</div></td>
+  <td>教師教案</td>
+  <td>致命的潛伏者 — 漢他病毒科普教學 選修生物 III · 免疫與公共衛生 致命的潛伏者 從豪華郵輪群聚感染看漢他病毒的科學與防疫 漢他病毒 Hantavirus 免疫學 流行病學 ⚠ 致死率 35–40%</td>
+</tr>
+
+<tr data-kind="教師教案" data-section="2漢他病毒科普與評量（一節課）">
+  <td><span class="pill small">PDF</span></td>
+  <td><a href="https://drive.google.com/file/d/14_X2nYzndB0rPnHYIpfDWH0kxXvRtBYf/view?usp=sharing" target="_blank">致命的潛伏者-漢他病毒科普與評量.pdf</a><div class="muted mini">2漢他病毒科普與評量（一節課）</div></td>
+  <td>教師教案</td>
+  <td>致命的潛伏者 從豪華郵輪群聚感染看漢他病毒的科學與防疫 影片資訊 網頁說明 教學簡報 壹、 郵輪上的隱形殺手：洪迪亞斯號事件 2026年春季，一艘名為「洪迪亞斯號」的豪華極地郵輪自阿根廷南部啟航，原訂橫跨大西洋前往 歐洲。然而，航行不久後，船上陸續有乘客出現發燒、咳嗽、肌肉痠痛等類似重感冒的症狀。在 封閉的郵輪微環境中，疫情迅速擴散，部分病患的病情在24到48小時內急遽惡化，引發嚴重的 急性呼吸道症候群甚至死亡。</td>
+</tr>
+
+<tr data-kind="教學簡報" data-section="2漢他病毒科普與評量（一節課）">
+  <td><span class="pill small">PDF</span></td>
+  <td><a href="https://drive.google.com/file/d/1Z5eFPM3CGLA0rHi_lXuP5fYW15sktYuK/view?usp=sharing" target="_blank">致命的潛伏者-漢他病毒科普與評量＿LM簡報.pdf</a><div class="muted mini">2漢他病毒科普與評量（一節課）</div></td>
+  <td>教學簡報</td>
+  <td>原始素材，可直接開啟使用。</td>
+</tr>
+
+<tr data-kind="教師教案" data-section="3深入探索漢他病毒（兩節課）">
+  <td><span class="pill small">Word</span></td>
+  <td><a href="https://drive.google.com/file/d/1n7CPVXVrN1ra7oZrMkbSVqdS7S1nJQAq/view?usp=sharing" target="_blank">0看影片學生物教案：深入探索漢他病毒.docx</a><div class="muted mini">3深入探索漢他病毒（兩節課）</div></td>
+  <td>教師教案</td>
+  <td>「看YT影片學生物探究與實作」教學教案 臺北市麗山高中林獻升老師 使用Gemini生成 課程名稱： 深入探索漢他病毒——從鼠疫荒野到郵輪風暴 總節數： 共 2 節課（每節 50 分鐘，共 100 分鐘） 核心媒材： 影片： 【科普生物】漢坦病毒：兩次被誤認為生化武器！ (https://youtu.be/815ULIqu-OE?si=1nt6Cy-kIDigakZ4) 簡介： 本影片以「洪迪亞斯號」郵輪的真實群聚感染事件為開端，深入淺出地剖析了致死率極高的「漢他病毒（Hantavirus）」。影片詳細解構了該病毒如何藉由特定受體入侵人體微血管「內皮細胞」進行無聲的複製，以及其獨特的「NSs 蛋白」如何阻斷宿主細胞的干擾素警報系統。最終，影片揭示了導致患者死亡的真正元兇並非病毒本身的毒性，而是人體免疫系統過度反應</td>
+</tr>
+
+<tr data-kind="教師教案" data-section="3深入探索漢他病毒（兩節課）">
+  <td><span class="pill small">PDF</span></td>
+  <td><a href="https://drive.google.com/file/d/1WwoyfGX_oPIKDiJMzLmJWUKekAgotT4Z/view?usp=sharing" target="_blank">0看影片學生物教案：深入探索漢他病毒.pdf</a><div class="muted mini">3深入探索漢他病毒（兩節課）</div></td>
+  <td>教師教案</td>
+  <td>「看 YT 影片學生物探究與實作」教學教案 臺北市麗山高中林獻升老師 使用Gemini生成 課程名稱： 深入探索漢他病毒——從鼠疫荒野到郵輪風暴 總節數： 共 2 節課（每節 50 分鐘，共 100 分鐘） 核心媒材： ● 影片： 【科普生物】漢坦病毒：兩次被誤認為生化武器！ (https://youtu.be/815ULIqu-OE?si=1nt6Cy-kIDigakZ4) ● 簡介： 本影片以「洪迪亞斯號」郵輪的真實群聚感染事件為開端，深入淺出地剖析了致死率</td>
+</tr>
+
+<tr data-kind="學生學習單" data-section="3深入探索漢他病毒（兩節課）">
+  <td><span class="pill small">Word</span></td>
+  <td><a href="https://drive.google.com/file/d/1VPo3ijUl8POHcVwCJD-wCjNlayKJ5Tps/view?usp=sharing" target="_blank">1深入探索漢他病毒＿學習單與試題（完整版）_Claude.docx</a><div class="muted mini">3深入探索漢他病毒（兩節課）</div></td>
+  <td>學生學習單</td>
+  <td>深入探索漢他病毒：從鼠疫荒野到郵輪風暴 副標： 時事生物教學補充｜洪迪亞斯號郵輪安地斯漢他病毒爆發事件完整解析 作者： 臺北市立麗山高中生物科林獻升老師 使用 Claude 整理生成 影片資訊 【素材 A】科普文章 開場：一場「借刀殺人」的分子陰謀 在你的高中生物課本中，免疫系統被描述為人體最精銳的「三道防線」——皮膜屏障如同城牆，吞噬細胞如同巡邏士兵，而 B 細胞與 T 細胞組成的特種部隊，則能針對特定敵人發動精準的殲滅行動。這套防禦系統在絕大多數情況下表現得忠誠而高效。然而，有一種極為狡猾的敵人，卻能精準地找到防禦系統的弱點，讓這群忠誠的士兵失控暴走，反過來「攻擊」人體自身的血管——這個敵人，就是漢他病毒（Hantavirus）。 2026 年春天，一艘名為「洪迪亞斯號」（MV Hondius）的荷蘭籍豪華</td>
+</tr>
+
+<tr data-kind="學生學習單" data-section="3深入探索漢他病毒（兩節課）">
+  <td><span class="pill small">PDF</span></td>
+  <td><a href="https://drive.google.com/file/d/1NpkUrDXPcnZ7j-e4fswgXdlmcYp9hvvP/view?usp=sharing" target="_blank">1深入探索漢他病毒＿學習單與試題（完整版）_Claude.pdf</a><div class="muted mini">3深入探索漢他病毒（兩節課）</div></td>
+  <td>學生學習單</td>
+  <td>深入探索漢他病毒：從鼠疫荒野到郵輪風暴 副標： 時事生物教學補充｜洪迪亞斯號郵輪安地斯漢他病毒爆發事件完整解析 作者： 臺北市立麗山高中生物科林獻升老師 使用 Claude 整理生成 影片資訊 【素材 A】科普文章 開場：一場「借刀殺人」的分子陰謀 在你的高中生物課本中，免疫系統被描述為人體最精銳的「三道防線」——皮膜屏障如同城 牆，吞噬細胞如同巡邏士兵，而 B 細胞與 T 細胞組成的特種部隊，則能針對特定敵人發</td>
+</tr>
+
+<tr data-kind="學生學習單" data-section="3深入探索漢他病毒（兩節課）">
+  <td><span class="pill small">Word</span></td>
+  <td><a href="https://drive.google.com/file/d/1FaAGfGmS6ylxPKIXK7Dmp8lXmjnmtF9Q/view?usp=sharing" target="_blank">2深入探索漢他病毒＿學習單.docx</a><div class="muted mini">3深入探索漢他病毒（兩節課）</div></td>
+  <td>學生學習單</td>
+  <td>深入探索漢他病毒：從鼠疫荒野到郵輪風暴 副標： 時事生物教學補充｜洪迪亞斯號郵輪安地斯漢他病毒爆發事件完整解析 作者： 臺北市立麗山高中生物科林獻升老師 使用 Claude 整理生成 影片資訊、教學簡報 【素材 A】科普文章 開場：一場「借刀殺人」的分子陰謀 在你的高中生物課本中，免疫系統被描述為人體最精銳的「三道防線」——皮膜屏障如同城牆，吞噬細胞如同巡邏士兵，而 B 細胞與 T 細胞組成的特種部隊，則能針對特定敵人發動精準的殲滅行動。這套防禦系統在絕大多數情況下表現得忠誠而高效。然而，有一種極為狡猾的敵人，卻能精準地找到防禦系統的弱點，讓這群忠誠的士兵失控暴走，反過來「攻擊」人體自身的血管——這個敵人，就是漢他病毒（Hantavirus）。 2026 年春天，一艘名為「洪迪亞斯號」（MV Hondius）的</td>
+</tr>
+
+<tr data-kind="學生學習單" data-section="3深入探索漢他病毒（兩節課）">
+  <td><span class="pill small">PDF</span></td>
+  <td><a href="https://drive.google.com/file/d/1ObR2CXQ7nEqMc4N3bclAQI1M0sNSysXc/view?usp=sharing" target="_blank">2深入探索漢他病毒＿學習單.pdf</a><div class="muted mini">3深入探索漢他病毒（兩節課）</div></td>
+  <td>學生學習單</td>
+  <td>深入探索漢他病毒：從鼠疫荒野到郵輪風暴 副標： 時事生物教學補充｜洪迪亞斯號郵輪安地斯漢他病毒爆發事件完整解析 作者： 臺北市立麗山高中生物科林獻升老師 使用 Claude 整理生成 影片資訊、教學簡報 【素材 A】科普文章 開場：一場「借刀殺人」的分子陰謀 在你的高中生物課本中，免疫系統被描述為人體最精銳的「三道防線」——皮膜屏障如同城 牆，吞噬細胞如同巡邏士兵，而 B 細胞與 T 細胞組成的特種部隊，則能針對特定敵人發</td>
+</tr>
+
+<tr data-kind="學生學習單" data-section="3深入探索漢他病毒（兩節課）">
+  <td><span class="pill small">網頁</span></td>
+  <td><a href="https://drive.google.com/file/d/1y3C0tCuMwcD0KpRpwBQ636p36JvNsga2/view?usp=sharing" target="_blank">2深入探索漢他病毒＿學習單（網頁版）.html</a><div class="muted mini">3深入探索漢他病毒（兩節課）</div></td>
+  <td>學生學習單</td>
+  <td>深入探索漢他病毒：從鼠疫荒野到郵輪風暴 深入探索漢他病毒：從鼠疫荒野到郵輪風暴 時事生物教學補充｜洪迪亞斯號郵輪安地斯漢他病毒爆發事件完整解析 作者：臺北市立麗山高中生物科林獻升老師使用 Claude 整理生成 📑 快速導覽 【素材 A】科普文章 【素材 B】深度思考五題 【素材 C】課本連結小組討論</td>
+</tr>
+
+<tr data-kind="教學簡報" data-section="3深入探索漢他病毒（兩節課）">
+  <td><span class="pill small">PDF</span></td>
+  <td><a href="https://drive.google.com/file/d/1kUhUkgOkSSvHRjbuEIeYLh7UXhRLtv8j/view?usp=sharing" target="_blank">2深入探索漢他病毒＿學習單＿LM簡報.pdf</a><div class="muted mini">3深入探索漢他病毒（兩節課）</div></td>
+  <td>教學簡報</td>
+  <td>原始素材，可直接開啟使用。</td>
+</tr>
+
+<tr data-kind="試卷考題與詳解" data-section="3深入探索漢他病毒（兩節課）">
+  <td><span class="pill small">網頁</span></td>
+  <td><a href="https://drive.google.com/file/d/1hRZIcKUTpoGbj8in69F2pNQa43Oryy7R/view?usp=sharing" target="_blank">3深入探索漢他病毒＿試卷試題(網頁版).html</a><div class="muted mini">3深入探索漢他病毒（兩節課）</div></td>
+  <td>試卷考題與詳解</td>
+  <td>深入探索漢他病毒：試卷試題 深入探索漢他病毒：從鼠疫荒野到郵輪風暴 時事生物教學補充｜洪迪亞斯號郵輪安地斯漢他病毒爆發事件完整解析 作者：臺北市立麗山高中生物科林獻升老師 ｜ 使用 AI 整理生成｜教學簡報與學習評量 第一部分：單選題（每題 3 分，共 15 題，45 分） 第二部分：多選題（每題 4 分，共 10 題，40 分） 第三部分：閱讀素養與圖表判讀題組</td>
+</tr>
+
+<tr data-kind="試卷考題與詳解" data-section="3深入探索漢他病毒（兩節課）">
+  <td><span class="pill small">Word</span></td>
+  <td><a href="https://drive.google.com/file/d/1Yfu6iLb0-H0wPbvw6s1l_y0mBRrTRHcf/view?usp=sharing" target="_blank">3深入探索漢他病毒＿試卷試題.docx</a><div class="muted mini">3深入探索漢他病毒（兩節課）</div></td>
+  <td>試卷考題與詳解</td>
+  <td>深入探索漢他病毒：從鼠疫荒野到郵輪風暴 副標： 時事生物教學補充｜洪迪亞斯號郵輪安地斯漢他病毒爆發事件完整解析 作者： 臺北市立麗山高中生物科林獻升老師 使用 Claude 整理生成 影片資訊 教學簡報。 【素材 D】學習評量 第一部分：單選題（每題 3 分，共 15 題，45 分） （ ）1. 下列有關漢他病毒基本結構與分類的敘述，何者正確？ (A) 漢他病毒的遺傳物質為雙股 DNA，外有蛋白質外殼包覆 (B) 漢他病毒屬於「舊世界」病毒株，主要引發腎症候性出血熱（HFRS） (C) 漢他病毒的基因體由三個獨立的 RNA 片段組成，分別稱為 S、M、L 片段 (D) 漢他病毒可在宿主細胞外進行自主代謝與 RNA 複製 (E) 漢他病毒的 L 片段主要編碼負責辨識宿主細胞受體的醣蛋白 （ ）2. 關於漢他病毒進</td>
+</tr>
+
+<tr data-kind="試卷考題與詳解" data-section="3深入探索漢他病毒（兩節課）">
+  <td><span class="pill small">PDF</span></td>
+  <td><a href="https://drive.google.com/file/d/1cPdxjN_7cidjZ0uG9u0Cgp_gSTFGvilW/view?usp=sharing" target="_blank">3深入探索漢他病毒＿試卷試題.pdf</a><div class="muted mini">3深入探索漢他病毒（兩節課）</div></td>
+  <td>試卷考題與詳解</td>
+  <td>深入探索漢他病毒：從鼠疫荒野到郵輪風暴 副標： 時事生物教學補充｜洪迪亞斯號郵輪安地斯漢他病毒爆發事件完整解析 作者： 臺北市立麗山高中生物科林獻升老師 使用 Claude 整理生成 影片資訊 教學簡報。 【素材 D】學習評量 第一部分：單選題（每題 3 分，共 15 題，45 分） （ ）1. 下列有關漢他病毒基本結構與分類的敘述，何者正確？ (A) 漢他病毒的遺傳物質 為雙股 DNA，外有蛋白質外殼包覆 (B) 漢他病毒屬於「舊世界」病毒株，主要引發腎症候</td>
+</tr>
+
+<tr data-kind="教學簡報" data-section="3深入探索漢他病毒（兩節課）">
+  <td><span class="pill small">PDF</span></td>
+  <td><a href="https://drive.google.com/file/d/1lrKAydUHhz_r0R1QxdKvvy5ZTjTEB8X8/view?usp=sharing" target="_blank">3深入探索漢他病毒＿試卷試題＿LM簡報.pdf</a><div class="muted mini">3深入探索漢他病毒（兩節課）</div></td>
+  <td>教學簡報</td>
+  <td>原始素材，可直接開啟使用。</td>
+</tr>
+
+<tr data-kind="教師教案" data-section="4漢他病毒科普與評量設計（兩節課）">
+  <td><span class="pill small">網頁</span></td>
+  <td><a href="https://drive.google.com/file/d/1x0U1_--9JC-Xj2O2sxfus6jH4SmHm7x5/view?usp=sharing" target="_blank">漢他病毒科普與評量設計(網頁版).html</a><div class="muted mini">4漢他病毒科普與評量設計（兩節課）</div></td>
+  <td>教師教案</td>
+  <td>漢他病毒科普與評量設計｜互動教學講義 漢他病毒與現代公共衛生 從基礎生物學到洪迪亞斯號郵輪事件的科學解析｜教師講課與學生自學專用 引言與科學史 病毒學特徵 傳播與宿主 臨床病理 免疫學機制</td>
+</tr>
+
+<tr data-kind="教師教案" data-section="4漢他病毒科普與評量設計（兩節課）">
+  <td><span class="pill small">Word</span></td>
+  <td><a href="https://drive.google.com/file/d/1iQGgQo7MB1ZZLfCaZGJQ2fK35Sy-0Nrj/view?usp=sharing" target="_blank">漢他病毒科普與評量設計_gemini.docx</a><div class="muted mini">4漢他病毒科普與評量設計（兩節課）</div></td>
+  <td>教師教案</td>
+  <td>漢他病毒與現代公共衛生：從基礎生物學到洪迪亞斯號郵輪事件的科學解析 作者： 臺北市立麗山高中生物科林獻升老師 使用 Gemini 整理生成 引言與科學史背景 在人類與傳染性疾病對抗的漫長歷史中，人畜共通傳染病始終是全球公共衛生領域面臨的重大挑戰。漢他病毒（Hantavirus）作為一種由齧齒類動物傳播的致命病原體，其發現與研究歷程充滿了流行病學與分子生物學的重大突破。根據醫學史記載，早在1930年代第二次世界大戰爆發前，俄羅斯阿穆爾河（即黑龍江）沿岸及瑞典地區便已有類似「腎症候群出血熱」（Hemorrhagic Fever with Renal Syndrome, HFRS）的零星病例報告。然而，該疾病真正引起全球醫學界的高度關注與系統性研究，是在1950年至1953年的韓戰期間。當時超過三千名駐紮於朝鮮半島的</td>
+</tr>
+
+<tr data-kind="教師教案" data-section="4漢他病毒科普與評量設計（兩節課）">
+  <td><span class="pill small">PDF</span></td>
+  <td><a href="https://drive.google.com/file/d/1Cj9hGde-4kLjYrAaQnfNx6qR4UNl9moQ/view?usp=sharing" target="_blank">漢他病毒科普與評量設計_gemini.pdf</a><div class="muted mini">4漢他病毒科普與評量設計（兩節課）</div></td>
+  <td>教師教案</td>
+  <td>漢他病毒與現代公共衛生：從基礎生物學到 洪迪亞斯號郵輪事件的科學解析 作者： 臺北市立麗山高中生物科林獻升老師 使用 Gemini 整理生成 引言與科學史背景 在人類與傳染性疾病對抗的漫長歷史中，人畜共通傳染病始終是全球公共衛生領域面臨的重大挑 戰。漢他病毒（Hantavirus）作為一種由齧齒類動物傳播的致命病原體，其發現與研究歷程充滿 了流行病學與分子生物學的重大突破。根據醫學史記載，早在1930年代第二次世界大戰爆發 前，俄羅斯阿穆爾河（即黑龍江）沿岸及瑞典地區便已有類似「腎症候群出血熱」</td>
+</tr>
+
+<tr data-kind="學生學習單" data-section="5YT影片學習單">
+  <td><span class="pill small">Word</span></td>
+  <td><a href="https://drive.google.com/file/d/1h6MldDO5uI6TZew9-3nEOQumFGHE7dCX/view?usp=sharing" target="_blank">漢他病毒YT影片_挺健康.docx</a><div class="muted mini">5YT影片學習單</div></td>
+  <td>學生學習單</td>
+  <td>《台灣確診曾創 25 年新高！為何我們無法完全杜絕漢他病毒？》 影片長度： 製作頻道：挺健康 Team Health https://youtu.be/SkY1bqFeQUw?si=IBheeI8BVAnRXDKr 解析宗旨：透視台灣公共衛生盲區，解析人畜共通病毒的環境適應力，並提供經科學證實的居家除毒指南。 🎬 影片段落一：引言與警訊——隱藏在都市暗處的「無聲殺手」 【時間軸：00:00 - 02:15】 🎙️ 逐字核心內容與旁白脈絡 「你以為漢他病毒離你很遠嗎？大家都把焦點放在新冠肺炎或流感，但你知道嗎？近年來台灣的漢他病毒確診病例曾創下 年來的新高。更驚人的是，在衛生醫療如此進步的台北市大安區，竟然出現了睽違 年的首例死亡個案！這個病毒雖然不是大規模流行病，但它的致死率和隱蔽性，絕對值得我們每個人提高警覺</td>
+</tr>
+
+<tr data-kind="學生學習單" data-section="5YT影片學習單">
+  <td><span class="pill small">PDF</span></td>
+  <td><a href="https://drive.google.com/file/d/1me8E4jaeMI-ESF2uJNyEgjZUiroOKlYj/view?usp=sharing" target="_blank">漢他病毒YT影片_挺健康.pdf</a><div class="muted mini">5YT影片學習單</div></td>
+  <td>學生學習單</td>
+  <td>《台灣確診曾創 25 年新高！為何我們無法 完全杜絕漢他病毒？》 ● 影片長度： ● 製作頻道：挺健康 Team Health https://youtu.be/SkY1bqFeQUw?si=IBheeI8BVAnRXDKr ● ● 解析宗旨：透視台灣公共衛生盲區，解析人畜共通病毒的環境適應力，並提供經科學證實的 居家除毒指南。 🎬 影片段落一：引言與警訊——隱藏在都市暗處的「無聲</td>
+</tr>
+
+<tr data-kind="學生學習單" data-section="5YT影片學習單">
+  <td><span class="pill small">Word</span></td>
+  <td><a href="https://drive.google.com/file/d/1SiOLq-1kGfJzj0jE3IrUdE81UHbu7t15/view?usp=sharing" target="_blank">漢他病毒YT影片_看影片學生物學習單_GPT.docx</a><div class="muted mini">5YT影片學習單</div></td>
+  <td>學生學習單</td>
+  <td>看影片學生物學習單：漢他病毒與人體防禦 影片：〈台灣確診曾創 25 年新高！為何我們無法完全杜絕漢他病毒？〉｜適用：高中選修生物 III 第 5 章「防禦」 一、學習目標 能根據影片說明漢他病毒的自然宿主、傳播途徑與防疫盲點。 能將影片情境連結至人體三道防線、先天性免疫、發炎反應與後天性免疫。 能分析「大白肺」與血管通透性、免疫反應過強之間的關係，並提出正確居家防鼠與清潔策略。 二、觀看前：概念暖身 請在觀看前先完成，作為影片理解的前測。</td>
+</tr>
+
+<tr data-kind="學生學習單" data-section="5YT影片學習單">
+  <td><span class="pill small">PDF</span></td>
+  <td><a href="https://drive.google.com/file/d/1ByFCRUXjFHC0Sv9g_4ynHYWLnnGUyNC7/view?usp=sharing" target="_blank">漢他病毒YT影片_看影片學生物學習單_GPT.pdf</a><div class="muted mini">5YT影片學習單</div></td>
+  <td>學生學習單</td>
+  <td>看影片學生物學習單：漢他病毒與人體防禦 影片：〈台灣確診曾創 25 年新高！為何我們無法完全杜絕漢他病毒？〉｜適用：高中選修生物 III 第 5 章「防禦」 班級： 座號： 姓名： 日期： 一、學習目標 • 能根據影片說明漢他病毒的自然宿主、傳播途徑與防疫盲點。 • 能將影片情境連結至人體三道防線、先天性免疫、發炎反應與後天性免疫。 • 能分析「大白肺」與血管通透性、免疫反應過強之間的關係，並提出正確居家防鼠與清潔策略。 二、觀看前：概念暖身</td>
+</tr>
+
+<tr data-kind="學生學習單" data-section="5YT影片學習單">
+  <td><span class="pill small">網頁</span></td>
+  <td><a href="https://drive.google.com/file/d/1uxyOABVOPEj4-VGo9vewv0vySwIX7F9Z/view?usp=sharing" target="_blank">漢他病毒影片網頁.html</a><div class="muted mini">5YT影片學習單</div></td>
+  <td>學生學習單</td>
+  <td>致命的潛伏者：漢他病毒深度解析 漢他病毒解析 前言警訊 傳播與病理 致病機制 科學防疫 致命的潛伏者：漢他病毒科普與防護 台灣確診曾創25年新高！為何我們無法完全杜絕？</td>
+</tr>
+
+<tr data-kind="學生學習單" data-section="5YT影片學習單">
+  <td><span class="pill small">Word</span></td>
+  <td><a href="https://drive.google.com/file/d/1W7h5qw5kK0Tnmv58G6zWevVEiXczUJLM/view?usp=sharing" target="_blank">看YT學生物學習單＿Claude.docx</a><div class="muted mini">5YT影片學習單</div></td>
+  <td>學生學習單</td>
+  <td>看 YT 學生物 臺北市麗山高中 林獻升老師 班級：__________ 座號：__________ 姓名：____________ 一、影片資訊與內容 ● 影片名稱：《台灣確診曾創 25 年新高！為何我們無法完全杜絕漢他病毒？》 ● 製作頻道：挺健康 Team Health ● 影片連結： https://youtu.be/SkY1bqFeQUw?si=IBheeI8BVAnRXDKr ● 影片長度： 12 分 49 秒</td>
+</tr>
+
+<tr data-kind="學生學習單" data-section="5YT影片學習單">
+  <td><span class="pill small">PDF</span></td>
+  <td><a href="https://drive.google.com/file/d/1PyHLG9QhHnlTkna_UHtbEEuHre7LVhAg/view?usp=sharing" target="_blank">看YT學生物學習單＿Claude.pdf</a><div class="muted mini">5YT影片學習單</div></td>
+  <td>學生學習單</td>
+  <td>看 YT 學生物 臺北市麗山高中 林獻升老師 班級：__________ 座號：__________ 姓名：____________ 一、影片資訊與內容 ● 影片名稱：《台灣確診曾創 25 年新高！為何我們無法完全杜絕漢他病毒？》 ● 製作頻道：挺健康 Team Health ● 影片連結： https://youtu.be/SkY1bqFeQUw?si=IBheeI8BVAnRXDKr ● 影片長度： 12 分 49 秒</td>
+</tr>
+
+<tr data-kind="學生學習單" data-section="5YT影片學習單">
+  <td><span class="pill small">Word</span></td>
+  <td><a href="https://drive.google.com/file/d/1GLYgFZF8MLsqpFcpM_9frbLiv2uxUr0D/view?usp=sharing" target="_blank">看YT影片學生物：漢他病毒科普與評量_Gemini.docx</a><div class="muted mini">5YT影片學習單</div></td>
+  <td>學生學習單</td>
+  <td>看YT影片學生物：漢他病毒科普與評量 《台灣確診曾創25年新高！為何我們無法完全杜絕漢他病毒？》 臺北市麗山高中林獻升老師 Gemini協助製作 影片連結：https://youtu.be/SkY1bqFeQUw 製作頻道：挺健康 Team Health 第一部分：科普閱讀與影片重點導讀 壹、引言與警訊——隱藏在都市暗處的「無聲殺手」 大家平時多將焦點放在新冠肺炎或流感，但近年來台灣的漢他病毒（Hantavirus）確診病例曾創下25年來的新高。更驚人的是，在衛生醫療高度發展的台北市中心（如大安區），竟然也出現了睽違多年的死亡個案。漢他病毒雖然不是大規模的流行病，但其隱蔽性與高致死率，絕對值得我們提高警覺。</td>
+</tr>
+
+<tr data-kind="學生學習單" data-section="5YT影片學習單">
+  <td><span class="pill small">PDF</span></td>
+  <td><a href="https://drive.google.com/file/d/1IAP6g1_I5SkvO7mbSAQGEiGpCx66rw_d/view?usp=sharing" target="_blank">看YT影片學生物：漢他病毒科普與評量_Gemini.pdf</a><div class="muted mini">5YT影片學習單</div></td>
+  <td>學生學習單</td>
+  <td>看 YT 影片學生物：漢他病毒科普與評量 《台灣確診曾創 25 年新高！為何我們無法完全杜絕漢他病毒？》 臺北市麗山高中林獻升老師 Gemini協助製作 適用章節 免疫系統、生物多樣性與環境、公共衛生 學習內容 病毒傳染途徑、人畜共通傳染病、環境衛生與防疫、族群生 態 建議使用時機 搭配影片播放，作為「免疫與疾病」或「生態與環境」章節 之延伸閱讀與評量。</td>
+</tr>
+
+<tr data-kind="教師教案" data-section="6台灣漢他病毒">
+  <td><span class="pill small">圖片</span></td>
+  <td><a href="https://drive.google.com/file/d/1YlDiBAIZu9kL4V4PXB2gVmfZL5fujiFR/view?usp=sharing" target="_blank">台灣漢他病毒.png</a><div class="muted mini">6台灣漢他病毒</div></td>
+  <td>教師教案</td>
+  <td>2048 x 2048</td>
+</tr>
+
+<tr data-kind="教師教案" data-section="6台灣漢他病毒">
+  <td><span class="pill small">Word</span></td>
+  <td><a href="https://drive.google.com/file/d/1X25vNL1BXRNB_tZgDft_xm-RFQlFhWvo/view?usp=sharing" target="_blank">台灣漢他病毒疫情分析與防治.docx</a><div class="muted mini">6台灣漢他病毒</div></td>
+  <td>教師教案</td>
+  <td>台灣漢他病毒症候群流行病學特徵、歷年病例體系分析與基隆市首爾型本土新個案專題研判報告 漢他病毒症候群（Hantavirus Syndrome）為《法定傳染病防治法》編列之第二類人畜共通傳染病，其流行病學結構與環境中囓齒類動物的分布密度、人類職業暴露型態以及微環境的公共衛生防堵成效息息相關 1。由於該病毒主要經由帶原鼠類的排泄物、分泌物或唾液進行媒介，在都會化密集度高、地下基礎設施雜亂或特定清潔作業環境中，極易形成潛在的職業暴露風險 1。本報告針對 年 月 日於基隆市確診之本土首爾型漢他病毒新病例進行詳細的新聞報導還原與流行病學分析，並系統性彙整台灣歷年病例特徵、病毒學特徵及科學防制指引，以供公共衛生及防疫同仁參考 3。 基隆市本土首爾型漢他病毒確診事件：新聞報導與疫情報導全貌 年 月 日晚間，基隆市傳出疑似漢他</td>
+</tr>
+
+<tr data-kind="教師教案" data-section="6台灣漢他病毒">
+  <td><span class="pill small">PDF</span></td>
+  <td><a href="https://drive.google.com/file/d/1eS-edSx_1sDLhrSSZblXCtSEAgK7JbfX/view?usp=sharing" target="_blank">台灣漢他病毒疫情分析與防治.pdf</a><div class="muted mini">6台灣漢他病毒</div></td>
+  <td>教師教案</td>
+  <td>台灣漢他病毒症候群流行病學特徵、歷年病 例體系分析與基隆市首爾型本土新個案專題 研判報告 漢他病毒症候群（Hantavirus Syndrome）為《法定傳染病防治法》編列之第二類人畜共通傳染病， 其流行病學結構與環境中囓齒類動物的分布密度、人類職業暴露型態以及微環境的公共衛生防 堵成效息息相關 1。由於該病毒主要經由帶原鼠類的排泄物、分泌物或唾液進行媒介，在都會化密 集度高、地下基礎設施雜亂或特定清潔作業環境中，極易形成潛在的職業暴露風險 1。本報告針對 年 月 日於基隆市確診之本土首爾型漢他病毒新病例進行詳細的新聞報導還原</td>
+</tr>
+
+<tr data-kind="教學簡報" data-section="6台灣漢他病毒">
+  <td><span class="pill small">PDF</span></td>
+  <td><a href="https://drive.google.com/file/d/1rficjaSiYOHZ-lfWjDyVsHrV4K3ilQhQ/view?usp=sharing" target="_blank">台灣漢他病毒＿簡報.pdf</a><div class="muted mini">6台灣漢他病毒</div></td>
+  <td>教學簡報</td>
+  <td>原始素材，可直接開啟使用。</td>
+</tr></tbody></table>
+</section>
+
+<section>
+  <div class="callout"><div><h2>Padlet 教材資源牆</h2><p>首頁標題下已放入 Padlet 連結；這裡再次提供，方便課中投影或分享給學生。</p></div><a class="btn" href="https://padlet.com/linxiansheng2_1/padlet-myrt8r0163v8tm6k" target="_blank">開啟 Padlet</a></div>
+</section>
+<footer>臺北市麗山高中生物科林獻升老師製作。此網頁彙整本資料夾內既有教學文件與影音圖像素材，所有按鈕均連回原始檔案或使用者提供之影片連結。</footer>
+<script>
+const search = document.querySelector('#search');
+const kind = document.querySelector('#kind');
+const rows = [...document.querySelectorAll('#resourceBody tr')];
+function applyFilter() {
+  const q = search.value.trim().toLowerCase();
+  const k = kind.value;
+  rows.forEach(row => {
+    const text = row.innerText.toLowerCase();
+    const okText = !q || text.includes(q);
+    const okKind = !k || row.dataset.kind === k;
+    row.style.display = okText && okKind ? '' : 'none';
+  });
+}
+search.addEventListener('input', applyFilter);
+kind.addEventListener('change', applyFilter);
+</script>
+</body>
+</html>

@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>致命的潛伏者 — 漢他病毒科普教學</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg2: #161b22;
+    --bg3: #1c2128;
+    --surface: #21262d;
+    --border: #30363d;
+    --red: #e74c3c;
+    --red-dim: #c0392b;
+    --red-glow: rgba(231, 76, 60, 0.18);
+    --amber: #f39c12;
+    --amber-dim: rgba(243, 156, 18, 0.15);
+    --teal: #1abc9c;
+    --teal-dim: rgba(26, 188, 156, 0.12);
+    --blue: #3498db;
+    --blue-dim: rgba(52, 152, 219, 0.12);
+    --purple: #9b59b6;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --text-dim: #6e7681;
+    --serif: 'Noto Serif TC', serif;
+    --sans: 'Noto Sans TC', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: relative;
+    background: linear-gradient(135deg, #0d1117 0%, #1a0a0a 60%, #0d1117 100%);
+    padding: 80px 40px 60px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 50% 30%, rgba(231,76,60,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 30% 50% at 80% 60%, rgba(52,152,219,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .virus-deco {
+    position: absolute;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    border: 1px solid rgba(231,76,60,0.08);
+    top: -60px; right: -40px;
+    animation: spin 40s linear infinite;
+  }
+  .virus-deco::before {
+    content: '';
+    position: absolute;
+    inset: 20px;
+    border-radius: 50%;
+    border: 1px dashed rgba(231,76,60,0.12);
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .tag-line {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    opacity: 0.85;
+  }
+  header h1 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 900;
+    line-height: 1.2;
+    color: #fff;
+    position: relative;
+  }
+  header h1 em {
+    font-style: normal;
+    color: var(--red);
+  }
+  .subtitle {
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+  .meta-badges {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .badge {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: var(--mono);
+  }
+  .badge.alert { border-color: var(--red); color: var(--red); background: var(--red-glow); }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,17,23,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav a {
+    flex-shrink: 0;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    white-space: nowrap;
+  }
+  nav a:hover, nav a.active {
+    color: var(--red);
+    border-color: var(--red);
+  }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  section {
+    padding: 64px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── SECTION HEADER ── */
+  .sec-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .sec-title {
+    font-family: var(--serif);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 28px;
+    line-height: 1.3;
+  }
+  .sec-title span { color: var(--red); }
+
+  /* ── STORY CARD ── */
+  .story-card {
+    background: linear-gradient(135deg, var(--bg2), var(--bg3));
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--red);
+    border-radius: 8px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .story-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 40%;
+    background: radial-gradient(ellipse at right, rgba(231,76,60,0.04), transparent);
+  }
+  .story-card p { color: #c9d1d9; font-size: 16px; }
+  .story-card .highlight {
+    color: var(--red);
+    font-weight: 600;
+  }
+
+  /* ── INFO BLOCKS ── */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+    margin: 28px 0;
+  }
+  .info-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 22px 24px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .info-card:hover {
+    border-color: var(--red);
+    transform: translateY(-2px);
+  }
+  .info-card .icon {
+    font-size: 24px;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .info-card h4 {
+    font-family: var(--serif);
+    font-size: 15px;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .info-card p { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 32px; margin: 28px 0; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 8px; bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--red), var(--blue), var(--teal));
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 32px;
+  }
+  .tl-dot {
+    position: absolute;
+    left: -28px;
+    top: 4px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--red);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 8px rgba(231,76,60,0.5);
+  }
+  .tl-year {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--amber);
+    margin-bottom: 4px;
+  }
+  .tl-item h4 { font-family: var(--serif); font-size: 16px; color: #fff; margin-bottom: 6px; }
+  .tl-item p { font-size: 14px; color: var(--text-muted); }
+
+  /* ── MECHANISM FLOW ── */
+  .flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 28px 0;
+  }
+  .flow-step {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    padding: 20px 24px;
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    position: relative;
+  }
+  .flow-step:first-child { border-radius: 8px 8px 0 0; }
+  .flow-step:last-child { border-radius: 0 0 8px 8px; }
+  .flow-step + .flow-step { border-top: none; }
+  .flow-step::after {
+    content: '↓';
+    position: absolute;
+    bottom: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--red);
+    font-size: 18px;
+    z-index: 1;
+    background: var(--bg);
+    padding: 0 8px;
+  }
+  .flow-step:last-child::after { display: none; }
+  .step-num {
+    flex-shrink: 0;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--red-glow);
+    border: 1px solid var(--red);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--red);
+    font-weight: 600;
+  }
+  .flow-step h4 { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+  .flow-step p { font-size: 14px; color: var(--text-muted); }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 28px 0;
+    font-size: 15px;
+  }
+  .compare-table th {
+    background: var(--surface);
+    padding: 14px 18px;
+    text-align: left;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--border);
+  }
+  .compare-table th:first-child { border-radius: 8px 0 0 0; }
+  .compare-table th:last-child { border-radius: 0 8px 0 0; }
+  .compare-table td {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: #c9d1d9;
+  }
+  .compare-table tr:hover td { background: var(--bg2); }
+  .compare-table .label { font-weight: 600; color: var(--text); white-space: nowrap; }
+  .tag-old { color: var(--blue); }
+  .tag-new { color: var(--red); }
+  .high { color: var(--red); font-weight: 600; }
+  .mid { color: var(--amber); font-weight: 600; }
+
+  /* ── KEY TERM ── */
+  .term {
+    display: inline-block;
+    background: var(--red-glow);
+    border: 1px solid rgba(231,76,60,0.3);
+    color: #ffb3b3;
+    padding: 1px 8px;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-family: var(--mono);
+  }
+  .term-teal {
+    background: var(--teal-dim);
+    border-color: rgba(26,188,156,0.3);
+    color: #a7f3d0;
+  }
+  .term-blue {
+    background: var(--blue-dim);
+    border-color: rgba(52,152,219,0.3);
+    color: #93c5fd;
+  }
+  .term-amber {
+    background: var(--amber-dim);
+    border-color: rgba(243,156,18,0.3);
+    color: #fcd34d;
+  }
+
+  /* ── PREVENTION BOX ── */
+  .prevention-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 28px 0;
+  }
+  @media (max-width: 600px) { .prevention-grid { grid-template-columns: 1fr; } }
+  .prev-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px 20px;
+    text-align: center;
+    background: var(--bg2);
+    transition: all 0.2s;
+  }
+  .prev-card:hover { border-color: var(--teal); transform: translateY(-3px); }
+  .prev-icon { font-size: 36px; margin-bottom: 12px; }
+  .prev-card h4 { font-family: var(--serif); font-size: 18px; color: var(--teal); margin-bottom: 8px; }
+  .prev-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── EXAM SECTION ── */
+  #exam { background: var(--bg); }
+
+  .exam-tab-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 9px 20px;
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    color: var(--text-muted);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: var(--sans);
+    transition: all 0.15s;
+  }
+  .tab-btn:hover, .tab-btn.active {
+    background: var(--red-glow);
+    border-color: var(--red);
+    color: var(--red);
+  }
+
+  .exam-panel { display: none; }
+  .exam-panel.active { display: block; }
+
+  .q-block {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px 26px;
+    margin-bottom: 16px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    position: relative;
+  }
+  .q-block:hover { border-color: var(--red); }
+  .q-block.revealed { border-color: var(--teal); }
+
+  .q-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+  }
+  .q-text {
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+  .q-options {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+  .q-options span { padding: 6px 10px; border-radius: 5px; border: 1px solid transparent; }
+  .q-options span.correct {
+    background: rgba(26,188,156,0.1);
+    border-color: var(--teal);
+    color: var(--teal);
+    font-weight: 600;
+  }
+  .q-reveal {
+    display: none;
+    margin-top: 16px;
+    padding: 14px 16px;
+    background: rgba(26,188,156,0.07);
+    border: 1px solid rgba(26,188,156,0.2);
+    border-radius: 6px;
+    font-size: 13px;
+    color: #a7f3d0;
+    line-height: 1.7;
+  }
+  .q-block.revealed .q-reveal { display: block; }
+  .q-toggle {
+    position: absolute;
+    right: 20px; top: 20px;
+    font-size: 12px;
+    color: var(--text-dim);
+    font-family: var(--mono);
+  }
+
+  /* ── EXPERIMENT ── */
+  .exp-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+  }
+  .exp-table th {
+    background: var(--surface);
+    padding: 12px 16px;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+    border: 1px solid var(--border);
+    text-align: center;
+  }
+  .exp-table td {
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    text-align: center;
+    color: #c9d1d9;
+  }
+  .exp-table td.group-a { border-left: 3px solid var(--blue); }
+  .exp-table td.group-b { border-left: 3px solid var(--red); }
+  .exp-table td.group-c { border-left: 3px solid var(--teal); }
+
+  /* Bar chart */
+  .bar-chart {
+    margin: 28px 0;
+    padding: 24px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .bar-chart h4 {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-align: center;
+    margin-bottom: 24px;
+    font-family: var(--mono);
+  }
+  .chart-area {
+    display: flex;
+    align-items: flex-end;
+    gap: 32px;
+    height: 200px;
+    justify-content: center;
+    padding-bottom: 0;
+    position: relative;
+  }
+  .chart-area::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: var(--border);
+  }
+  .bar-col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .bar {
+    width: 72px;
+    border-radius: 4px 4px 0 0;
+    transition: opacity 0.2s;
+    position: relative;
+  }
+  .bar:hover { opacity: 0.85; }
+  .bar-val {
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .bar-label { font-size: 13px; color: var(--text-muted); text-align: center; }
+
+  /* ── ANSWER BLOCKS ── */
+  .ans-block {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .ans-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 22px;
+    cursor: pointer;
+    border-bottom: 1px solid transparent;
+    transition: background 0.15s;
+  }
+  .ans-header:hover { background: var(--surface); }
+  .ans-header.open { border-bottom-color: var(--border); }
+  .ans-num {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--red);
+    flex-shrink: 0;
+  }
+  .ans-q { font-size: 15px; color: var(--text); flex: 1; }
+  .ans-arrow { color: var(--text-dim); font-size: 14px; transition: transform 0.2s; }
+  .ans-header.open .ans-arrow { transform: rotate(90deg); }
+  .ans-body { display: none; padding: 20px 22px; font-size: 14px; color: #c9d1d9; line-height: 1.8; }
+  .ans-body.open { display: block; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-dim);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+  }
+  footer strong { color: var(--text-muted); }
+
+  /* ── CALLOUT ── */
+  .callout {
+    border: 1px solid var(--border);
+    border-left-width: 4px;
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .callout.danger { border-left-color: var(--red); background: var(--red-glow); color: #fecaca; }
+  .callout.info { border-left-color: var(--blue); background: var(--blue-dim); color: #bfdbfe; }
+  .callout.success { border-left-color: var(--teal); background: var(--teal-dim); color: #a7f3d0; }
+  .callout.warn { border-left-color: var(--amber); background: var(--amber-dim); color: #fcd34d; }
+  .callout strong { display: block; margin-bottom: 4px; font-size: 13px; letter-spacing: 0.05em; }
+
+  /* misc */
+  p { margin-bottom: 12px; color: #c9d1d9; font-size: 16px; }
+  ul, ol { padding-left: 22px; margin-bottom: 12px; }
+  li { color: #c9d1d9; font-size: 15px; margin-bottom: 6px; }
+  strong { color: var(--text); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="virus-deco"></div>
+  <div class="tag-line">選修生物 III · 免疫與公共衛生</div>
+  <h1>致命的<em>潛伏者</em></h1>
+  <div class="subtitle">從豪華郵輪群聚感染看漢他病毒的科學與防疫</div>
+  <div class="meta-badges">
+    <span class="badge">漢他病毒 Hantavirus</span>
+    <span class="badge">免疫學</span>
+    <span class="badge">流行病學</span>
+    <span class="badge alert">⚠ 致死率 35–40%</span>
+    <span class="badge">人畜共通傳染病</span>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#story">郵輪事件</a>
+  <a href="#biology">病毒生物學</a>
+  <a href="#history">發現史</a>
+  <a href="#mechanism">致病機制</a>
+  <a href="#compare">新舊大陸型</a>
+  <a href="#prevention">傳播與防疫</a>
+  <a href="#exam">評量試題</a>
+  <a href="#experiment">實驗探究</a>
+</nav>
+
+<!-- ① 郵輪事件 -->
+<section id="story">
+  <div class="container">
+    <div class="sec-label">SECTION 01 · OUTBREAK</div>
+    <h2 class="sec-title">郵輪上的<span>隱形殺手</span> — 洪迪亞斯號事件</h2>
+
+    <div class="story-card">
+      <p>2026 年春季，豪華極地郵輪「洪迪亞斯號」自阿根廷南部啟航，橫跨大西洋前往歐洲。航行途中，乘客陸續出現<span class="highlight">發燒、咳嗽、肌肉痠痛</span>等類似重感冒的症狀，並在 24–48 小時內急遽惡化為嚴重的<span class="highlight">急性呼吸道症候群</span>，甚至死亡。</p>
+      <p>WHO 與多國專家緊急介入，PCR 檢測確認：這並非流感或新冠病毒，而是<span class="highlight">安地斯株漢他病毒（Andes orthohantavirus）</span>——唯一已知具備「人傳人」能力的漢他病毒株。</p>
+    </div>
+
+    <div class="callout danger">
+      <strong>⚠ 為何這起事件震驚全球公衛界？</strong>
+      傳統認知中，漢他病毒只能由嚙齒類動物傳人，不能人傳人。但此事件打破了這一認知，顯示安地斯株已具備在密閉環境中人際傳播的能力，極具大流行潛力。
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <span class="icon">🚢</span>
+        <h4>封閉的微環境</h4>
+        <p>郵輪是高密度、通風受限的密閉空間，極利於飛沫與氣膠傳播，一旦爆發將難以控制。</p>
+      </div>
+      <div class="info-card">
+        <span class="icon">🧬</span>
+        <h4>確認病原體</h4>
+        <p>PCR（聚合酶連鎖反應）是確認病毒類型的黃金標準，可在數小時內鑑定病原體種類。</p>
+      </div>
+      <div class="info-card">
+        <span class="icon">🔒</span>
+        <h4>緊急隔離措施</h4>
+        <p>WHO 要求全船就地隔離（Quarantine），防止潛伏期患者下船傳播病毒至全球社區。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ② 病毒生物學 -->
+<section id="biology">
+  <div class="container">
+    <div class="sec-label">SECTION 02 · VIROLOGY</div>
+    <h2 class="sec-title">認識<span>病毒</span>與病原體傳播</h2>
+
+    <p>病毒（Virus）是介於生物與無生物之間的微小顆粒，不具備完整細胞構造，僅由以下成分組成：</p>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <span class="icon">🧬</span>
+        <h4>核酸（遺傳物質）</h4>
+        <p>漢他病毒的遺傳物質為<strong>單股 RNA</strong>（ssRNA），分成 S、M、L 三個片段，攜帶完整的感染與複製資訊。</p>
+      </div>
+      <div class="info-card">
+        <span class="icon">🔵</span>
+        <h4>蛋白質外殼（Capsid）</h4>
+        <p>核蛋白（N protein）包覆核酸，形成保護性外殼，並協助病毒在宿主細胞內進行 RNA 的轉錄與複製。</p>
+      </div>
+      <div class="info-card">
+        <span class="icon">🟤</span>
+        <h4>套膜（Envelope）</h4>
+        <p>漢他病毒外部具有由<strong>宿主細胞膜衍生</strong>的脂質套膜，嵌有 Gn/Gc 醣蛋白，是侵入宿主細胞的關鍵工具。</p>
+      </div>
+    </div>
+
+    <div class="callout info">
+      <strong>📌 為何病毒被稱為「絕對寄生物」？</strong>
+      病毒缺乏核糖體、粒線體等細胞器，<strong>無法自行進行代謝或蛋白質合成</strong>，必須侵入活的宿主細胞，利用宿主的資源才能複製，故稱絕對寄生物。
+    </div>
+
+    <h3 style="font-family:var(--serif);font-size:1.2rem;color:#fff;margin:28px 0 14px;">漢他病毒的傳播路徑</h3>
+    <p>漢他病毒屬於<span class="term">人畜共通傳染病（Zoonosis）</span>，自然宿主為多種嚙齒類動物（老鼠、田鼠等），但病毒在老鼠體內繁殖卻不致病。</p>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="step-num">1</div>
+        <div>
+          <h4>受感染的嚙齒類動物</h4>
+          <p>老鼠（保毒宿主）體內病毒大量繁殖，但不會使其發病，病毒隨<strong>尿液、糞便、唾液</strong>排出。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">2</div>
+        <div>
+          <h4>乾燥後形成氣膠（Aerosols）</h4>
+          <p>老鼠排泄物乾燥後隨風飄散，形成帶有病毒的<strong>飛沫微粒（氣膠）</strong>，懸浮於空氣中。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">3</div>
+        <div>
+          <h4>人類吸入感染（主要途徑）</h4>
+          <p>人類吸入帶病毒的氣膠後，病毒經呼吸道黏膜侵入人體，進入血液循環系統。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">4</div>
+        <div>
+          <h4>安地斯株：人傳人（特殊！）</h4>
+          <p>安地斯株透過人與人之間的<strong>密切接觸或飛沫</strong>傳播，是目前唯一已知具人傳人能力的漢他病毒株。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ③ 發現史 -->
+<section id="history">
+  <div class="container">
+    <div class="sec-label">SECTION 03 · HISTORY OF SCIENCE</div>
+    <h2 class="sec-title">科學家的<span>堅持</span> — 漢他病毒發現史</h2>
+
+    <div class="callout warn">
+      <strong>🔬 這是一段充滿毅力的科學史，也是科學探究方法的典範。</strong>
+      從現象觀察→懷疑舊假設→提出新假說→長期實驗→獲得結論，李鎬汪博士的研究歷程完整體現了科學探究的核心精神。
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1951 年</div>
+        <h4>韓戰神祕出血熱</h4>
+        <p>超過 3,000 名美軍感染不明出血熱，<strong>致死率高達 10%</strong>。美國軍醫調查三年，懷疑是生化武器或蚊蟲叮咬，卻始終一無所獲。</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--amber)"></div>
+        <div class="tl-year">1970 年代</div>
+        <h4>李鎬汪博士接手研究</h4>
+        <p>韓國科學家李鎬汪（Ho-Wang Lee）博士<strong>不盲從過去的假設</strong>，以敏銳觀察推測病原體與嚙齒類動物有關，在漢灘江畔捕捉老鼠進行研究。</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--teal)"></div>
+        <div class="tl-year">經歷 17 年失敗後</div>
+        <h4>免疫螢光標記技術突破</h4>
+        <p>利用新興的<span class="term-teal">免疫螢光標記技術</span>（抗體+螢光劑），成功在<strong>黑線姬鼠的肺部組織</strong>中觀察到病毒抗原發出的螢光訊號。</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--blue)"></div>
+        <div class="tl-year">正式命名</div>
+        <h4>漢灘江病毒（Hantaan virus）</h4>
+        <p>解開了長達數十年的醫學謎團，並以發現地點<strong>漢灘江（Hantaan River）</strong>命名此病毒，成為漢他病毒家族的命名由來。</p>
+      </div>
+    </div>
+
+    <div class="callout success">
+      <strong>📌 免疫螢光標記技術的原理</strong>
+      將螢光物質連接在針對漢他病毒的<strong>專一性抗體</strong>上，抗體與抗原（病毒蛋白）結合後，在螢光顯微鏡下即可發出光芒，精準定位細胞內的病毒位置。這正是利用「抗體與抗原結合的專一性」。
+    </div>
+  </div>
+</section>
+
+<!-- ④ 致病機制 -->
+<section id="mechanism">
+  <div class="container">
+    <div class="sec-label">SECTION 04 · PATHOGENESIS</div>
+    <h2 class="sec-title">感染機制與致命的<span>免疫風暴</span></h2>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="step-num">①</div>
+        <div>
+          <h4>病毒入侵血管內皮細胞</h4>
+          <p>漢他病毒表面的 Gn/Gc 醣蛋白如「通行證」，與人體<span class="term">血管內皮細胞（Endothelial cells）</span>上的 β3-Integrin 受體結合，輕易進入細胞內。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">②</div>
+        <div>
+          <h4>病毒悄悄擴散至全身</h4>
+          <p>病毒在內皮細胞內靜靜繁殖，藉由血液循環散布至全身（尤其是<strong>肺部與腎臟</strong>），此時患者可能症狀輕微甚至無症狀（潛伏期約 2–4 週）。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">③</div>
+        <div>
+          <h4>免疫系統察覺並活化</h4>
+          <p><span class="term-blue">巨噬細胞、樹突細胞</span>吞噬病毒碎片後，將<strong>抗原呈現給輔助型 T 細胞（Th）</strong>，引發強烈的後天性免疫反應。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">④</div>
+        <div>
+          <h4>細胞激素過度分泌（失控！）</h4>
+          <p>免疫細胞釋放大量<span class="term">細胞激素（Cytokines）</span>，包括 IL-6、TNF-α 等，訊號完全失控，引發致命的<strong>細胞激素風暴（Cytokine Storm）</strong>。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">⑤</div>
+        <div>
+          <h4>血管通透性劇增→器官衰竭</h4>
+          <p>過量細胞激素使血管內皮細胞間隙變大，<strong>血漿大量滲漏至組織</strong>，引發肺水腫（HCPS）或腎衰竭（HFRS），最終可能導致休克死亡。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout danger">
+      <strong>⚠ 免疫風暴的弔詭：保護者變成殺手</strong>
+      細胞激素風暴中，造成器官損傷的罪魁禍首並非病毒本身直接破壞，而是人體免疫系統「過度反應」所引發的自體傷害。這也是為何強健的免疫系統反而可能讓病情更嚴重（年輕成人有時反而死亡率更高）。
+    </div>
+  </div>
+</section>
+
+<!-- ⑤ 新舊大陸比較 -->
+<section id="compare">
+  <div class="container">
+    <div class="sec-label">SECTION 05 · COMPARISON</div>
+    <h2 class="sec-title">新大陸 vs 舊大陸<span>型漢他病毒</span></h2>
+
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>比較項目</th>
+          <th class="tag-old">舊大陸型（亞洲/歐洲）</th>
+          <th class="tag-new">新大陸型（美洲）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="label">代表病毒株</td>
+          <td>漢灘江病毒（Hantaan virus）</td>
+          <td>安地斯株（Andes virus）<br>辛諾柏病毒（Sin Nombre）</td>
+        </tr>
+        <tr>
+          <td class="label">主要攻擊器官</td>
+          <td>腎臟</td>
+          <td>肺部</td>
+        </tr>
+        <tr>
+          <td class="label">引發疾病</td>
+          <td>出血熱伴腎衰竭（HFRS）</td>
+          <td>心肺症候群（HCPS）</td>
+        </tr>
+        <tr>
+          <td class="label">致死率</td>
+          <td><span class="mid">約 10–15%</span></td>
+          <td><span class="high">約 35–40%</span></td>
+        </tr>
+        <tr>
+          <td class="label">人傳人</td>
+          <td>❌ 無</td>
+          <td>✅ 安地斯株具備（目前唯一）</td>
+        </tr>
+        <tr>
+          <td class="label">天然宿主</td>
+          <td>嚙齒類（黑線姬鼠等）</td>
+          <td>嚙齒類（鹿鼠等）</td>
+        </tr>
+        <tr>
+          <td class="label">致病機制共同點</td>
+          <td colspan="2" style="text-align:center;color:var(--teal)">兩者均引發細胞激素風暴，破壞血管內皮細胞屏障功能</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout info">
+      <strong>📌 HCPS 為何致死率特別高？</strong>
+      肺部微血管通透性劇增後，血漿大量湧入肺泡，造成嚴重的<strong>急性肺水腫</strong>，患者形同在陸地上「溺水」，若不及時以葉克膜（ECMO）維持心肺功能，死亡率極高。
+    </div>
+  </div>
+</section>
+
+<!-- ⑥ 傳播與防疫 -->
+<section id="prevention">
+  <div class="container">
+    <div class="sec-label">SECTION 06 · PREVENTION</div>
+    <h2 class="sec-title">傳播追蹤與<span>防疫措施</span></h2>
+
+    <h3 style="font-family:var(--serif);font-size:1.15rem;color:#fff;margin-bottom:16px;">流行病學關鍵：第 0 號病人（Index Case）</h3>
+    <p>尋找「第 0 號病人」（首例指示個案）的目的是：</p>
+    <ul>
+      <li><strong>確認感染源頭</strong>：是「動物溢出（Spillover）」偶發事件，還是已發生人際傳播？</li>
+      <li><strong>建立接觸史傳播鏈</strong>（Contact tracing）：找出所有可能的接觸者並進行監控。</li>
+      <li><strong>制定防疫策略</strong>：區分自然疫源地範圍，決定隔離等級與措施。</li>
+    </ul>
+
+    <div class="callout warn">
+      <strong>⚠ 何謂隔離（Quarantine）？</strong>
+      在疾病<strong>潛伏期</strong>內，限制「有接觸史但尚未發病」的可疑感染者之行動，防止病原體進入健康社區。與「隔離（Isolation）」（針對已確診者）不同。
+    </div>
+
+    <h3 style="font-family:var(--serif);font-size:1.15rem;color:#fff;margin:28px 0 16px;">日常防疫：三不政策</h3>
+    <div class="prevention-grid">
+      <div class="prev-card">
+        <div class="prev-icon">🚫🐭</div>
+        <h4>不讓鼠來</h4>
+        <p>修補牆壁、紗窗破洞，封閉老鼠可能入侵的縫隙與孔洞，阻斷老鼠進入生活空間的通道。</p>
+      </div>
+      <div class="prev-card">
+        <div class="prev-icon">🚫🏠</div>
+        <h4>不讓鼠住</h4>
+        <p>定期清理地下室、倉庫、雜物堆積處，消除老鼠的築巢環境，保持環境整潔。</p>
+      </div>
+      <div class="prev-card">
+        <div class="prev-icon">🚫🍱</div>
+        <h4>不讓鼠吃</h4>
+        <p>將食物儲存在密封容器中，廚餘加蓋，不讓老鼠獲取食物來源，斷絕其生存條件。</p>
+      </div>
+    </div>
+
+    <div class="callout danger">
+      <strong>⚠ 清理鼠糞時絕對禁止的行為</strong>
+      <strong>切勿使用掃把直接掃除乾燥鼠糞！</strong>這會揚起帶有病毒的氣膠微粒。正確做法：先以稀釋漂白水（1:10）噴灑使其濕潤靜置 10 分鐘後，戴手套用濕布擦除，廢棄物密封後丟棄。同樣，<strong>禁止使用吸塵器</strong>吸除鼠糞，因排氣口會將病毒噴散至空氣中。
+    </div>
+  </div>
+</section>
+
+<!-- ⑦ 評量試題 -->
+<section id="exam">
+  <div class="container">
+    <div class="sec-label">SECTION 07 · ASSESSMENT</div>
+    <h2 class="sec-title">評量<span>試題</span>與解析</h2>
+    <p style="margin-bottom:24px;">點擊題目卡片可展開正確答案與詳解。</p>
+
+    <div class="exam-tab-bar">
+      <button class="tab-btn active" onclick="switchTab('tab-single')">單選題 (1–15)</button>
+      <button class="tab-btn" onclick="switchTab('tab-multi')">多選題 (16–25)</button>
+    </div>
+
+    <!-- 單選題 -->
+    <div class="exam-panel active" id="tab-single">
+
+      <!-- Q1 -->
+      <div class="q-block" onclick="toggleQ(this)">
+        <div class="q-toggle">點擊查看答案</div>
+        <div class="q-num">Q1 · 單選</div>
+        <div class="q-text">病毒被稱為「絕對寄生物」的主要原因為何？</div>
+        <div class="q-options">
+          <span>(A) 病毒不具遺傳物質，需依賴宿主的 DNA</span>
+          <span>(B) 病毒不具備細胞膜，無法阻擋外界環境干擾</span>
+          <span class="correct">(C) 病毒缺乏獨立代謝與合成蛋白質的酵素系統，必須在活細胞內才能繁殖</span>
+          <span>(D) 病毒只能寄生在動物細胞內，無法感染植物或細菌</span>
+          <span>(E) 病毒的生命週期中必須經過兩個以上的宿主才能存活</span>
+        </div>
+        <div class="q-reveal">
+          <strong>答案：(C)</strong><br>
+          病毒缺乏核糖體、粒線體等基本細胞構造，無法自行產生能量或合成蛋白質。必須侵入活的宿主細胞，利用宿主的代謝機制才能進行複製，故稱「絕對寄生物」。
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="q-block" onclick="toggleQ(this)">
+        <div class="q-toggle">點擊查看答案</div>
+        <div class="q-num">Q2 · 單選</div>
+        <div class="q-text">漢他病毒表面具有一層由脂質雙層構成的構造，名稱及最可能的來源為何？</div>
+        <div class="q-options">
+          <span>(A) 蛋白質外殼；由病毒自身的核糖體合成</span>
+          <span>(B) 莢膜；由宿主細胞的細胞壁特化而來</span>
+          <span class="correct">(C) 套膜（Envelope）；病毒離開宿主細胞時，由宿主的細胞膜衍生而來</span>
+          <span>(D) 穿孔素；由人體的殺手 T 細胞分泌而來</span>
+          <span>(E) 質體；由宿主細胞的細胞質直接轉化而成</span>
+        </div>
+        <div class="q-reveal">
+          <strong>答案：(C)</strong><br>
+          漢他病毒屬於套膜病毒（Enveloped virus）。套膜是病毒在「出芽（Budding）」過程中，包覆並帶走一部分宿主細胞膜所形成，成分為宿主的脂質雙層+病毒自身的醣蛋白。
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="q-block" onclick="toggleQ(this)">
+        <div class="q-toggle">點擊查看答案</div>
+        <div class="q-num">Q3 · 單選</div>
+        <div class="q-text">人類感染漢他病毒最主要的途徑為何？</div>
+        <div class="q-options">
+          <span>(A) 被帶有病毒的斑蚊或小黑蚊叮咬</span>
+          <span>(B) 食用未煮熟的豬肉或牛肉</span>
+          <span class="correct">(C) 在密閉空間吸入帶有病毒的老鼠排泄物所形成的氣膠（飛沫微粒）</span>
+          <span>(D) 飲用受到重金屬汙染的地下水</span>
+          <span>(E) 接觸到帶原者的血液而透過傷口感染</span>
+        </div>
+        <div class="q-reveal">
+          <strong>答案：(C)</strong><br>
+          漢他病毒最主要傳染途徑是吸入老鼠尿液、糞便、唾液乾燥後形成的「氣膠（Aerosols）」。蚊蟲叮咬不傳播漢他病毒（漢他病毒沒有節肢動物病媒）。
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="q-block" onclick="toggleQ(this)">
+        <div class="q-toggle">點擊查看答案</div>
+        <div class="q-num">Q4 · 單選</div>
+        <div class="q-text">李鎬汪博士使用「免疫螢光標記技術」，是利用哪一種物質與螢光劑結合，精準定位病毒？</div>
+        <div class="q-options">
+          <span>(A) 抗生素</span>
+          <span class="correct">(B) 抗體</span>
+          <span>(C) 穿孔素</span>
+          <span>(D) 干擾素</span>
+          <span>(E) 溶體酵素</span>
+        </div>
+        <div class="q-reveal">
+          <strong>答案：(B)</strong><br>
+          免疫螢光技術利用「抗體與抗原結合的高度專一性」。將螢光物質標記在針對漢他病毒的專一性抗體上，抗體結合到細胞內的病毒抗原後，在螢光顯微鏡下即可看到發光訊號。
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="q-block" onclick="toggleQ(this)">
+        <div class="q-toggle">點擊查看答案</div>
+        <div class="q-num">Q5 · 單選</div>
+        <div class="q-text">漢他病毒進入人體後，主要潛伏並感染哪一種細胞？</div>
+        <div class="q-options">
+          <span>(A) 肺泡表皮細胞</span>
+          <span class="correct">(B) 血管內皮細胞</span>
+          <span>(C) 神經元細胞</span>
+          <span>(D) 肝臟實質細胞</span>
+          <span>(E) 骨髓造血幹細胞</span>
+        </div>
+        <div class="q-reveal">
+          <strong>答案：(B)</strong><br>
+          漢他病毒表面蛋白（Gn/Gc）能與血管最內層的「內皮細胞（Endothelial cells）」上的受體（β3-Integrin）結合，進入其中潛伏繁殖，並藉血液循環散布至全身。
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="q-block" onclick="toggleQ(this)">
+        <div class="q-toggle">點擊查看答案</div>
+        <div class="q-num">Q6 · 單選</div>
+        <div class="q-text">關於「細胞激素風暴（免疫風暴）」，下列何者正確？</div>
+        <div class="q-options">
+          <span>(A) 是由於病毒釋放大量毒素，直接摧毀人體器官所致</span>
+          <span class="correct">(B) 是免疫系統過度活化，分泌過量細胞激素，導致人體自身組織受損的現象</span>
+          <span>(C) 發生此現象代表患者的免疫系統缺乏 T 細胞與 B 細胞</span>
+          <span>(D) 此現象只會發生在自體免疫疾病患者身上</span>
+          <span>(E) 是一種用來對抗病毒的特效藥</span>
+        </div>
+        <div class="q-reveal">
+          <strong>答案：(B)</strong><br>
+          細胞激素風暴是免疫系統過度反應的結果，並非病毒直接破壞。造成血管損傷、器官衰竭的元兇是人體自身大量分泌的 IL-6、TNF-α 等細胞激素，使血管通透性急增。
+        </div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="q-block" onclick="toggleQ(this)">
+        <div class="q-toggle">點擊查看答案</div>
+        <div class="q-num">Q7 · 單選</div>
+        <div class="q-text">安地斯株漢他病毒引起全球高度緊張，是因為它具有哪一項其他漢他病毒所沒有的特性？</div>
+        <div class="q-options">
+          <span>(A) 死亡率高達 100%</span>
+          <span>(B) 可以透過多種蚊蟲作為病媒傳播</span>
+          <span>(C) 病毒基因突變為 DNA 病毒</span>
+          <span class="correct">(D) 具備「人傳人」的傳染能力</span>
+          <span>(E) 可以感染植物並透過食物鏈傳播</span>
+        </div>
+        <div class="q-reveal">
+          <strong>答案：(D)</strong><br>
+          安地斯株（Andes virus）是目前唯一已知具備「人傳人」能力的漢他病毒株，首次記錄於 1996 年阿根廷埃爾博松事件。其他漢他病毒株只能由嚙齒類動物傳染給人類。
+        </div>
+      </div>
+
+      <!-- Q8 -->
+      <div class="q-block" onclick="toggleQ(this)">
+        <div class="q-toggle">點擊查看答案</div>
+        <div class="q-num">Q8 · 單選</div>
+        <div class="q-text">流行病學調查中，尋找「第 0 號病人（Index Case）」的主要意義為何？</div>
+        <div class="q-options">
+          <span>(A) 為了對第一位感染者進行法律究責</span>
+          <span>(B) 為了從其體內提取最初始的疫苗</span>
+          <span class="correct">(C) 幫助釐清疫情的源頭與傳播途徑，以利制定正確的防疫阻斷措施</span>
+          <span>(D) 第 0 號病人具有天生抗體，是唯一能治癒疾病的人</span>
+          <span>(E) 確認其基因序列，以證明病毒是人造的生化武器</span>
+        </div>
+        <div class="q-reveal">
+          <strong>答案：(C)</strong><br>
+          追蹤首例指示個案是為了：①追溯感染源頭、②建立接觸史傳播鏈（Contact tracing）、③確認是動物溢出還是人際傳播、④有效隔離潛在感染者並切斷傳染途徑。
+        </div>
+      </div>
+
+      <!-- Q9 -->
+      <div class="q-block" onclick="toggleQ(this)">
+        <div class="q-toggle">點擊查看答案</div>
+        <div class="q-num">Q9 · 單選</div>
+        <div class="q-text">HCPS 患者常因肺部積水（肺水腫）而呼吸衰竭，導致肺部積水的直接微觀生理機制為何？</div>
+        <div class="q-options">
+          <span>(A) 病毒在肺泡內大量增殖，直接撐破肺泡細胞釋放液體</span>
+          <span class="correct">(B) 免疫風暴導致微血管內皮細胞間隙增大，血管通透性增加，血漿大量滲出至肺泡</span>
+          <span>(C) 腎衰竭導致尿液逆流至肺部</span>
+          <span>(D) 巨噬細胞吞噬病毒後死亡，細胞殘骸堵塞了氣管</span>
+          <span>(E) 肺部肌肉因病毒感染而過度收縮，將組織液擠入肺泡</span>
+        </div>
+        <div class="q-reveal">
+          <strong>答案：(B)</strong><br>
+          細胞激素風暴→過量細胞激素攻擊肺部微血管內皮細胞→內皮細胞間隙增大→血管通透性劇增→血漿（水分+蛋白質）滲漏進入肺泡→急性肺水腫→患者在陸地上「溺水」。
+        </div>
+      </div>
+
+      <!-- Q10 -->
+      <div class="q-block" onclick="toggleQ(this)">
+        <div class="q-toggle">點擊查看答案</div>
+        <div class="q-num">Q10 · 單選</div>
+        <div class="q-text">清掃疑似有漢他病毒汙染的廢棄倉庫時，下列哪一項措施是錯誤的？</div>
+        <div class="q-options">
+          <span>(A) 必須配戴口罩與手套</span>
+          <span>(B) 應先開啟門窗通風至少 30 分鐘</span>
+          <span class="correct">(C) 為了快速清理，應直接使用掃把用力清掃乾燥的鼠糞</span>
+          <span>(D) 應先使用稀釋漂白水噴灑於老鼠排泄物上，待其濕潤後再清理</span>
+          <span>(E) 清理完畢後，手套與廢棄物應妥善密封包裝後丟棄</span>
+        </div>
+        <div class="q-reveal">
+          <strong>答案：(C)【這是極度危險的行為！】</strong><br>
+          直接用掃把清掃乾燥鼠糞，會揚起大量帶有病毒的氣膠微粒，極易經呼吸道感染。正確做法：先噴稀釋漂白水（1:10）使其濕潤靜置，再戴手套用濕布清理。
+        </div>
+      </div>
+
+      <!-- Q11 -->
+      <div class="q-block" onclick="toggleQ(this)">
+        <div class="q-toggle">點擊查看答案</div>
+        <div class="q-num">Q11 · 單選</div>
+        <div class="q-text">關於人體「後天性（專一性）免疫」機制，下列何者正確？</div>
+        <div class="q-options">
+          <span>(A) 巨噬細胞直接分泌大量抗體來中和漢他病毒</span>
+          <span class="correct">(B) 輔助型 T 細胞能辨識抗原，並釋放細胞激素來活化 B 細胞與胞毒 T 細胞</span>
+          <span>(C) B 細胞活化後會直接吞噬被漢他病毒感染的內皮細胞</span>
+          <span>(D) 記憶 B 細胞會分泌穿孔素，使受感染的細胞凋亡</span>
+          <span>(E) 胞毒 T 細胞活化後會轉變成漿細胞</span>
+        </div>
+        <div class="q-reveal">
+          <strong>答案：(B)</strong><br>
+          輔助型 T 細胞（Th）是後天免疫的「總指揮」：辨識抗原→分泌細胞激素→活化 B 細胞（體液免疫，B 細胞→漿細胞→分泌抗體）和胞毒 T 細胞（細胞媒介免疫→分泌穿孔素殺傷被感染細胞）。
+        </div>
+      </div>
+
+      <!-- Q12 -->
+      <div class="q-block" onclick="toggleQ(this)">
+        <div class="q-toggle">點擊查看答案</div>
+        <div class="q-num">Q12 · 單選</div>
+        <div class="q-text">下列哪一種防禦機制屬於人體對抗漢他病毒的「第一道防線」？</div>
+        <div class="q-options">
+          <span class="correct">(A) 氣管黏膜纖毛的擺動阻擋病毒進入</span>
+          <span>(B) 吞噬細胞進行吞噬作用</span>
+          <span>(C) 發炎反應引起局部紅腫熱痛</span>
+          <span>(D) 漿細胞產生專一性抗體</span>
+          <span>(E) 胞毒 T 細胞引發受感染細胞凋亡</span>
+        </div>
+        <div class="q-reveal">
+          <strong>答案：(A)</strong><br>
+          第一道防線 = 皮膜屏障（物理+化學阻擋），包括皮膚、黏膜、纖毛、汗液、胃酸等。氣管纖毛擺動+黏液屬於此類。第二道 = 吞噬與發炎。第三道（後天免疫）= 抗體與胞毒 T 細胞。
+        </div>
+      </div>
+
+      <!-- Q13 -->
+      <div class="q-block" onclick="toggleQ(this)">
+        <div class="q-toggle">點擊查看答案</div>
+        <div class="q-num">Q13 · 單選</div>
+        <div class="q-text">WHO 要求郵輪進行「隔離（Quarantine）」，核心公衛原則為何？</div>
+        <div class="q-options">
+          <span>(A) 讓船上所有人都感染以達成群體免疫</span>
+          <span class="correct">(B) 在潛伏期內限制可能有接觸史者的活動，避免病原體散播至未受感染的社區</span>
+          <span>(C) 為了節省醫療資源，讓船員自行利用船上藥物治療</span>
+          <span>(D) 確認病毒已自然突變為弱毒株後再放行</span>
+          <span>(E) 測試郵輪的通風系統是否能消滅病毒</span>
+        </div>
+        <div class="q-reveal">
+          <strong>答案：(B)</strong><br>
+          隔離（Quarantine）的核心是在「潛伏期內」限制疑似接觸者的行動，防止「還沒發病但可能已感染者」離開後形成新的傳播鏈，從而保護健康社區。
+        </div>
+      </div>
+
+      <!-- Q14 -->
+      <div class="q-block" onclick="toggleQ(this)">
+        <div class="q-toggle">點擊查看答案</div>
+        <div class="q-num">Q14 · 單選</div>
+        <div class="q-text">目前醫學上針對漢他病毒感染（HCPS）的主要治療策略為何？</div>
+        <div class="q-options">
+          <span>(A) 施打廣效型青黴素（抗生素）殺死血液中的病毒</span>
+          <span class="correct">(B) 主要依賴支持性療法（葉克膜、呼吸器）以維持患者生命跡象，等待自身免疫系統清除病毒</span>
+          <span>(C) 大量輸血以補充受損的紅血球</span>
+          <span>(D) 進行腎臟或肺臟移植手術</span>
+          <span>(E) 使用干擾素完全抑制所有免疫細胞的活動</span>
+        </div>
+        <div class="q-reveal">
+          <strong>答案：(B)</strong><br>
+          目前漢他病毒尚無特效抗病毒藥物或廣泛使用的疫苗。主要依賴「支持性療法」：氧氣、呼吸器、葉克膜（ECMO）等維持心肺功能，撐過危險期，讓自身免疫系統逐漸清除病毒。抗生素對病毒無效。
+        </div>
+      </div>
+
+      <!-- Q15 -->
+      <div class="q-block" onclick="toggleQ(this)">
+        <div class="q-toggle">點擊查看答案</div>
+        <div class="q-num">Q15 · 單選</div>
+        <div class="q-text">若欲以活體細胞培養漢他病毒以進行研究，下列哪一種培養環境最為適合？</div>
+        <div class="q-options">
+          <span>(A) 富含葡萄糖與胺基酸的無菌洋菜培養基</span>
+          <span>(B) 充滿滅菌空氣的乾燥試管</span>
+          <span class="correct">(C) 人類血管內皮細胞的組織培養液</span>
+          <span>(D) 純化的人類血漿（無細胞成分）</span>
+          <span>(E) 煮沸過濾後的牛肉萃取液</span>
+        </div>
+        <div class="q-reveal">
+          <strong>答案：(C)</strong><br>
+          病毒是絕對寄生物，必須在「活體細胞」內才能增殖。無細胞的洋菜培養基只能培養細菌，乾燥試管和純化血漿都沒有活細胞，無法培養病毒。必須使用含有活細胞的組織培養液。
+        </div>
+      </div>
+    </div><!-- /tab-single -->
+
+    <!-- 多選題 -->
+    <div class="exam-panel" id="tab-multi">
+
+      <!-- Q16 -->
+      <div class="q-block" onclick="toggleQ(this)">
+        <div class="q-toggle">點擊查看答案</div>
+        <div class="q-num">Q16 · 多選</div>
+        <div class="q-text">關於漢他病毒的生物學特徵，下列敘述哪些正確？</div>
+        <div class="q-options">
+          <span class="correct">(A) 屬於絕對寄生物 ✓</span>
+          <span>(B) 遺傳物質為雙股 DNA ✗</span>
+          <span class="correct">(C) 構造中含有由脂質構成的套膜 ✓</span>
+          <span>(D) 離開活體宿主後，在環境中可永久存活並保持活性 ✗</span>
+          <span class="correct">(E) 屬於人畜共通傳染病的病原體 ✓</span>
+        </div>
+        <div class="q-reveal">
+          <strong>答案：(A)(C)(E)</strong><br>
+          (B) 錯：漢他病毒遺傳物質是<strong>單股 RNA（ssRNA）</strong>，非雙股 DNA。(D) 錯：病毒離開活體宿主後會逐漸失去活性，暴露在陽光紫外線或漂白水下很容易被破壞。
+        </div>
+      </div>
+
+      <!-- Q17 -->
+      <div class="q-block" onclick="toggleQ(this)">
+        <div class="q-toggle">點擊查看答案</div>
+        <div class="q-num">Q17 · 多選</div>
+        <div class="q-text">下列哪些途徑是漢他病毒可能的傳染方式？</div>
+        <div class="q-options">
+          <span class="correct">(A) 吸入帶有老鼠排泄物微粒的氣膠 ✓</span>
+          <span>(B) 遭到帶有病毒的埃及斑蚊叮咬 ✗</span>
+          <span class="correct">(C) 食用被老鼠尿液汙染的食物 ✓</span>
+          <span class="correct">(D) 安地斯株可透過人與人的密切接觸傳播 ✓</span>
+          <span class="correct">(E) 透過輸血傳染給未受感染者（血液中含有病毒時）✓</span>
+        </div>
+        <div class="q-reveal">
+          <strong>答案：(A)(C)(D)(E)</strong><br>
+          (B) 錯：漢他病毒的傳染途徑<strong>不包含蚊蟲病媒</strong>，沒有節肢動物做為傳播媒介。氣膠吸入是最主要途徑(A)，食入被汙染食物(C)、安地斯株的人傳人(D)、血液傳染(E)也是可能途徑。
+        </div>
+      </div>
+
+      <!-- Q18 -->
+      <div class="q-block" onclick="toggleQ(this)">
+        <div class="q-toggle">點擊查看答案</div>
+        <div class="q-num">Q18 · 多選</div>
+        <div class="q-text">當漢他病毒引發「細胞激素風暴」時，患者體內會發生哪些生理變化？</div>
+        <div class="q-options">
+          <span class="correct">(A) 免疫細胞過度分泌 IL-6、TNF-α 等細胞激素 ✓</span>
+          <span class="correct">(B) 血管內皮細胞間隙變大，血管通透性急遽增加 ✓</span>
+          <span class="correct">(C) 大量血漿滲出微血管，進入組織或肺泡中 ✓</span>
+          <span>(D) 血壓因大量體液流失而急遽上升 ✗</span>
+          <span class="correct">(E) 可能導致急性呼吸窘迫症候群（ARDS）或休克 ✓</span>
+        </div>
+        <div class="q-reveal">
+          <strong>答案：(A)(B)(C)(E)</strong><br>
+          (D) 錯：大量體液從血管滲漏到組織中後，循環血量不足，血壓會「<strong>急遽下降</strong>」引發休克，而非上升。這是漢他病毒 HCPS 休克的主要機制。
+        </div>
+      </div>
+
+      <!-- Q19 -->
+      <div class="q-block" onclick="toggleQ(this)">
+        <div class="q-toggle">點擊查看答案</div>
+        <div class="q-num">Q19 · 多選</div>
+        <div class="q-text">李鎬汪博士的研究中，下列哪些屬於標準的「科學探究」過程？</div>
+        <div class="q-options">
+          <span class="correct">(A) 觀察到美軍士兵發生不明原因出血熱（觀察現象）✓</span>
+          <span class="correct">(B) 推測病原體可能與當地老鼠有關（提出假說）✓</span>
+          <span>(C) 直接宣告該疾病是美國本土帶來的流感（未加驗證即下結論）✗</span>
+          <span class="correct">(D) 在漢灘江邊持續捕捉老鼠並進行解剖檢驗（進行實驗與收集數據）✓</span>
+          <span class="correct">(E) 利用免疫螢光技術證實老鼠體內帶有與病患體內相同的抗原（分析數據並獲得結論）✓</span>
+        </div>
+        <div class="q-reveal">
+          <strong>答案：(A)(B)(D)(E)</strong><br>
+          科學探究步驟：觀察現象(A) → 提出假說(B) → 設計實驗收集數據(D) → 分析數據獲得結論(E)。(C) 屬於主觀臆測，未經實驗驗證即下結論，違反科學實證精神，故不選。
+        </div>
+      </div>
+
+      <!-- Q20 -->
+      <div class="q-block" onclick="toggleQ(this)">
+        <div class="q-toggle">點擊查看答案</div>
+        <div class="q-num">Q20 · 多選</div>
+        <div class="q-text">針對「洪迪亞斯號」郵輪群聚感染事件，下列哪些公衛措施有助於控制疫情？</div>
+        <div class="q-options">
+          <span>(A) 立即將有症狀者與無症狀者完全混居以建立群體免疫 ✗</span>
+          <span class="correct">(B) 進行疫調，確認所有乘客的接觸史 ✓</span>
+          <span>(C) 封閉船艙，開啟內部循環空調（不引入外氣）✗</span>
+          <span class="correct">(D) 對船上人員進行 PCR 篩檢，隔離陽性患者 ✓</span>
+          <span class="correct">(E) 穿著防護裝備的專門人員對郵輪環境進行徹底消毒 ✓</span>
+        </div>
+        <div class="q-reveal">
+          <strong>答案：(B)(D)(E)</strong><br>
+          (A) 讓所有人感染會造成大規模傷亡，嚴重違背公衛倫理。(C) 開啟內部循環空調會使病毒在各船艙間傳播，應引入外氣並裝設 HEPA 濾網。(B)(D)(E) 是正確的疫調、篩檢隔離與環境消毒措施。
+        </div>
+      </div>
+
+      <!-- Q21 -->
+      <div class="q-block" onclick="toggleQ(this)">
+        <div class="q-toggle">點擊查看答案</div>
+        <div class="q-num">Q21 · 多選</div>
+        <div class="q-text">後天性免疫反應中，下列細胞與其主要功能的配對，哪些正確？</div>
+        <div class="q-options">
+          <span class="correct">(A) 巨噬細胞：吞噬病毒，並將抗原呈現給 T 細胞 ✓</span>
+          <span>(B) 輔助型 T 細胞：分泌抗體，直接中和病毒 ✗</span>
+          <span class="correct">(C) 胞毒 T 細胞：分泌穿孔素與顆粒酶，促使受感染的內皮細胞凋亡 ✓</span>
+          <span class="correct">(D) 漿細胞：由 B 細胞分化而來，負責產生專一性抗體 ✓</span>
+          <span>(E) 記憶細胞：在首次感染時負責消滅病毒，之後便會自然死亡消失 ✗</span>
+        </div>
+        <div class="q-reveal">
+          <strong>答案：(A)(C)(D)</strong><br>
+          (B) 錯：分泌抗體的是<strong>漿細胞</strong>，輔助型 T 細胞分泌的是細胞激素（用於活化其他免疫細胞）。(E) 錯：記憶細胞在首次感染後長期存留於體內，在再次接觸相同抗原時能迅速大量增殖，這是疫苗有效的原理。
+        </div>
+      </div>
+
+      <!-- Q22 -->
+      <div class="q-block" onclick="toggleQ(this)">
+        <div class="q-toggle">點擊查看答案</div>
+        <div class="q-num">Q22 · 多選</div>
+        <div class="q-text">關於漢他病毒新、舊大陸型的比較，下列敘述哪些正確？</div>
+        <div class="q-options">
+          <span class="correct">(A) 舊大陸型（如漢灘江病毒）主要攻擊腎臟 ✓</span>
+          <span class="correct">(B) 新大陸型（如安地斯株）主要攻擊肺部 ✓</span>
+          <span>(C) 舊大陸型的致死率通常高於新大陸型 ✗</span>
+          <span class="correct">(D) 兩者皆會破壞血管內皮細胞的屏障功能 ✓</span>
+          <span>(E) 兩者的天然宿主皆為節肢動物 ✗</span>
+        </div>
+        <div class="q-reveal">
+          <strong>答案：(A)(B)(D)</strong><br>
+          (C) 錯：新大陸型 HCPS 致死率約 35–40%，<strong>高於</strong>舊大陸型 HFRS 的 10–15%。(E) 錯：兩者的天然宿主皆為<strong>嚙齒類動物（老鼠）</strong>，非節肢動物。
+        </div>
+      </div>
+
+      <!-- Q23 -->
+      <div class="q-block" onclick="toggleQ(this)">
+        <div class="q-toggle">點擊查看答案</div>
+        <div class="q-num">Q23 · 多選</div>
+        <div class="q-text">下列哪些症狀或檢驗結果，可能出現在 HCPS 重症患者身上？</div>
+        <div class="q-options">
+          <span class="correct">(A) X 光顯示肺部有大面積浸潤（肺部積水）✓</span>
+          <span>(B) 血液中白血球數量急遽下降至接近零 ✗</span>
+          <span class="correct">(C) 血液中可檢測出極高濃度的發炎性細胞激素 ✓</span>
+          <span class="correct">(D) 缺氧、呼吸急促 ✓</span>
+          <span class="correct">(E) 嚴重休克、血壓下降 ✓</span>
+        </div>
+        <div class="q-reveal">
+          <strong>答案：(A)(C)(D)(E)</strong><br>
+          (B) 錯：病毒感染期間白血球通常「升高」或出現非典型淋巴球增多，免疫風暴更涉及大量免疫細胞活化，<strong>不會降至接近零</strong>（接近零通常是骨髓抑制或免疫缺陷的表現）。
+        </div>
+      </div>
+
+      <!-- Q24 -->
+      <div class="q-block" onclick="toggleQ(this)">
+        <div class="q-toggle">點擊查看答案</div>
+        <div class="q-num">Q24 · 多選</div>
+        <div class="q-text">落實防範漢他病毒的「三不政策」，下列哪些居家做法是正確的？</div>
+        <div class="q-options">
+          <span class="correct">(A) 修補家中牆壁或紗窗的破洞，阻斷老鼠通道 ✓（不讓鼠來）</span>
+          <span>(B) 將廚餘桶打開通風，避免發臭 ✗</span>
+          <span class="correct">(C) 將食物儲存在密封的塑膠或玻璃容器中 ✓（不讓鼠吃）</span>
+          <span>(D) 發現老鼠糞便時，立刻用吸塵器吸除 ✗</span>
+          <span class="correct">(E) 定期清理地下室、倉庫等雜物堆積處 ✓（不讓鼠住）</span>
+        </div>
+        <div class="q-reveal">
+          <strong>答案：(A)(C)(E)</strong><br>
+          (B) 錯：廚餘桶打開會吸引老鼠，應加蓋密封。(D) 錯：使用吸塵器吸除乾燥鼠糞，排氣口會將帶有病毒的微粒噴散至空氣中，造成吸入性感染，<strong>絕對禁止</strong>。
+        </div>
+      </div>
+
+      <!-- Q25 -->
+      <div class="q-block" onclick="toggleQ(this)">
+        <div class="q-toggle">點擊查看答案</div>
+        <div class="q-num">Q25 · 多選</div>
+        <div class="q-text">關於病毒與宿主細胞的交互作用，下列敘述哪些正確？</div>
+        <div class="q-options">
+          <span class="correct">(A) 病毒表面蛋白必須與宿主細胞膜上的特定受體結合，才能進入細胞 ✓</span>
+          <span>(B) 漢他病毒進入內皮細胞後，會立即將細胞溶解破壞 ✗</span>
+          <span class="correct">(C) 病毒的核酸會利用宿主細胞的核糖體來合成病毒的蛋白質 ✓</span>
+          <span class="correct">(D) 套膜病毒在離開宿主細胞時，通常會以「出芽（Budding）」的方式進行 ✓</span>
+          <span>(E) 所有病毒一旦進入人體，人體的干擾素就能 100% 抑制其複製 ✗</span>
+        </div>
+        <div class="q-reveal">
+          <strong>答案：(A)(C)(D)</strong><br>
+          (B) 錯：漢他病毒進入內皮細胞後<strong>不會立刻溶解破壞細胞</strong>，而是靜悄悄繁殖潛伏，後來的細胞損傷主要來自免疫攻擊。(E) 錯：干擾素能干擾病毒複製但<strong>無法 100% 抑制</strong>，病毒量大或免疫失調時仍可成功感染。
+        </div>
+      </div>
+
+    </div><!-- /tab-multi -->
+  </div>
+</section>
+
+<!-- ⑧ 實驗探究 -->
+<section id="experiment">
+  <div class="container">
+    <div class="sec-label">SECTION 08 · EXPERIMENTAL INQUIRY</div>
+    <h2 class="sec-title">實驗探究<span>作圖題</span></h2>
+    <p>科學家進行體外細胞實驗，探討新型藥物 Drug-X（細胞激素 X 受體阻斷劑）對漢他病毒感染的療效。</p>
+
+    <h3 style="font-family:var(--serif);font-size:1.1rem;color:var(--text-muted);margin:24px 0 12px;font-weight:400;">實驗設計</h3>
+    <table class="exp-table">
+      <thead>
+        <tr>
+          <th>組別</th>
+          <th>處理方式</th>
+          <th>病毒核酸拷貝數（48h）</th>
+          <th>血管通透性指數（48h）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="group-a"><strong>A 組</strong> 控制組</td>
+          <td>未感染病毒</td>
+          <td>0</td>
+          <td>1.0（基準值）</td>
+        </tr>
+        <tr>
+          <td class="group-b"><strong>B 組</strong> 感染組</td>
+          <td>加入安地斯株病毒</td>
+          <td>8 × 10⁶</td>
+          <td>4.5</td>
+        </tr>
+        <tr>
+          <td class="group-c"><strong>C 組</strong> 實驗組</td>
+          <td>病毒 + Drug-X</td>
+          <td>7.8 × 10⁶</td>
+          <td>1.5</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="bar-chart">
+      <h4>血管通透性指數比較（Bar Chart）— 漢他病毒感染與 Drug-X 處理對內皮細胞血管通透性的影響</h4>
+      <div style="display:flex;gap:16px;">
+        <div style="display:flex;flex-direction:column;justify-content:space-between;height:220px;padding-bottom:28px;">
+          <span style="font-size:11px;color:var(--text-dim);font-family:var(--mono)">5.0</span>
+          <span style="font-size:11px;color:var(--text-dim);font-family:var(--mono)">4.0</span>
+          <span style="font-size:11px;color:var(--text-dim);font-family:var(--mono)">3.0</span>
+          <span style="font-size:11px;color:var(--text-dim);font-family:var(--mono)">2.0</span>
+          <span style="font-size:11px;color:var(--text-dim);font-family:var(--mono)">1.0</span>
+          <span style="font-size:11px;color:var(--text-dim);font-family:var(--mono)">0</span>
+        </div>
+        <div style="flex:1;position:relative;">
+          <!-- grid lines -->
+          <div style="position:absolute;inset:0;bottom:28px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;">
+            <div style="height:1px;background:var(--border);width:100%"></div>
+            <div style="height:1px;background:var(--border);width:100%"></div>
+            <div style="height:1px;background:var(--border);width:100%"></div>
+            <div style="height:1px;background:var(--border);width:100%"></div>
+            <div style="height:1px;background:var(--border);width:100%"></div>
+            <div style="height:1px;background:var(--border);width:100%"></div>
+          </div>
+          <div class="chart-area">
+            <div class="bar-col">
+              <div class="bar" style="height:40px;background:var(--blue);box-shadow:0 0 12px rgba(52,152,219,0.3);">
+                <span class="bar-val" style="color:var(--blue)">1.0</span>
+              </div>
+              <div class="bar-label">A 組<br><span style="font-size:11px;color:var(--text-dim)">控制組</span></div>
+            </div>
+            <div class="bar-col">
+              <div class="bar" style="height:180px;background:var(--red);box-shadow:0 0 16px rgba(231,76,60,0.4);">
+                <span class="bar-val" style="color:var(--red)">4.5</span>
+              </div>
+              <div class="bar-label">B 組<br><span style="font-size:11px;color:var(--text-dim)">感染組</span></div>
+            </div>
+            <div class="bar-col">
+              <div class="bar" style="height:60px;background:var(--teal);box-shadow:0 0 12px rgba(26,188,156,0.3);">
+                <span class="bar-val" style="color:var(--teal)">1.5</span>
+              </div>
+              <div class="bar-label">C 組<br><span style="font-size:11px;color:var(--text-dim)">病毒+Drug-X</span></div>
+            </div>
+          </div>
+          <div style="text-align:center;margin-top:10px;font-size:12px;color:var(--text-dim);font-family:var(--mono)">Y 軸：血管通透性指數（0–5.0）</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 問答解析 -->
+    <h3 style="font-family:var(--serif);font-size:1.2rem;color:#fff;margin:32px 0 16px;">非選題解析</h3>
+
+    <div class="ans-block">
+      <div class="ans-header" onclick="toggleAns(this)">
+        <div class="ans-num">Q26</div>
+        <div class="ans-q">寫出本實驗的操作變因（獨立變因）與兩項應變變因（依變變因）</div>
+        <div class="ans-arrow">▶</div>
+      </div>
+      <div class="ans-body">
+        <p><strong>操作變因（Independent Variable）：</strong>是否加入「細胞激素 X 受體阻斷劑（Drug-X）」</p>
+        <p><strong>應變變因（Dependent Variables）：</strong></p>
+        <ul>
+          <li>病毒核酸拷貝數（Viral RNA copies/mL）→ 代表病毒繁殖量</li>
+          <li>血管通透性指數（Permeability Index）→ 代表血管漏水程度</li>
+        </ul>
+        <p style="color:var(--text-dim);font-size:13px;">* 控制變因（固定不變）：培養時間（48h）、細胞種類（人類血管內皮細胞）、病毒株種類（安地斯株）、溫度等。</p>
+      </div>
+    </div>
+
+    <div class="ans-block">
+      <div class="ans-header" onclick="toggleAns(this)">
+        <div class="ans-num">Q27</div>
+        <div class="ans-q">作圖題：繪製血管通透性指數長條圖的規劃</div>
+        <div class="ans-arrow">▶</div>
+      </div>
+      <div class="ans-body">
+        <ol>
+          <li><strong>X 軸名稱與項目：</strong>「組別（處理方式）」；依序標示：A 組（控制組）、B 組（感染組）、C 組（實驗組/病毒+Drug-X）</li>
+          <li><strong>Y 軸名稱與刻度範圍：</strong>「血管通透性指數（Permeability Index）」；刻度範圍 0 ~ 5.0，每 0.5 或 1.0 劃一刻度</li>
+          <li><strong>資料柱的高低分佈：</strong>A 組柱高最低（對應 1.0）；B 組柱高最高（對應 4.5）；C 組柱高居中（對應 1.5）</li>
+          <li><strong>圖表標題：</strong>「漢他病毒感染與 Drug-X 處理對內皮細胞血管通透性的影響」</li>
+        </ol>
+        <p>（上方已繪製完成的長條圖供對照參考）</p>
+      </div>
+    </div>
+
+    <div class="ans-block">
+      <div class="ans-header" onclick="toggleAns(this)">
+        <div class="ans-num">Q28</div>
+        <div class="ans-q">Drug-X 的治療機制是什麼？它是否能殺死漢他病毒？</div>
+        <div class="ans-arrow">▶</div>
+      </div>
+      <div class="ans-body">
+        <p><strong>治療機制：</strong>Drug-X 透過阻斷細胞激素 X 的受體，從而阻止細胞激素風暴對血管內皮細胞的攻擊，<strong>降低血管通透性</strong>（從 4.5 降至 1.5，接近基準值 1.0）。</p>
+        <p><strong>是否能殺死病毒：❌ 不能。</strong></p>
+        <p><strong>推理說明：</strong>比較 B 組（8 × 10⁶）與 C 組（7.8 × 10⁶）的病毒核酸拷貝數，兩者極為接近，<strong>無顯著差異</strong>。這證明 Drug-X 不干擾病毒複製，只能阻斷免疫風暴造成的血管損傷（治標），不具備抑制病毒本身的能力（不治本）。</p>
+        <div class="callout warn" style="margin:0;">
+          <strong>臨床意義</strong>此類藥物可以降低漢他病毒 HCPS 患者的肺水腫嚴重程度，提高存活率；但病毒仍在體內存在，需配合支持性療法，並等待自身免疫系統清除病毒。
+        </div>
+      </div>
+    </div>
+
+    <div class="ans-block">
+      <div class="ans-header" onclick="toggleAns(this)">
+        <div class="ans-num">Q29</div>
+        <div class="ans-q">追蹤「第 0 號病人」曾於阿根廷廢棄木屋探索的意義，及郵輪上其他乘客為何感染？</div>
+        <div class="ans-arrow">▶</div>
+      </div>
+      <div class="ans-body">
+        <p><strong>源頭意義：</strong></p>
+        <ul>
+          <li>確認感染來源為<strong>動物溢出（Spillover）</strong>：廢棄木屋中有鼠類排泄物，第 0 號病人吸入氣膠而感染，非人造生化武器或其他途徑。</li>
+          <li>確認地緣起點（阿根廷南部山區），可立即通報當地衛生單位進行環境調查與滅鼠。</li>
+          <li>幫助判斷此事件是偶發的動物溢出，或是病毒已出現高度適應人類的基因突變。</li>
+        </ul>
+        <p><strong>其他乘客感染的原因：</strong></p>
+        <p>其他未去過木屋的乘客之所以發病，是因為安地斯株漢他病毒具備<strong>人傳人</strong>的特殊能力。第 0 號病人上船時（可能仍在潛伏期，無明顯症狀），已在密閉的郵輪環境中透過飛沫或密切接觸，將病毒傳染給其他乘客，形成郵輪上的群聚感染。</p>
+      </div>
+    </div>
+
+    <div class="ans-block">
+      <div class="ans-header" onclick="toggleAns(this)">
+        <div class="ans-num">Q30</div>
+        <div class="ans-q">免疫系統如何從「保護者」變成「致命殺手」？（使用四個關鍵詞）</div>
+        <div class="ans-arrow">▶</div>
+      </div>
+      <div class="ans-body">
+        <p>漢他病毒侵入人體並潛伏於<span class="term-teal">內皮細胞</span>內大量繁殖。當人體的<span class="term-blue">巨噬細胞</span>吞噬病毒碎片後，會將抗原呈現給<span class="term-amber">輔助型 T 細胞</span>使其活化。為了消滅滿佈全身血管的病毒，免疫細胞過度反應，釋放出異常大量的<span class="term">細胞激素</span>（IL-6、TNF-α 等）。</p>
+        <p>這些過量的細胞激素猛烈攻擊受感染的血管<span class="term-teal">內皮細胞</span>，使其細胞間隙增大、血管通透性急遽升高，血漿大量滲出至組織（尤其是肺部），最終引發急性肺水腫、休克或器官衰竭。這就是被稱為「<strong>細胞激素風暴</strong>」的致命過程。</p>
+        <div style="margin-top:14px;padding:12px 16px;background:var(--surface);border-radius:6px;font-size:13px;color:var(--text-dim);">
+          <strong style="color:var(--text-muted);">評分關鍵鏈：</strong>病毒感染內皮細胞 → 巨噬細胞呈現抗原 → 輔助型 T 細胞活化 → 細胞激素過度分泌 → 內皮細胞受損 → 器官衰竭
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p><strong>漢他病毒科普教學網頁</strong></p>
+    <p style="margin-top:8px;font-size:12px;">適用對象：高中生物選修 III · 免疫與公共衛生 ｜ 臺北市立麗山高中 生物科</p>
+  </div>
+</footer>
+
+<script>
+  // Tab switching
+  function switchTab(id) {
+    document.querySelectorAll('.exam-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Toggle Q blocks
+  function toggleQ(el) {
+    el.classList.toggle('revealed');
+    const toggle = el.querySelector('.q-toggle');
+    toggle.textContent = el.classList.contains('revealed') ? '點擊收起' : '點擊查看答案';
+  }
+
+  // Toggle answer blocks
+  function toggleAns(header) {
+    const body = header.nextElementSibling;
+    header.classList.toggle('open');
+    body.classList.toggle('open');
+  }
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const link = document.querySelector(`nav a[href="#${entry.target.id}"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

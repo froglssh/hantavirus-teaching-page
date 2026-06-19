@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>漢他病毒科普與評量設計｜互動教學講義</title>
+  <style>
+    :root {
+      --bg-color: #f8f9fa;
+      --card-bg: #ffffff;
+      --text-main: #1a1a1a;
+      --text-secondary: #495057;
+      --primary: #0d6efd;
+      --primary-light: #e7f1ff;
+      --success: #198754;
+      --success-light: #d1e7dd;
+      --danger: #dc3545;
+      --danger-light: #f8d7da;
+      --warning: #fd7e14;
+      --border: #dee2e6;
+      --shadow: 0 4px 12px rgba(0,0,0,0.08);
+      --radius: 12px;
+      --font-base: 18px;
+      --line-height: 1.75;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
+      font-size: var(--font-base);
+      line-height: var(--line-height);
+      color: var(--text-main);
+      background: var(--bg-color);
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    header h1 { margin: 0; font-size: 2.4em; letter-spacing: 1px; }
+    header p { margin: 10px 0 0; opacity: 0.9; font-size: 1.1em; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+    
+    nav.toc {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+      margin-bottom: 30px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    nav.toc a {
+      text-decoration: none; color: var(--primary); background: var(--primary-light);
+      padding: 6px 14px; border-radius: 20px; font-size: 0.9em; font-weight: 500;
+      transition: all 0.2s;
+    }
+    nav.toc a:hover { background: var(--primary); color: white; }
+
+    section {
+      background: var(--card-bg);
+      padding: 28px;
+      margin-bottom: 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    section h2 { color: #0a58ca; border-bottom: 2px solid var(--primary-light); padding-bottom: 10px; margin-top: 0; }
+    section h3 { color: #0b5ed7; margin: 20px 0 10px; }
+    p { margin: 10px 0; text-align: justify; }
+
+    table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.95em; background: white; }
+    th, td { border: 1px solid var(--border); padding: 12px; text-align: left; }
+    th { background: #e9ecef; font-weight: 600; }
+    tr:nth-child(even) { background: #fafafa; }
+
+    .quiz-section { border-left: 5px solid var(--warning); }
+    .quiz-card { background: #f8f9fa; padding: 20px; border-radius: 10px; margin: 20px 0; border: 1px solid var(--border); }
+    .quiz-title { font-weight: bold; margin-bottom: 12px; color: #333; }
+    .options { display: grid; gap: 8px; margin: 12px 0; }
+    .option {
+      padding: 12px; background: white; border: 2px solid #ced4da; border-radius: 8px;
+      cursor: pointer; transition: all 0.2s; position: relative;
+    }
+    .option:hover { border-color: var(--primary); background: #f1f8ff; }
+    .option.selected { border-color: var(--primary); background: var(--primary-light); }
+    .option.correct { border-color: var(--success) !important; background: var(--success-light) !important; }
+    .option.incorrect { border-color: var(--danger) !important; background: var(--danger-light) !important; }
+    
+    .btn-group { display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap; }
+    button {
+      padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer;
+      font-size: 1em; font-weight: 500; transition: opacity 0.2s;
+    }
+    button:hover { opacity: 0.85; }
+    .btn-check { background: var(--primary); color: white; }
+    .btn-answer { background: var(--warning); color: white; }
+    
+    .feedback { margin: 12px 0; font-weight: bold; padding: 10px; border-radius: 6px; display: none; }
+    .feedback.success { background: var(--success-light); color: #0f5132; }
+    .feedback.error { background: var(--danger-light); color: #842029; }
+    
+    .explanation { display: none; margin-top: 15px; padding: 16px; background: #fff3cd; border-radius: 8px; border-left: 4px solid var(--warning); font-size: 0.95em; }
+    
+    .data-table { overflow-x: auto; }
+    .graph-desc { background: #e9ecef; padding: 15px; border-radius: 8px; font-family: monospace; font-size: 0.9em; margin: 10px 0; }
+
+    @media (max-width: 768px) {
+      :root { --font-base: 16px; }
+      header h1 { font-size: 1.8em; }
+      nav.toc { display: none; }
+      section { padding: 20px; }
+    }
+    @media print {
+      body { background: white; }
+      nav.toc, button, .btn-group { display: none; }
+      .explanation, .feedback { display: block !important; background: none; border: 1px solid #ccc; }
+      section { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>漢他病毒與現代公共衛生</h1>
+  <p>從基礎生物學到洪迪亞斯號郵輪事件的科學解析｜教師講課與學生自學專用</p>
+</header>
+
+<nav class="toc">
+  <a href="#intro">引言與科學史</a>
+  <a href="#virology">病毒學特徵</a>
+  <a href="#transmission">傳播與宿主</a>
+  <a href="#clinical">臨床病理</a>
+  <a href="#immunity">免疫學機制</a>
+  <a href="#prevention">防治與治療</a>
+  <a href="#case2026">2026郵輪事件</a>
+  <a href="#quiz">互動評量試題</a>
+</nav>
+
+<main class="container">
+
+  <section id="intro">
+    <h2>引言與科學史背景</h2>
+    <p>在人類與傳染性疾病對抗的漫長歷史中，人畜共通傳染病始終是全球公共衛生領域面臨的重大挑戰。漢他病毒（Hantavirus）作為一種由齧齒類動物傳播的致命病原體，其發現與研究歷程充滿了流行病學與分子生物學的重大突破。根據醫學史記載，早在 1930年代第二次世界大戰爆發前，俄羅斯阿穆爾河（即黑龍江）沿岸及瑞典地區便已有類似「腎症候群出血熱」（Hemorrhagic Fever with Renal Syndrome, HFRS）的零星病例報告。然而，該疾病真正引起全球醫學界的高度關注與系統性研究，是在 1950年至 1953年的韓戰期間。當時超過三千名駐紮於朝鮮半島的聯合國部隊士兵感染了一種不明原因的出血熱，並伴隨嚴重的腎功能衰竭，部分疫情的致死率甚至高達 33%，對軍隊戰力與醫療體系造成極大衝擊。</p>
+    <p>直到 1978年，韓國生物學家李鎬汪（Ho-Wang Lee）及其研究團隊，於韓國漢灘江（Hantan river）沿岸的黑線姬鼠（Apodemus agrarius）肺部組織中，首度成功分離出該疾病的病原體，並將其正式命名為「漢灘病毒」（Hantaan virus）。此一科學里程碑奠定了漢他病毒學的基礎。隨後，科學家陸續在世界各地發現了多種會引發腎症候群出血熱的相關病毒，如首爾病毒（Seoul virus）、普馬拉病毒（Puumala virus）及多伯伐病毒（Dobrava-Belgrade virus）等。這些主要分布於歐亞大陸的型別，在學術上被統稱為「舊大陸漢他病毒」（Old World Hantavirus）。</p>
+    <p>科學認知的第二次巨大轉折發生於 1993年。當時美國西南部四角落州（新墨西哥州、亞利桑那州、科羅拉多州和猶他州交界）爆發了一種表現為急性嚴重呼吸窘迫的未知疾病，致死率極高。經過基因定序與病原追蹤，科學家確認這是一種全新的漢他病毒——無名病毒（Sin Nombre virus, SNV），其主要天然宿主為北美鹿鼠（Peromyscus maniculatus）。由於其引發的臨床症狀與舊大陸型別截然不同，主要攻擊呼吸系統而非腎臟，因此被命名為「漢他病毒肺症候群」（Hantavirus Pulmonary Syndrome, HPS）。隨後在南美洲阿根廷與智利等地發現的安地斯病毒（Andes virus, ANDV）亦屬於此類「新大陸漢他病毒」，進一步擴展了人類對此類病毒多樣性與致病機制的認知。</p>
+  </section>
+
+  <section id="virology">
+    <h2>漢他病毒的病毒學特徵與微觀構造</h2>
+    <p>在現代生物分類學上，漢他病毒屬於布尼亞病毒目（Bunyavirales）漢他病毒科（Hantaviridae）正漢他病毒屬（Orthohantavirus），目前已知有超過 50種以上的不同病毒型別。其病毒顆粒在電子顯微鏡下呈現圓形或不規則的多形性（pleomorphic），直徑約在 80至 160奈米之間。</p>
+    <h3>基因組與核糖核蛋白複合體</h3>
+    <p>漢他病毒是一種具有套膜（envelope）的負鏈單股核糖核酸（-ssRNA）病毒。其基因組並不連續，而是由三個不同長度的核酸片段組成，藉由非共價鍵的結合形成環狀結構，分別命名為大（Large, L）、中（Medium, M）與小（Small, S）片段。</p>
+    <table>
+      <thead><tr><th>基因片段</th><th>大小(約略長度)</th><th>編碼蛋白質</th><th>蛋白質主要功能與生物學意義</th></tr></thead>
+      <tbody>
+        <tr><td>S片段</td><td>1.8- 2.1 kb</td><td>核殼蛋白 (Nucleocapsid protein, N)</td><td>大量包覆病毒 RNA形成核糖核蛋白複合體 (RNP)，保護基因組；參與基因組包裝與細胞內運輸；能抑制宿主干擾素產生以干擾免疫反應。最新研究顯示，N蛋白能形成纖維狀聚集體，並與宿主細胞的波形蛋白 (vimentin)及肌動蛋白(actin)共定位。</td></tr>
+        <tr><td>M片段</td><td>3.6- 3.8 kb</td><td>包膜醣蛋白前體 (Glycoprotein precursor, GPC)</td><td>經宿主蛋白酶切割成 Gn與 Gc兩種表面醣蛋白，構成病毒表面的突起物，負責與宿主受體結合及膜融合。</td></tr>
+        <tr><td>L片段</td><td>6.5- 6.7 kb</td><td>RNA依賴性 RNA 聚合酶(RdRp)</td><td>具備轉錄酶、複製酶及內切酶活性，負責在宿主細胞質內進行病毒負鏈 RNA的複製，以及轉錄成正鏈 mRNA以供蛋白質合成。</td></tr>
+      </tbody>
+    </table>
+    <h3>套膜與表面醣蛋白構造</h3>
+    <p>病毒的基因組片段被 N蛋白緊密包覆後，外圍會被一層脂質雙層薄膜所包裹，此即為病毒的「套膜」。這層脂質雙層源自於宿主細胞的內質網-高爾基體中間體（ERGIC）或細胞膜，使得病毒對油性溶劑、酒精及漂白水等化學物質極為敏感。</p>
+    <p>鑲嵌於套膜表面的是由 Gn與 Gc兩種醣蛋白構成的突起物（spikes）。這些突起物向外延伸約 10至 12奈米，並以四聚體（tetrameric）的形式呈現四重對稱的網格狀排列，其中 Gn主要構成突起物的柱狀主幹（stalk），而 Gc則構成頂部結構（head）。在分子結構層次，Gn的細胞質尾部（cytoplasmic tail）具有一個高度保守的鋅指結構域（zinc finger domain），此結構域對於與 N蛋白結合、促進病毒核糖核蛋白複合體的組裝至關重要。</p>
+    <p>在病毒感染宿主細胞的動態過程中，Gn主要負責與宿主細胞表面的特定受體結合；隨後病毒經由內吞作用（endocytosis）進入宿主細胞。當病毒到達晚期內體（late endosome）時，內體的酸性環境（低 pH值）會觸發 Gc醣蛋白發生構型改變。Gc作為一種第二型融合蛋白（class II fusion protein），其融合胜肽會插入內體膜，促使病毒套膜與宿主膜發生融合，進而將病毒基因組與 RdRp釋放至細胞質中，開啟複製循環。</p>
+  </section>
+
+  <section id="transmission">
+    <h2>病原體傳播途徑與天然動物宿主</h2>
+    <p>漢他病毒是一種典型的人畜共通傳染病病原體。不同的病毒型別在自然界中各自擁有其特定的齧齒類（如鼠類）或食蟲目動物作為天然宿主（natural reservoir）。</p>
+    <table>
+      <thead><tr><th>病毒型別分類</th><th>代表性病毒名稱</th><th>主要天然動物宿主</th><th>引起的臨床疾病</th><th>主要地理分布</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="3">舊大陸漢他病毒</td><td>漢灘病毒 (Hantaan, HTNV)</td><td>黑線姬鼠 (Apodemus agrarius)</td><td>漢他病毒出血熱併腎症候群 (HFRS)</td><td>亞洲(中、韓為主)</td></tr>
+        <tr><td>首爾病毒(Seoul, SEOV)</td><td>褐家鼠(Rattus norvegicus)</td><td>HFRS(症狀較輕)</td><td>全球性分布</td></tr>
+        <tr><td>普馬拉病毒 (Puumala, PUUV)</td><td>棕背平齒鼠 (Clethrionomys glareolus)</td><td>HFRS(輕症為主)</td><td>歐洲、俄羅斯</td></tr>
+        <tr><td rowspan="2">新大陸漢他病毒</td><td>無名病毒(Sin Nombre, SNV)</td><td>北美鹿鼠 (Peromyscus maniculatus)</td><td>漢他病毒肺症候群(HPS)</td><td>北美洲</td></tr>
+        <tr><td>安地斯病毒 (Andes, ANDV)</td><td>長尾稻鼠 (Oligoryzomys longicaudatus)</td><td>HPS</td><td>南美洲(阿根廷、智利)</td></tr>
+      </tbody>
+    </table>
+    <h3>傳統動物傳人途徑：環境氣溶膠感染</h3>
+    <p>病毒在這些齧齒類宿主體內通常會引發無症狀的持續性感染，宿主在受到感染後，會透過尿液、糞便及唾液將病毒大量排放至外在環境中。人類絕大多數的感染途徑是「非專一性」的環境接觸。當帶有病毒的齧齒類動物排泄物在乾燥後，病毒會附著於微小的粉塵顆粒上。人類若在密閉或通風不良的空間（如廢棄倉庫、農舍、垃圾場或野外營地）中清掃或活動，極易吸入含有這些病毒的氣溶膠（aerosolized excreta），進而造成呼吸道黏膜及肺部肺泡上皮細胞的初次感染。此外，若人類接觸到受污染的物體表面，再觸摸口、鼻、眼等黏膜，或直接被帶有病毒的老鼠咬傷，亦可能引發感染。這種透過環境媒介的傳播方式顯示，在多數漢他病毒的生存循環中，人類僅是偶然宿主（incidental host），而非病毒延續生命週期的必要環節。</p>
+    <h3>安地斯病毒的特殊性：罕見的「人傳人」機制</h3>
+    <p>儘管大多數漢他病毒無法在人際間傳播，但主要流行於阿根廷與智利等地的「安地斯病毒（ANDV）」卻打破了這項生物學界線。1996年於阿根廷埃爾博爾松（El Bolsón）爆發的群聚感染事件中，流行病學調查與病毒全基因組定序首度證實了安地斯病毒具有「人傳人」（person-to-person transmission）的能力。</p>
+    <p>進一步的科學研究顯示，安地斯病毒的人際傳播通常發生在疾病的「前驅期」（prodromal phase）或緊接其後的短暫時期內。此種傳染途徑需要極為密切且長時間的接觸（prolonged and close exposure），傳播媒介被認為是感染者唾液中的微小感染性顆粒或呼吸道飛沫。近期的病毒動力學追蹤研究發現，在感染的急性期，安地斯病毒的核糖核酸（RNA）以高達 100%的比例存在於患者的血沉棕黃層（buffy-coat）中；更重要的是，在 30%的牙齦溝液（GCF）與 12%的唾液樣本中亦能檢測到具感染性的活病毒顆粒，這為透過飛沫或唾液傳播提供了堅實的分子生物學證據。安地斯病毒的潛伏期極長且變異度大，平均為 15至 24天，從最短 9天至最長可達 40天或甚至 8週不等，這不僅大幅增加了接觸者追蹤與疫調的困難度，也讓國際公共衛生當局對其跨國擴散保持高度警戒。</p>
+  </section>
+
+  <section id="clinical">
+    <h2>臨床病理進程與對人體的影響</h2>
+    <p>人類感染漢他病毒後，其致病機轉並非主要源自病毒對宿主細胞的直接溶解破壞（cytopathic effect, CPE）。相反地，病毒主要感染微血管內皮細胞、肺泡上皮細胞與巨噬細胞，並在其中複製；隨之而來的是宿主免疫系統對病毒過度反應，引發系統性的微血管通透性增加與血管內皮損傷。依據感染病毒型別的不同，臨床上主要表現為兩大症候群：</p>
+    <h3>漢他病毒出血熱併腎症候群（HFRS）</h3>
+    <p>主要由舊大陸漢他病毒引起。其典型病程可分為五個階段，且各階段可能相互重疊：</p>
+    <ol>
+      <li><strong>發燒期（Febrile phase）：</strong>持續 3至 8天。表現為突發高燒、畏寒、劇烈頭痛、背痛、腹痛及嚴重的肌肉痠痛。微血管擴張使患者常出現結膜充血、臉部及頸部潮紅等非特異性症狀。</li>
+      <li><strong>低血壓期（Hypotensive phase）：</strong>在發病第 3至 6天出現。血管內皮功能受損導致微血管通透性增加，血漿大量外滲至組織間隙，引發低血壓甚至休克。此階段常伴隨皮下出血點（瘀斑）及血小板數量急遽下降。</li>
+      <li><strong>寡尿期（Oliguric phase）：</strong>隨著微血管滲漏影響腎臟血流灌注，加上免疫複合物沉積於腎小球，患者出現急性腎病變、蛋白尿與血尿。尿量顯著減少，嚴重時進展為急性腎衰竭，此時期亦是併發症最多的危險期。</li>
+      <li><strong>多尿期（Diuretic phase）：</strong>腎小管功能開始恢復，患者排出大量低比重尿液，每日尿量可達數公升，此時需嚴密監控水與電解質平衡。</li>
+      <li><strong>恢復期（Convalescent phase）：</strong>腎功能逐漸恢復正常，可能持續數週至數月。HFRS的整體致死率依病毒型別不同，約在 5%至 15%之間。</li>
+    </ol>
+    <h3>漢他病毒肺症候群（HPS）</h3>
+    <p>主要由新大陸漢他病毒（如安地斯病毒）引起，其病程極為猛烈，主要攻擊肺部及心血管系統：</p>
+    <ol>
+      <li><strong>前驅期（Prodromal phase）：</strong>持續 1至 5天。表現為發燒、疲倦、頭痛、噁心嘔吐及大肌群（如大腿、臀部、背部）嚴重的肌肉痛。血液檢查會發現超過 80%的患者出現血小板低下（低於 150,000/μL）。</li>
+      <li><strong>心肺期（Cardiopulmonary phase）：</strong>通常在發病 4至 10天後迅速發作。微血管嚴重滲漏導致富含蛋白質的血漿大量湧入肺間質與肺泡，引發雙側瀰漫性非心因性肺水腫（即急性呼吸窘迫症候群，ARDS）。患者出現嚴重咳嗽、呼吸急促與缺氧。隨著大量體液流失至肺部，心臟血液回流不足，迅速進展為心因性休克（cardiogenic shock）與呼吸衰竭。患者往往在數小時至數天內猝然死亡。</li>
+      <li><strong>恢復期：</strong>存活者大多在數週至數月內吸收肺部積水並恢復正常肺功能，但少數可能留下肺功能缺損的後遺症。HPS的致死率極高，約介於 35%至 50%之間。</li>
+    </ol>
+  </section>
+
+  <section id="immunity">
+    <h2>免疫學視角：人體對抗病毒的方式與致死免疫風暴</h2>
+    <p>依據現代高中生物學及免疫學（如 108課綱《選修生物 III》）之框架，人體的防禦系統可分為「非專一性防禦（先天免疫）」與「專一性防禦（後天獲得性免疫）」。漢他病毒在人體內的致病過程，正是這兩大系統從防禦到失控的病理生理學縮影。</p>
+    <h3>非專一性防禦與病毒的初始交鋒</h3>
+    <p>當漢他病毒透過呼吸道氣溶膠進入人體，首先面臨的是第一道防線：呼吸道黏膜分泌的黏液與上皮細胞纖毛擺動的物理清除作用。一旦病毒突破此屏障並感染微血管內皮細胞，第二道防線即被啟動。受感染的組織細胞會分泌第一型干擾素（Type I IFNs），試圖抑制周邊細胞內的病毒複製。同時，組織內的巨噬細胞（Macrophages）藉由吞噬作用（phagocytosis）吞噬病毒顆粒與細胞殘片，並釋放發炎介質引起局部發炎反應，招募自然殺手細胞（NK cells）前來毒殺受感染的宿主細胞。然而，漢他病毒極其狡猾，其 S片段編碼的核殼蛋白（N蛋白）與非結構蛋白具備拮抗干擾素的作用，使得病毒得以在感染初期躲避先天免疫的清除，進行隱蔽的大量複製。</p>
+    <h3>專一性防禦的啟動：體液免疫與細胞免疫</h3>
+    <p>隨著感染深入，巨噬細胞等抗原呈現細胞（APC）將病毒蛋白質降解為特定抗原決定位（epitopes），並呈現於細胞表面，進而活化輔助性 T細胞（Helper T cells）。免疫系統隨即進入專一性防禦的第三道防線：</p>
+    <ul>
+      <li><strong>體液免疫（Humoral Immunity）：</strong>輔助性 T細胞釋放細胞激素，刺激具專一性抗原接受器的 B細胞（B lymphocytes）進行增殖，並分化為具有大量分泌抗體能力的漿細胞（Plasma cells）。在初級免疫反應（首次感染）中，經過約 7至 10天的潛伏期，漿細胞會先分泌低親和力的 IgM抗體；隨後經由基因重組與同型轉換，轉為分泌高親和力的 IgG抗體。這些專一性抗體不僅能中和血液中游離的病毒顆粒、阻止其與內皮細胞受體結合，還能透過「調理作用（opsonization）」標記病毒，使巨噬細胞更容易辨識並吞噬病原體。臨床檢驗上，檢測出針對漢他病毒的特異性 IgM或 IgG抗體，即為確診的黃金標準。</li>
+      <li><strong>細胞免疫（Cell-mediated Immunity）：</strong>輔助性 T細胞亦能活化毒殺性 T細胞（Cytotoxic T cells）。這些具有高度專一性的 T細胞會主動巡邏，當辨識出微血管內皮細胞表面呈現的病毒抗原時，便會釋放穿孔素與顆粒酶，引導這些受感染的細胞走向細胞凋亡（apoptosis），從源頭切斷病毒的複製工廠。</li>
+    </ul>
+    <h3>致死性細胞激素風暴（Cytokine Storm）的爆發</h3>
+    <p>令人遺憾的是，在重症 HPS或 HFRS患者體內，上述理應保護人體的免疫機制卻演變成了致命的雙面刃。由於病毒廣泛感染全身微血管內皮細胞（特別是肺臟微血管），極大量的巨噬細胞與過度活化的 T細胞（特別是 CD8+毒殺性 T細胞）聚集於肺部，引發了強烈的「細胞激素風暴」。</p>
+    <p>當這些免疫細胞處於極端活躍狀態時，會失控地釋放海量的前發炎細胞激素（pro-inflammatory cytokines），如介白素-6（IL-6）、腫瘤壞死因子-α（TNF-α）、干擾素-γ（IFN-γ），以及試圖進行免疫調節的介白素-10（IL-10）。研究數據顯示，這些細胞激素的失衡，特別是高濃度的 IL-6與 TNF-α，劇烈地改變了內皮細胞間的緊密連接（tight junctions），破壞了血管內皮鈣黏蛋白（VE-cadherin）的結構完整性，成為血管滲漏的主因。</p>
+    <table>
+      <thead><tr><th>免疫與發炎標記物</th><th>在 HPS患者血清中的表現特徵</th><th>臨床與病理學意義</th></tr></thead>
+      <tbody>
+        <tr><td>介白素-6(IL-6)</td><td>顯著升高；死亡患者的濃度極顯著高於存活者</td><td>被確定為預測疾病嚴重度與致死率的獨立生物標記。高濃度 IL-6直接導致血管通透性劇增。</td></tr>
+        <tr><td>腫瘤壞死因子 (TNF-α)</td><td>顯著升高</td><td>參與早期發炎反應，加劇內皮細胞損傷與微血管滲漏。</td></tr>
+        <tr><td>介白素-10(IL-10)</td><td>顯著升高</td><td>雖屬抗發炎激素，但在重症患者體內大量分泌，反映了免疫系統試圖壓制過激發炎的代償作用。</td></tr>
+        <tr><td>腸道脂肪酸結合蛋白(I-FABP)</td><td>在重症與死亡患者中異常升高</td><td>I-FABP是腸道上皮細胞受損的標記。其升高證明極端發炎導致腸道黏膜屏障受損，引發微生物位移(microbial translocation)，使腸道細菌或毒素進入血液，引發全身敗血症，惡化休克。</td></tr>
+      </tbody>
+    </table>
+    <p>這種細胞激素風暴造成的血管災難，解釋了為何 HPS患者會經歷如此迅猛的非心因性肺水腫與心因性休克。患者最終死於自身免疫系統對血管屏障的無差別破壞，而非病毒的直接毒殺。</p>
+  </section>
+
+  <section id="prevention">
+    <h2>現代醫療治療方式與防治策略</h2>
+    <p>面對如此猛烈的病毒與免疫風暴，目前現代醫學尚無針對漢他病毒的特效抗病毒藥物，亦無廣泛核准通過的人類疫苗。治療主要依賴於高強度的支持性療法（Supportive care）。</p>
+    <p>針對出現急性呼吸窘迫的 HPS患者，及時在加護病房中施予機械性呼吸器輔助至關重要。當傳統呼吸器無法維持血氧時，必須使用體外膜氧合（葉克膜，ECMO）來暫時替代心肺功能，這是挽救生命、幫助患者度過免疫風暴危險期的最後防線。針對 HFRS患者，則須嚴密監控體液與電解質平衡，在寡尿期必要時進行血液透析以支援衰竭的腎臟。近年來，基於細胞激素風暴的病理學發現，醫界正積極探索使用抗 IL-6受體單株抗體等免疫調節劑作為潛在的輔助標靶療法。</p>
+    <p>在公共衛生預防方面，防治的核心理念為切斷病原體與人類的接觸途徑。我國衛生福利部疾病管制署（CDC）呼籲民眾落實「不讓鼠來、不讓鼠住、不讓鼠吃」的「三不政策」。在環境消毒方面，由於漢他病毒的套膜主要由脂質雙層構成，對於有機溶劑與氧化劑抵抗力極弱，因此使用市售漂白水（次氯酸鈉）以 1比 9的比例稀釋，或使用一般消毒劑、紫外線照射，即可輕易破壞病毒的脂質套膜使其失去感染活性。在清理可能藏有老鼠糞尿的密閉空間（如廢棄倉庫、農舍）時，務必先開啟門窗通風 30分鐘，並配戴口罩及橡膠手套，先以稀釋漂白水潑灑靜置 30分鐘後再進行清理，嚴禁直接使用掃把或吸塵器，以免揚起帶有病毒的致命粉塵。</p>
+  </section>
+
+  <section id="case2026">
+    <h2>現代疫調實例：2026年洪迪亞斯號郵輪事件解析</h2>
+    <p>理解了漢他病毒的生物學基礎與流行病學特徵後，我們得以更深刻地檢視 2026年發生於極地觀光郵輪「洪迪亞斯號」（MV Hondius）上的漢他病毒群聚感染事件。這起事件引起了全球公共衛生機構的高度緊張，因其完美符合了新興傳染病在現代全球化交通網絡下迅速擴散的所有條件。</p>
+    <h3>事件過程與感染源頭追蹤</h3>
+    <p>2026年 4月 1日，荷蘭籍豪華郵輪洪迪亞斯號搭載百餘名跨國旅客與船員，從阿根廷南端城市烏斯懷亞（Ushuaia）啟航，原定穿越大西洋前往西非的維德角（Cape Verde）。然而，航行途中船艙內陸續爆發嚴重呼吸道疾病與發燒症狀。經世界衛生組織（WHO）與歐洲疾病預防控制中心（ECDC）緊急介入調查，確認這是一起極為罕見的海上漢他病毒群聚感染事件。截至 5月中旬，事件累計造成至少 9人確診，並有多起疑似病例，其中 3名乘客不幸因嚴重心肺衰竭死亡。</p>
+    <p>在現代流行病學中，追蹤「第 0號病人」（Index Case）對於釐清感染源、評估病毒是否發生變異以及阻斷傳播鏈具有決定性的意義。各國疫調人員與科學家聯手，迅速追蹤到了這名關鍵病例。結果顯示，第 0號病人為一名高齡男子，他在 4月 1日登船前，曾與妻子前往阿根廷郊區的一處垃圾場進行賞鳥活動。該垃圾場環境髒亂，正是安地斯病毒天然宿主——長尾稻鼠的棲息熱點。該男子極有可能在那裡吸入了受含有病毒排泄物污染的氣溶膠而感染。登船後，他於 4月 6日發病，並在 5天後迅速死於船上；其妻子亦在隨後搭機返國的途中發病，不幸喪命。</p>
+    <h3>臨床病情進展與分子基因定序分析</h3>
+    <p>醫學文獻詳細記錄了其中兩名撤離至歐洲的確診患者病程（Patient 1與 Patient 2）。實驗室數據顯示，患者在發病初期即出現顯著的白血球低下（Leukopenia,如 1.88 G/L）與血小板低下（Thrombocytopenia,低至 15 G/L）。隨著病情急轉直下，C反應蛋白（CRP）與肌酸激酶（CK）異常飆升，患者迅速出現急性呼吸衰竭，其中重症患者甚至需要緊急插管並裝設葉克膜（ECMO）維持生命。這真實反映了安地斯病毒引發微血管滲漏與休克的猛烈程度。</p>
+    <p>最讓全球科學家擔憂的是病毒的種類。患者檢體被送往多國實驗室，採用了次世代定序技術（如 Illumina、Nanopore），並運用序列獨立單引子擴增（SISPA）、非標靶宏基因組學（unbiased metagenomics）及 TWIST目標捕獲等生物資訊分析流程。定序結果證實，引發此次疫情的正是惡名昭彰、具備人傳人能力的「安地斯病毒株（Andes strain）」。</p>
+    <p>跨國基因分析顯示，在此次群聚感染的病毒 L片段中，僅發現了極少數的單核苷酸多態性（SNPs），例如 C2139T與 G576A，且皆為同義突變（synonymous mutations）。這意味著病毒的胺基酸序列並未發生改變。病毒的 L、M、S三個片段與 1997年及 2018年於阿根廷本土流行的安地斯病毒序列具有高達 98.68%至 98.76%的同源性。專家依據這些科學數據研判，這並非一種基因突變產生的超級新病毒，而是一次典型的安地斯病毒原發株經由環境感染後，帶入密閉郵輪空間引發的事件。</p>
+    <h3>國際防疫隔離措施與後續影響</h3>
+    <p>由於安地斯病毒的潛伏期極長（最長可達 8週），且具備在疾病前驅期透過密切接觸進行人際傳播的風險，這起事件瞬間拉響了全球公衛警報。尤其是早在 4月 23日，郵輪上已有 23名乘客提前下船返回多個國家，若病毒在船上已發生次波人傳人，這些散佈全球的乘客將成為潛在的公衛破口。</p>
+    <p>面對危機，維德角當局果斷拒絕郵輪靠港。經 WHO與歐盟緊急協調，洪迪亞斯號最終獲准停靠於西班牙加那利群島的特內里費島。西班牙衛生當局展開了嚴密的醫療評估與撤離行動，為醫護人員配備了防範空氣與飛沫傳染的高等級防護裝備。125名乘客被分批專機接回母國，各國隨即啟動最高規格的檢疫。例如，澳洲政府動用皇家空軍基地旁的軍事級隔離設施，將返國乘客送往該處進行為期長達 3週的強制隔離監測，確保度過潛伏期。</p>
+    <p>WHO秘書長譚德塞隨後發表聲明安撫國際社會，強調「這不是另一場 COVID」，因為安地斯病毒的人傳人條件極為嚴苛，主要侷限於極密切的接觸者。病毒學家亦指出，病毒在無機質的船艙表面存活能力差，只要透過常規的化學消毒劑與紫外線，即可徹底淨化。目前，洪迪亞斯號已駛回荷蘭鹿特丹港進行全面化學消毒。這起事件雖然暫告落幕，但已深刻凸顯了在氣候變遷、人類活動侵犯野生動物棲地，以及全球互聯網絡高度發達的現代，建立強大疾病監測網與精準基因定序基礎設施的急迫性。</p>
+  </section>
+
+  <section id="quiz" class="quiz-section">
+    <h2>📝 高中生物學力評量（互動式試題）</h2>
+    <p>結合真實科學案例與學術研究數據，評測學生對病毒學、免疫學機轉及科學數據分析的綜合理解能力。選取答案後點擊「檢查答案」即可查看結果與詳解。</p>
+    
+    <h3>第一部分：單選題</h3>
+    <div id="single-choice-container"></div>
+
+    <h3>第二部分：多選題（應選 2項以上）</h3>
+    <div id="multi-choice-container"></div>
+
+    <h3>第三部分：非選擇題與數據探究</h3>
+    <div id="short-answer-container"></div>
+  </section>
+
+</main>
+
+<footer>
+  <p style="text-align: center; color: var(--text-secondary); font-size: 0.9em; padding: 20px;">
+    © 2026 教學講義｜臺北市立麗山高中生物科林獻升老師使用 Gemini整理生成<br>
+    本網頁僅供教育與學術用途，資料來源已於內文標示。
+  </p>
+</footer>
+
+<script>
+  // 試題資料結構化
+  const singleQuestions = [
+    {id:1, q:"漢他病毒（Hantavirus）在生物學分類上屬於布尼亞病毒目。關於其基本構造與特性的敘述，下列何者最為正確？", opts:["(A)具有雙股去氧核糖核酸（dsDNA）的基因組，可在細胞核內直接複製","(B)不具有套膜（envelope），因此對酒精及乾燥環境的抵抗力極強","(C)其遺傳物質由單股正鏈 RNA（+ssRNA）構成，進入細胞後可直接作為 mRNA轉譯","(D)其基因組由三個不連續的負鏈單股 RNA（-ssRNA）片段（S, M, L）組成","(E)其表面的突起物完全由宿主細胞的膜蛋白構成，病毒本身不具備製造醣蛋白的基因"], ans:"D", exp:"漢他病毒為布尼亞病毒目，其特徵為具有宿主膜衍生的脂質「套膜」，且基因組由三個不連續（S、M、L）的「單股負鏈 RNA（-ssRNA）」構成。負鏈 RNA無法直接轉譯，必須攜帶 RdRp先轉錄為正鏈 RNA（mRNA）才能合成蛋白質。病毒表面的突起物（Gn/Gc）是由自身 M片段編碼，非宿主基因。故(D)正確。"},
+    {id:2, q:"1978年，韓國生物學家李鎬汪在漢灘江沿岸的某種動物肺部組織中，首度成功分離出引發腎症候群出血熱的漢灘病毒。此一動物天然宿主為何？", opts:["(A)中華穿山甲","(B)黑線姬鼠（Apodemus agrarius）","(C)埃及斑蚊","(D)亞洲果蝠","(E)台灣獼猴"], ans:"B", exp:"1978年韓國學者李鎬汪在韓戰疫區進行長年調查後，成功從「黑線姬鼠（Apodemus agrarius）」的肺臟中分離出引發 HFRS的漢灘病毒。"},
+    {id:3, q:"在人體免疫系統對抗漢他病毒的過程中，「專一性防禦（第三道防線）」扮演了清除病毒的關鍵角色。關於專一性免疫的運作機制，下列敘述何者錯誤？", opts:["(A)巨噬細胞吞噬病毒後，能將降解的抗原片段呈現在細胞表面，活化輔助性 T細胞","(B)輔助性 T細胞被活化後，會分泌多種細胞激素，促使 B細胞增殖與分化","(C)漿細胞（Plasma cells）是由 B細胞分化而來，負責大量合成並分泌專一性抗體","(D)毒殺性 T細胞（Cytotoxic T cells）可釋放穿孔素，直接使血液中游離的病毒顆粒溶解死亡","(E)抗體主要負責「體液免疫」，能中和病毒並促進吞噬細胞的吞噬作用（調理作用）"], ans:"D", exp:"毒殺性 T細胞執行細胞免疫，其表面的受體必須辨識「受感染的宿主細胞」表面由 MHC分子呈現的抗原，然後釋放穿孔素與顆粒酶促使該宿主細胞凋亡。它「無法」直接殺死在血液中游離的病毒顆粒（游離病毒是由抗體負責中和）。故(D)敘述錯誤。"},
+    {id:4, q:"漢他病毒感染人體後引發高致死率的主因，通常並非病毒直接溶解細胞，而是宿主免疫過激造成的「細胞激素風暴（Cytokine storm）」。下列哪一項病理現象是細胞激素風暴對微血管造成的直接致命影響？", opts:["(A)微血管內皮細胞過度增生，導致肺部血管阻塞引發缺血性壞死","(B)紅血球大量破裂，導致嚴重的溶血性貧血與缺氧","(C)大量釋放的 IL-6破壞微血管內皮細胞的緊密連接（如 VE-cadherin），導致血管通透性劇增與血漿外漏","(D)抑制骨髓造血幹細胞的功能，導致白血球數量驟降至零","(E)促使肝臟大量合成凝血因子，引發全身性血管內瀰漫性凝血（DIC）而失血過多"], ans:"C", exp:"細胞激素風暴（如極高濃度的 IL-6、TNF-α）會引起嚴重的血管內皮損傷，破壞內皮細胞間的緊密連接（如 VE-cadherin），導致微血管通透性大幅增加。富含蛋白質的血漿大量漏出進入肺間質，這是引發肺水腫及低血壓休克的直接致命原因。"},
+    {id:5, q:"針對引起「漢他病毒肺症候群（HPS）」的新大陸漢他病毒，科學界發現其中一個型別極為特殊，因其打破了僅能由動物傳人的界線，具備了在人類之間直接傳播（人傳人）的能力。此病毒型別為何？", opts:["(A)漢灘病毒（Hantaan virus）","(B)首爾病毒（Seoul virus）","(C)普馬拉病毒（Puumala virus）","(D)無名病毒（Sin Nombre virus）","(E)安地斯病毒（Andes virus）"], ans:"E", exp:"安地斯病毒（Andes virus）主要分布於南美，是目前科學界唯一確認具備「人傳人」能力的漢他病毒型別。"},
+    {id:6, q:"2026年爆發疫情的極地觀光郵輪「洪迪亞斯號（MV Hondius）」，其第 0號病人（Index Case）的感染源頭被證實為阿根廷郊區的一處垃圾場。下列關於追蹤第 0號病人及進行流行病學調查意義的敘述，何者最為不恰當？", opts:["(A)有助於確定傳染病最初進入特定人群的時間與地點","(B)可協助精準追蹤並隔離潛在的接觸者，盡早阻斷病毒的後續傳播鏈","(C)能幫助科學家確認自然界中動物宿主的分布熱點，制定防範措施","(D)可以立即確保所有後續感染者都能依靠注射廣效抗生素完全治癒","(E)提供病毒基因定序的原始樣本，藉此比對後續散播的病毒株是否發生了基因突變"], ans:"D", exp:"漢他病毒是「病毒」，抗生素（主要針對細菌的細胞壁或核糖體）對病毒感染完全無效。因此(D)為錯誤敘述。追蹤第 0號病人有助於找出最初的環境傳染源、傳播途徑與獲取定序樣本。"},
+    {id:7, q:"針對漢他病毒的環境消毒與防治，我國疾病管制署（CDC）強烈建議採用「市售漂白水」進行清消。下列關於其配置比例與殺死病毒機制的敘述，何者正確？", opts:["(A)需以 1比 9比例稀釋（1份漂白水混合 9份清水），利用其強氧化力破壞病毒外層的脂質套膜","(B)需以 1比 99比例極度稀釋，因高濃度會強化病毒核酸的複製能力","(C)漂白水主要是破壞病毒內部的核糖體，阻止其合成蛋白質","(D)漂白水會與病毒 RNA產生特異性結合，造成大量基因突變而使其自然死亡","(E)應直接使用未稀釋的原液噴灑空氣，因為漢他病毒缺乏套膜，環境抗性極強"], ans:"A", exp:"漢他病毒具有一層由脂質雙層構成的「套膜」。1:10稀釋的市售漂白水含有次氯酸鈉，具有強大的氧化力，能迅速溶解並破壞脂質套膜，使鑲嵌其上的感染醣蛋白脫落，病毒便徹底喪失感染力。故(A)正確。"},
+    {id:8, q:"漢他病毒結構中的 L片段負責編碼「RNA依賴性 RNA聚合酶（RdRp）」。該酵素在病毒生命週期中的主要功能為何？", opts:["(A)負責將病毒的 RNA反轉錄為 DNA，並嵌合入宿主細胞染色體中潛伏","(B)在宿主細胞質內負責病毒負鏈 RNA基因組的轉錄與複製","(C)負責在宿主細胞表面切斷受體蛋白，協助組裝好的病毒顆粒釋放","(D)負責將宿主細胞質的胺基酸轉運至核糖體，進行病毒多肽鏈的合成","(E)負責分解宿主細胞壁，使巨大的病毒顆粒得以強行進入細胞內"], ans:"B", exp:"L片段編碼「RNA依賴性 RNA聚合酶（RdRp）」。因為漢他病毒是負鏈 RNA病毒，宿主細胞本來就不具備能讀取並複製 RNA的 RdRp酵素，病毒必須自帶此酵素，在細胞質中進行-ssRNA的複製，並轉錄出 mRNA。"},
+    {id:9, q:"根據我國高中 108課綱生物學中對免疫防禦系統的定義，下列哪一項生理反應屬於「非專一性防禦（先天性免疫）」？", opts:["(A)母親透過胎盤或母乳將抗體傳遞給胎兒，提供被動免疫","(B)接種流感疫苗後，體內產生大量的記憶性 B細胞","(C)毒殺性 T細胞利用其表面受體辨識受病毒感染的細胞，並使其凋亡","(D)呼吸道上皮細胞黏膜分泌黏液沾黏粉塵，並由纖毛擺動將其向外排除","(E)血清中的 IgG與特定病毒抗原結合，形成沉澱的免疫複合物"], ans:"D", exp:"(A)母體抗體、(B)疫苗產生的記憶 B細胞、(C)毒殺性 T細胞毒殺作用、(E)IgG抗體中和作用，皆屬於具有專一性與記憶性的專一性防禦（第三道防線）。(D)皮膜表面的黏液與纖毛擺動屬於非專一性防禦（第一道防線的物理屏障）。"},
+    {id:10, q:"某位科學家欲透過血清抗體檢測，來判斷一位發燒患者是否為「近期」剛首度感染漢他病毒。血液檢驗中，哪一種抗體的顯著上升是近期（初級）免疫反應最典型的早期指標？", opts:["(A) IgE","(B) IgA","(C) IgM","(D) IgD","(E)長期存在的記憶型 IgG"], ans:"C", exp:"在初級免疫反應（人體首次感染某種病原體）中，B細胞活化分化為漿細胞後，最先大量分泌的抗體同型是「IgM」。IgM的轉陽與顯著上升是近期急性感染的最佳指標。經過一段時間後，才會發生同型轉換產生親和力更高的 IgG。"},
+    {id:11, q:"在嚴重感染導致的細胞激素風暴病理過程中，發炎介質會大量釋放至血液中。下列哪一種分子不屬於細胞激素風暴中主要升高的促發炎細胞激素（pro-inflammatory cytokines）？", opts:["(A)介白素-6（IL-6）","(B)腫瘤壞死因子-α（TNF-α）","(C)干擾素-γ（IFN-γ）","(D)胰島素（Insulin）","(E)介白素-1β（IL-1β）"], ans:"D", exp:"IL-6、TNF-α、IFN-γ皆為促發炎細胞激素；IL-1β也是關鍵的發炎因子。胰島素（Insulin）為胰臟分泌調節血糖的內分泌激素，與發炎及細胞激素風暴無關。"},
+    {id:12, q:"漢他病毒感染人類後，依臨床症狀主要分為出血熱併腎症候群（HFRS）與肺症候群（HPS）。相較於 HPS主要導致肺水腫與心衰竭，HFRS患者在病程的第三階段（寡尿期）最容易出現哪一個器官的嚴重功能衰竭？", opts:["(A)肝臟","(B)腎臟","(C)腦部（中樞神經系統）","(D)胰臟","(E)骨骼肌"], ans:"B", exp:"HFRS全名為「漢他病毒出血熱併『腎』症候群」。在低血壓期血管滲漏之後，因腎臟血液灌注嚴重不足，加上微血管受損，患者進入「寡尿期」，此時最容易出現嚴重的急性腎臟病變甚至急性腎衰竭。"},
+    {id:13, q:"在洪迪亞斯號郵輪事件中，澳洲政府將撤離的國民送往空軍基地隔離設施進行長達「3週」的嚴格檢疫。制定如此漫長隔離期的科學依據為何？", opts:["(A)安地斯病毒的潛伏期極長且變異度大，平均為 15至 24天，最長可達數週","(B)澳洲公衛法規明訂所有入境者皆需無條件隔離 3週","(C)該病毒能在無機質的環境空氣中持續漂浮生存並具感染力超過 3週","(D)需要至少 3週時間等待患者體內的細菌培養結果出爐","(E)為了觀察病毒是否會在其體內突變為人類免疫缺乏病毒（HIV）"], ans:"A", exp:"安地斯病毒的潛伏期極長且差異甚大，平均為 15至 24天，從最短 9天至最長可達 40天（將近 6週）。為了確保郵輪撤離乘客在潛伏期內不會在社區發病並傳染給他人，澳洲政府採取了為期 3週的超長隔離期。"},
+    {id:14, q:"漢他病毒顆粒表面的 Gn與 Gc醣蛋白是病毒成功感染宿主細胞的關鍵結構。關於這兩種醣蛋白的功能與機制，下列描述何者正確？", opts:["(A) Gn負責在細胞內切割 RNA片段，Gc負責為新生病毒合成脂質雙層","(B) Gn負責與宿主細胞膜上的特定受體結合，Gc負責在內體酸性環境中引發膜融合","(C) Gn負責抑制宿主抗體的產生，Gc負責躲避自然殺手細胞的追蹤","(D) Gn與 Gc皆為游離性水溶蛋白，在病毒侵入後負責直接分解宿主細胞核","(E) Gc是反轉錄酶的重要次單元，Gn則是破壞宿主蛋白質的蛋白酶"], ans:"B", exp:"漢他病毒套膜上的 Gn與 Gc醣蛋白是進入細胞的鑰匙。Gn負責與宿主細胞膜上的特定受體結合（附著階段）；隨後病毒透過內吞作用進入細胞，當晚期內體的 pH值下降變酸時，Gc發生構型改變，引發病毒套膜與內體膜的「膜融合」，將內部核酸釋放至細胞質。"},
+    {id:15, q:"面對可能受漢他病毒排泄物污染的室內環境（如野外廢棄農舍），下列哪一項清掃步驟存在致命的公衛風險，絕對應當避免？", opts:["(A)進入前先開啟門窗保持環境通風 30分鐘以上","(B)進入前正確配戴醫療用口罩及防水塑膠手套","(C)直接使用掃把大力清掃地上的老鼠乾燥糞便與灰塵，再用水管沖洗","(D)使用 1:10稀釋的漂白水均勻灑在地板及可能污染處，並靜置 30分鐘","(E)將清理出的廢棄物裝入雙層垃圾袋中綁緊並妥善丟棄"], ans:"C", exp:"(C)是絕對禁止的危險行為。大力清掃或使用吸塵器會揚起帶有病毒的乾燥排泄物粉塵，形成極易吸入肺部的氣溶膠，大幅提高感染致命肺症候群的風險。正確做法是先灑漂白水靜置去活化後再濕式清理。"}
+  ];
+
+  const multiQuestions = [
+    {id:16, q:"關於舊大陸型「漢他病毒出血熱併腎症候群（HFRS）」與新大陸型「漢他病毒肺症候群（HPS）」的臨床特徵比較，下列敘述哪些正確？", opts:["(A) HFRS主要由漢灘病毒、首爾病毒引起；HPS主要由無名病毒、安地斯病毒引起","(B) HFRS的典型臨床病程包含發燒期、低血壓期、寡尿期、多尿期與恢復期","(C)兩者皆是由受感染的病媒蚊透過血液叮咬傳播給人類","(D) HPS患者常出現嚴重的微血管通透性增加，導致大量血漿漏入肺泡引發呼吸衰竭","(E) HPS的致死率通常遠低於 HFRS，患者大多只需在家休養即可不藥而癒"], ans:["A","B","D"], exp:"(C)錯誤，漢他病毒是經由「齧齒類動物（老鼠等）」的排泄物粉塵或咬傷傳播，非病媒蚊。(E)錯誤，HPS的致死率（高達 35-50%）遠「高」於 HFRS（約 5-15%），且 HPS病程猛烈常需加護病房照護。故(A)(B)(D)敘述正確。"},
+    {id:17, q:"在漢他病毒侵入肺部微血管內皮細胞的初期過程中，人體「非專一性防禦系統」會啟動一連串反應。下列哪些細胞或化學物質參與了此一階段的初期防禦？", opts:["(A)肺泡巨噬細胞（Alveolar Macrophages）的吞噬作用","(B)記憶性 B細胞（Memory B cells）迅速活化","(C)受感染細胞分泌第一型干擾素（Type I Interferons）抑制病毒複製","(D)漿細胞大量分泌專一性 IgG抗體","(E)自然殺手細胞（NK cells）被發炎介質招募並毒殺異常細胞"], ans:["A","C","E"], exp:"題目特別詢問初期階段的「非專一性防禦」。(A)肺泡巨噬細胞進行非專一性吞噬作用、(C)第一型干擾素提供抗病毒狀態、(E)自然殺手細胞毒殺異常細胞，皆屬先天性非專一性防禦。(B)與(D)涉及 B細胞與專一性 IgG抗體，屬於專一性防禦（後天獲得性免疫）。"},
+    {id:18, q:"漢他病毒屬於布尼亞病毒目，擁有獨特的核酸結構與蛋白質。下列關於其基因組與編碼蛋白質對應關係的敘述，哪些正確？", opts:["(A)整個基因組由三個不連續的片段（S、M、L）組成","(B) L片段編碼 RNA依賴性 RNA聚合酶（RdRp），負責轉錄與複製","(C) M片段編碼核殼蛋白（N蛋白），該蛋白負責在細胞外干擾宿主抗體產生","(D) S片段編碼核殼蛋白（N蛋白），負責包覆 RNA並能拮抗宿主的干擾素反應","(E)其基因組為單股負鏈 RNA（-ssRNA），必須先轉錄為正鏈 RNA（mRNA）才能在核糖體上合成蛋白質"], ans:["A","B","D","E"], exp:"(C)錯誤，M片段編碼的是「包膜醣蛋白前體」，後續切割為 Gn與 Gc負責膜融合。S片段才是編碼核殼蛋白（N蛋白），且 N蛋白具有包覆 RNA及拮抗宿主干擾素的功能（(D)正確）。(E)正確，單股負鏈 RNA需先轉錄出正鏈 mRNA才能轉譯。"},
+    {id:19, q:"根據 2026年洪迪亞斯號郵輪爆發的安地斯病毒疫情與歷史文獻，下列關於安地斯病毒（ANDV）傳播途徑的敘述，哪些具備堅實的科學實證基礎？", opts:["(A)人類可透過吸入受感染長尾稻鼠排泄物污染的氣溶膠而初次感染","(B)是目前唯一確認具備在人類之間傳播能力（人傳人）的漢他病毒型別","(C)人際間的傳播主要發生在疾病的前驅期，且需極度密切的長時間接觸","(D)該病毒與 COVID-19的傳播力相同，能在空曠室外輕易進行遠距離的氣膠傳播","(E)已在患者的牙齦溝液（GCF）與唾液中分離出具感染力的活病毒，支持了飛沫傳播的可能"], ans:["A","B","C","E"], exp:"(D)錯誤，安地斯病毒的人傳人極限於「極密切且長時間」的接觸（如照顧者或同床家人），並不如 COVID-19容易引起遠距離的社區空氣傳播。科學家在牙齦溝液與唾液中發現活病毒，支持了密切飛沫/唾液傳播機制。"},
+    {id:20, q:"科學研究指出，重症漢他病毒患者體內會爆發致命的「細胞激素風暴」。下列哪些指標的血清濃度在致死病例中顯著高於存活者，常被臨床作為疾病嚴重度或預後的預測標記？", opts:["(A)介白素-6（IL-6）","(B)腫瘤壞死因子-α（TNF-α）","(C)腸道脂肪酸結合蛋白（I-FABP，代表腸道黏膜屏障嚴重損傷）","(D)氧合血紅素飽和度（SpO2）","(E)介白素-10（IL-10，作為免疫系統代償性調節的抗發炎激素）"], ans:["A","B","C","E"], exp:"重症致死患者血清中的 IL-6、TNF-α、IL-10（代償性上升），以及代表腸道上皮損傷的 I-FABP均顯著飆升。(D)血氧飽和度（SpO2）在肺水腫及呼吸衰竭患者中會急遽「下降」而非升高。"},
+    {id:21, q:"「體液免疫」是人體對抗並清除漢他病毒的一項關鍵機制。下列關於體液免疫（抗體免疫）的敘述，哪些正確？", opts:["(A)抗體主要由 T淋巴球在胸腺中合成並分泌至血液中","(B) B細胞上的受體在辨識抗原後，通常需要經過輔助性 T細胞釋放細胞激素的刺激才會大量增殖分化","(C)漿細胞負責製造專一性抗體，但漿細胞本身並不具備吞噬病原體的能力","(D)產生的抗體與抗原結合後，會啟動「調理作用」，使巨噬細胞更容易進行吞噬","(E)首次遭遇抗原（初級免疫反應）時，IgG的出現時間與濃度都會早於且高於 IgM"], ans:["B","C","D"], exp:"(A)錯誤，抗體由 B細胞分化而來的「漿細胞」合成與分泌，T淋巴球不製造抗體。(E)錯誤，初次遭遇抗原時，IgM先出現且初期濃度較高，隨後才發生同型轉換產生 IgG。漿細胞無吞噬能力，但分泌的抗體可透過調理作用輔助吞噬。"},
+    {id:22, q:"在洪迪亞斯號郵輪事件中，科學家對確診患者檢體進行了全基因組定序分析（如使用 Illumina或 Nanopore平台）。關於基因定序技術在現代防疫與疫調上的應用價值，下列敘述哪些正確？", opts:["(A)可以精準鑑定病毒種類，排除未知或錯誤病原的恐慌","(B)能藉由比對病毒序列的單核苷酸多態性（SNPs），推敲出病毒的演化關係與傳播路徑","(C)可確認目前的病毒株是否發生了可能改變蛋白質結構的非同義突變（突變監測）","(D)基因定序結果出爐後，能立刻轉化為可供所有患者口服的抗病毒特效藥","(E)此次定序證實了郵輪上的病毒序列與阿根廷本土毒株具備極高（>98.6%）的同源性"], ans:["A","B","C","E"], exp:"(D)錯誤，基因定序揭示的是病毒的遺傳藍圖與突變狀況，對研發藥物與疫苗有指引作用，但這項資訊無法「立刻」轉化為實體的抗病毒藥物（藥物開發需漫長實驗與臨床試驗）。其餘皆是基因定序在公衛疫調上的實質強大功能。"},
+    {id:23, q:"面對環境中潛藏的漢他病毒風險，政府推廣「不讓鼠來、不讓鼠住、不讓鼠吃」的三不政策與正確清消法。下列防護措施中，哪些符合科學原理？", opts:["(A)將廚房的食物與飲水密封於硬質容器中，阻絕鼠類的食物來源","(B)封死住家牆壁、管線周圍大於新台幣 10元硬幣大小的孔洞，阻斷侵入路徑","(C)使用高溫沸水或攝氏 60度以上熱水加熱 30分鐘，可使病毒蛋白質變性而失去活性","(D)使用 75%酒精或 1:10含氯漂白水，可有效破壞病毒的脂質套膜使其去活化","(E)在室內噴灑大量青黴素等抗生素藥水，以消滅空氣中漂浮的病毒顆粒"], ans:["A","B","C","D"], exp:"(E)錯誤，抗生素對病毒無效，且在室內環境中濫噴抗生素會造成抗藥性細菌的篩選與嚴重環境污染。(A)(B)阻斷天然宿主途徑，(C)高溫使蛋白質變性，(D)漂白水/酒精破壞脂質套膜，皆符合防護原理。"},
+    {id:24, q:"關於輔助性 T細胞（Helper T cells）在對抗漢他病毒過程中的角色，下列敘述哪些正確？", opts:["(A)其細胞表面的受體通常只能辨識被抗原呈現細胞（APC）處理並呈現於 MHC分子上的抗原片段","(B)會大量分泌穿孔素與顆粒酶，親自遊走並直接毒殺血液中的游離病毒","(C)會分泌多種細胞激素（Cytokines），藉此調控並活化 B細胞與毒殺性 T細胞","(D)在整個防禦系統中，扮演串聯非專一性防禦（如巨噬細胞呈現抗原）與專一性防禦的關鍵樞紐","(E)感染漢他病毒後，輔助性 T細胞會大量突變並不可逆地轉變為負責攜氧的紅血球"], ans:["A","C","D"], exp:"(B)錯誤，釋放穿孔素直接毒殺病毒感染細胞的是「毒殺性 T細胞（Cytotoxic T cells）」，而非輔助性 T細胞。(E)錯誤，T細胞為白血球（淋巴球）的一種，有核且負責免疫，不可能突變轉變為無核且負責攜氧的紅血球。"},
+    {id:25, q:"漢他病毒肺症候群（HPS）引發患者迅速休克與呼吸衰竭的核心病理生理機制包含下列哪些？", opts:["(A)病毒大量溶解破壞所有肺泡細胞，使肺泡物理結構完全消失殆盡","(B)免疫細胞過度活化釋放極高濃度的發炎激素，破壞了血管內皮細胞間的緊密連接（如 VE-cadherin）","(C)微血管通透性大幅增加，導致大量富含蛋白質的血漿漏出進入肺間質與肺泡，形成非心因性肺水腫","(D)大量體液流失至組織間隙，導致血管內有效血液容積驟降，引發心因性休克","(E)病毒強勢越過血腦屏障，在腦幹的呼吸中樞大量繁殖，造成純神經性的呼吸停止"], ans:["B","C","D"], exp:"HPS致死的主因為「免疫風暴造成的血管崩潰」。(A)錯誤，漢他病毒在細胞內複製並「不」會直接造成大規模的細胞溶解效應（CPE）。(B)(C)過度發炎破壞內皮緊密連接，引起血漿大量漏至肺部造成嚴重的非心因性肺水腫。(D)血液流失引發低血壓與心因性休克。(E)錯誤，病毒主要攻擊全身微血管內皮，非腦幹神經。"}
+  ];
+
+  const shortQuestions = [
+    {id:26, q:"【簡答題】在臨床上，一旦患者確診為安地斯病毒感染，主治醫生「絕對不會」開立盤尼西林（Penicillin，一種抗生素）來試圖消滅該病原體。請解釋為何盤尼西林對漢他病毒完全無效？並請說明在進行環境消毒時，為何以 1:10稀釋的家用漂白水能輕易消滅漢他病毒？", ans:"●為何盤尼西林無效：盤尼西林的作用機制是抑制「細菌細胞壁（肽聚醣）」的合成。漢他病毒在分類上屬於病毒，完全不具備細胞結構，也根本沒有細胞壁，因此針對細菌細胞壁的抗生素對其毫無作用。\n●漂白水消毒原理：家用漂白水的主要成分為次氯酸鈉，具有極強的氧化力。由於漢他病毒的外層是由宿主細胞膜衍生的「脂質雙層套膜（lipid envelope）」所包覆，次氯酸鈉能迅速氧化並破壞這層脆弱的脂質套膜。當套膜破裂，鑲嵌其上負責結合細胞的 Gn/Gc醣蛋白便會脫落或變性，病毒即徹底喪失入侵細胞的感染力。"},
+    {id:27, q:"【簡答題】請簡述在人體專一性防禦對抗漢他病毒的反應中，「體液免疫（Humoral immunity）」與「細胞免疫（Cell-mediated immunity）」在『清除目標對象』與『實際執行清除的方式』上的主要差異為何？", ans:"●清除目標對象的差異：體液免疫主要針對「存在於血液、淋巴液或組織間隙中的游離病毒顆粒或毒素」；而細胞免疫則主要針對「已被病毒感染、內部正在複製病毒的宿主細胞（如肺部微血管內皮細胞）」。\n●實際執行方式的差異：體液免疫由 B細胞分化出的漿細胞分泌「專一性抗體」，抗體能精準結合病毒，中和其感染力並促進巨噬細胞的吞噬（調理作用）；細胞免疫則由活化的「毒殺性 T細胞」執行，其藉由辨識受感染細胞表面的抗原複合體，釋放穿孔素與顆粒酶，強制引導該受感染宿主細胞進行「細胞凋亡（apoptosis）」，連同內部的病毒一起摧毀。"},
+    {id:28, q:"【數據作圖題】請依據 IL-6濃度數據表，繪製折線圖呈現兩組患者發病後不同階段的 IL-6濃度變化趨勢。（註：請於紙本或數位工具上完成，此處提供標準圖形描述供對照）\n\n📊 標準圖形描述：\n○ 橫軸（X軸）：測量時間點（發病後天數），標示「第 1~4天」、「第 5~10天」、「第 11~15天」。\n○ 縱軸（Y軸）：血清 IL-6濃度(pg/mL)，刻度範圍 0至 2000。\n○ 重症存活組（折線 A）：250 → 600 → 150，呈現中等幅度倒 V字型。\n○ 死亡組（折線 B）：400 → 1800 → (中斷)，呈現極陡峭上升後無後續數據。", ans:"（教師講解參考：存活組 IL-6 在心肺期達峰值 600 後逐漸回落；死亡組 IL-6 在心肺期失控飆升至 1800，缺乏後續下降曲線，代表免疫風暴無法被壓制。繪圖時需注意縱軸刻度比例一致，並標明圖例與單位。）"},
+    {id:29, q:"【生理數據分析】根據圖表趨勢，具體描述兩組患者在「第 5~10天（心肺期）」的 IL-6濃度差異。結合病理機制，推論這段時期死亡組體內過高的 IL-6濃度，對肺部微血管內皮細胞造成了什麼直接的生理破壞？此破壞如何導致患者最終死於呼吸衰竭？", ans:"●數據差異描述：在第 5~10天（心肺期），重症存活組的 IL-6濃度升至 600 pg/mL，但死亡組的 IL-6濃度卻失控飆升至高達 1800 pg/mL，是存活組的 3倍之多，顯示免疫反應呈現極度過激狀態。\n●病理解讀與致死機制：這段時期死亡組體內極高濃度的 IL-6形成了強烈的「細胞激素風暴」。過量的 IL-6會直接攻擊並破壞肺部微血管內皮細胞之間的緊密連接蛋白（如 VE-cadherin），導致微血管的通透性發生災難性的增加。這使得血管內富含蛋白質的血漿液體大量滲漏進入肺間質與肺泡腔內，形成嚴重的「非心因性肺水腫」。肺泡充滿液體後完全喪失氣體交換功能，導致患者嚴重缺氧；同時血液容積銳減引發休克，最終導致患者因急性呼吸衰竭與心因性休克而死亡。"},
+    {id:30, q:"【生物標記與創新治療策略】除了 IL-6之外，研究亦發現死亡組患者體內的「腸道脂肪酸結合蛋白（I-FABP）」在心肺期異常飆升，代表腸道黏膜屏障破裂。請論述腸道屏障破裂如何進一步惡化全身性免疫風暴？若您是藥物研發科學家，在尚無針對病毒本身特效藥的情況下，請提出一種「阻斷宿主致死免疫反應」的標靶療法策略，並簡述其預期作用原理。", ans:"●腸道屏障破裂與微生物位移：I-FABP的飆升證實細胞激素風暴也摧毀了腸道黏膜的微血管與上皮屏障。屏障破裂後，原本共生於腸道內的細菌及其代謝毒素（如內毒素 LPS）會輕易穿透腸壁進入血液循環，這被稱為「微生物位移」。這些細菌與毒素會引發嚴重的次發性免疫反應與全身性敗血症（Sepsis），使原本已失控的免疫風暴更加惡化，導致多重器官衰竭。\n●創新標靶療法策略：基於 IL-6濃度飆升是導致血管滲漏致死的核心因素，可開發或使用「抗 IL-6受體的單株抗體藥物」（例如 Tocilizumab）。\n●作用原理：這種單株抗體藥物並非用來殺死病毒，而是專一性地結合宿主細胞表面的 IL-6接受器，藉此「阻斷」血液中過量的 IL-6與細胞結合。截斷這個發炎訊號的傳導途徑，就能實質踩下細胞激素風暴的煞車，阻止微血管通透性的持續惡化，減輕肺水腫與休克的發生，從而在無抗病毒特效藥的窘境下，為患者爭取足夠的存活時間，讓自身的免疫系統最終安全地清除病毒。"}
+  ];
+
+  // 渲染單選題
+  const singleContainer = document.getElementById('single-choice-container');
+  singleQuestions.forEach(q => {
+    const card = document.createElement('div');
+    card.className = 'quiz-card';
+    card.innerHTML = `
+      <div class="quiz-title">第 ${q.id} 題：${q.q}</div>
+      <div class="options" id="opts-${q.id}">
+        ${q.opts.map((opt, i) => `<div class="option" data-value="${opt.charAt(1)}">${opt}</div>`).join('')}
+      </div>
+      <div class="feedback" id="fb-${q.id}"></div>
+      <div class="btn-group">
+        <button class="btn-check" onclick="checkSingle(${q.id}, '${q.ans}')">檢查答案</button>
+        <button class="btn-answer" onclick="toggleExp(${q.id})">顯示/隱藏詳解</button>
+      </div>
+      <div class="explanation" id="exp-${q.id}">💡 <strong>詳解：</strong>${q.exp}</div>
+    `;
+    singleContainer.appendChild(card);
+  });
+
+  // 渲染多選題
+  const multiContainer = document.getElementById('multi-choice-container');
+  multiQuestions.forEach(q => {
+    const card = document.createElement('div');
+    card.className = 'quiz-card';
+    card.innerHTML = `
+      <div class="quiz-title">第 ${q.id} 題：${q.q}</div>
+      <div class="options" id="opts-${q.id}">
+        ${q.opts.map((opt, i) => `<div class="option" data-value="${opt.charAt(1)}">${opt}</div>`).join('')}
+      </div>
+      <div class="feedback" id="fb-${q.id}"></div>
+      <div class="btn-group">
+        <button class="btn-check" onclick="checkMulti(${q.id}, [${q.ans.map(a=>`'${a}'`).join(',')}])">檢查答案</button>
+        <button class="btn-answer" onclick="toggleExp(${q.id})">顯示/隱藏詳解</button>
+      </div>
+      <div class="explanation" id="exp-${q.id}">💡 <strong>詳解：</strong>${q.exp}</div>
+    `;
+    multiContainer.appendChild(card);
+  });
+
+  // 渲染非選擇題
+  const shortContainer = document.getElementById('short-answer-container');
+  shortQuestions.forEach(q => {
+    const card = document.createElement('div');
+    card.className = 'quiz-card';
+    card.innerHTML = `
+      <div class="quiz-title">第 ${q.id} 題：${q.q}</div>
+      <div class="btn-group">
+        <button class="btn-answer" onclick="toggleExp(${q.id})">顯示參考解答</button>
+      </div>
+      <div class="explanation" id="exp-${q.id}" style="white-space: pre-line;">💡 <strong>參考解答：</strong><br>${q.ans}</div>
+    `;
+    shortContainer.appendChild(card);
+  });
+
+  // 事件委派：處理選項點擊
+  document.addEventListener('click', function(e) {
+    if (e.target.classList.contains('option')) {
+      const card = e.target.closest('.quiz-card');
+      const isMulti = card.querySelector('.btn-check').getAttribute('onclick').includes('checkMulti');
+      if (isMulti) {
+        e.target.classList.toggle('selected');
+      } else {
+        const opts = card.querySelectorAll('.option');
+        opts.forEach(o => o.classList.remove('selected'));
+        e.target.classList.add('selected');
+      }
+    }
+  });
+
+  function checkSingle(id, correct) {
+    const selected = document.querySelector(`#opts-${id} .option.selected`);
+    const fb = document.getElementById(`fb-${id}`);
+    const card = document.getElementById(`opts-${id}`);
+    if (!selected) { fb.textContent = '請先選擇一個答案！'; fb.className = 'feedback error'; fb.style.display = 'block'; return; }
+    
+    const userAns = selected.getAttribute('data-value');
+    fb.style.display = 'block';
+    if (userAns === correct) {
+      fb.textContent = '✅ 正確！'; fb.className = 'feedback success';
+      selected.classList.add('correct');
+    } else {
+      fb.textContent = '❌ 錯誤。正確答案為 (' + correct + ')'; fb.className = 'feedback error';
+      selected.classList.add('incorrect');
+      document.querySelector(`#opts-${id} [data-value="${correct}"]`).classList.add('correct');
+    }
+    // 鎖定選項
+    card.querySelectorAll('.option').forEach(o => o.style.pointerEvents = 'none');
+  }
+
+  function checkMulti(id, correctArr) {
+    const selectedEls = document.querySelectorAll(`#opts-${id} .option.selected`);
+    const fb = document.getElementById(`fb-${id}`);
+    const card = document.getElementById(`opts-${id}`);
+    if (selectedEls.length === 0) { fb.textContent = '請先勾選答案！'; fb.className = 'feedback error'; fb.style.display = 'block'; return; }
+    
+    const userArr = Array.from(selectedEls).map(el => el.getAttribute('data-value')).sort();
+    const correctSorted = correctArr.sort();
+    
+    fb.style.display = 'block';
+    if (JSON.stringify(userArr) === JSON.stringify(correctSorted)) {
+      fb.textContent = '✅ 完全正確！'; fb.className = 'feedback success';
+      selectedEls.forEach(el => el.classList.add('correct'));
+    } else {
+      fb.textContent = '❌ 錯誤。正確答案為 (' + correctSorted.join(',') + ')'; fb.className = 'feedback error';
+      selectedEls.forEach(el => {
+        if (!correctArr.includes(el.getAttribute('data-value'))) el.classList.add('incorrect');
+        else el.classList.add('correct');
+      });
+      correctArr.forEach(ans => {
+        const target = document.querySelector(`#opts-${id} [data-value="${ans}"]`);
+        if (!target.classList.contains('correct')) target.classList.add('correct');
+      });
+    }
+    card.querySelectorAll('.option').forEach(o => o.style.pointerEvents = 'none');
+  }
+
+  function toggleExp(id) {
+    const exp = document.getElementById(`exp-${id}`);
+    exp.style.display = exp.style.display === 'none' || exp.style.display === '' ? 'block' : 'none';
+  }
+</script>
+
+</body>
+</html>

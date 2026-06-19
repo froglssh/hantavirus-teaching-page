@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>致命的潛伏者：漢他病毒深度解析</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Embedded CSS strictly for chart containers to ensure responsive constraints */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        /* Hide scrollbar for a cleaner look while maintaining scroll functionality */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#2c3e50',   /* Deep Blue-Gray for main text/headers */
+                        'secondary': '#e74c3c', /* Subtle Red for alerts/important data */
+                        'accent': '#3498db',    /* Blue for interactive elements/links */
+                        'background-light': '#f8fafc', /* Slate 50 */
+                        'surface': '#ffffff',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background-light text-primary font-sans antialiased leading-relaxed">
+
+    <!-- Chosen Palette: Slate Background (f8fafc), Deep Blue-Gray Text (2c3e50), Red Accents (e74c3c), Blue Interactives (3498db) -->
+    
+    <!-- Application Structure Plan: 
+         1.  Header/Hero: Immediate impact, stating the core issue (Hantavirus threat).
+         2.  Navigation: Sticky nav for easy jumping between logical sections.
+         3.  Section 1 - The Threat Context (Inform): Explains what the virus is and its origins (referencing the cruise ship case study and general nature).
+         4.  Section 2 - Transmission & Symptoms (Organize/Inform): Breaks down how it spreads and the two main severe syndromes (HFRS vs HPS) side-by-side.
+         5.  Section 3 - Scientific Deep Dive (Compare/Inform): Explains the "White Lung" (Cytokine storm) mechanism using an interactive element to reveal steps.
+         6.  Section 4 - Prevention & Defense (Change/Action): Actionable steps (SOP) for cleaning and the "Three No's" policy.
+         7.  Footer: Credits and disclaimer.
+         Rationale: This structure moves the user from "What is the problem?" to "How does it work?" to "What can I do about it?", creating a logical educational journey rather than just listing facts. 
+    -->
+
+    <!-- Visualization & Content Choices:
+         - Goal: Compare Syndromes (HFRS vs HPS) -> Viz: Interactive Tabbed Layout -> Interaction: Click tabs to switch info -> Justification: Cleans up UI, focuses attention on one syndrome at a time while allowing easy comparison. (HTML/CSS + JS)
+         - Goal: Explain Cytokine Storm ("White Lung") -> Viz: Step-by-step interactive timeline -> Interaction: Click 'Next Step' to reveal mechanism -> Justification: Breaks down complex biological process into digestible parts. (HTML/CSS + JS)
+         - Goal: Highlight Mortality Rates -> Viz: Doughnut Charts -> Interaction: Hover for tooltips -> Justification: Visually striking representation of the high mortality, especially for HPS. (Chart.js)
+         - Goal: Emphasize "Three No's" Policy -> Viz: Card layout with icons (Unicode) -> Interaction: Hover effect for emphasis -> Justification: Makes actionable advice memorable and easy to scan.
+         - CONFIRMATION: NO SVG graphics used. NO Mermaid JS used.
+    -->
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <span class="font-bold text-xl tracking-tight text-primary">漢他病毒解析</span>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#intro" class="text-gray-600 hover:text-accent transition-colors font-medium">前言警訊</a>
+                    <a href="#transmission" class="text-gray-600 hover:text-accent transition-colors font-medium">傳播與病理</a>
+                    <a href="#mechanism" class="text-gray-600 hover:text-accent transition-colors font-medium">致病機制</a>
+                    <a href="#prevention" class="text-gray-600 hover:text-accent transition-colors font-medium">科學防疫</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-primary text-white py-20">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-6 leading-tight">致命的潛伏者：<br><span class="text-secondary">漢他病毒</span>科普與防護</h1>
+            <p class="text-xl md:text-2xl font-light mb-8 text-gray-300">台灣確診曾創25年新高！為何我們無法完全杜絕？</p>
+            <p class="max-w-2xl mx-auto text-lg text-gray-400">這份互動報告將帶您深入了解這個隱藏在都市暗處的「無聲殺手」，解析其傳播途徑、致命機制，並提供科學實證的居家防護指南。</p>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-12 space-y-24">
+
+        <!-- Section 1: Intro & Context -->
+        <section id="intro" class="scroll-mt-24">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-primary mb-4">引言與警訊</h2>
+                <div class="w-24 h-1 bg-secondary mx-auto"></div>
+            </div>
+            
+            <p class="text-lg text-gray-700 leading-relaxed max-w-3xl mx-auto mb-8">
+                本區塊介紹漢他病毒的背景與潛在威脅。透過了解其作為人畜共通傳染病的特性，以及在都市環境中難以根除的原因，幫助我們建立正確的防疫意識。
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                    <h3 class="text-xl font-bold mb-4 text-primary flex items-center">
+                        <span class="text-2xl mr-2">🏙️</span> 隱藏在都市的無聲殺手
+                    </h3>
+                    <p class="text-gray-600 mb-4">
+                        大家平時多將焦點放在新冠肺炎或流感，但近年來台灣的漢他病毒（Hantavirus）確診病例曾創下25年來的新高。更驚人的是，在衛生醫療高度發展的市中心，竟也出現了死亡個案。
+                    </p>
+                    <p class="text-gray-600">
+                        雖然不是大規模流行病，但其<strong class="text-secondary">隱蔽性</strong>與<strong class="text-secondary">高致死率</strong>，絕對值得我們提高警覺。
+                    </p>
+                </div>
+                
+                <div class="bg-blue-50 p-8 rounded-2xl border border-blue-100">
+                    <h3 class="text-xl font-bold mb-4 text-primary flex items-center">
+                        <span class="text-2xl mr-2">🐀</span> 難以根除的環境宿主
+                    </h3>
+                    <p class="text-gray-600 mb-4">
+                        為何在現代都市中，老鼠難以被完全消滅？從族群生態學角度來看：
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <span class="text-accent font-bold mr-2">1.</span>
+                            <span><strong>生殖潛能高：</strong> 老鼠世代時間短、產仔多，少數倖存即可迅速恢復族群。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-accent font-bold mr-2">2.</span>
+                            <span><strong>環境容受力高：</strong> 現代都市的廚餘垃圾提供豐富食物；下水道、管線縫隙提供完美隱蔽棲地，支撐龐大族群。</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Transmission & Pathology -->
+        <section id="transmission" class="scroll-mt-24">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-primary mb-4">傳播途徑與雙重打擊</h2>
+                <div class="w-24 h-1 bg-secondary mx-auto"></div>
+            </div>
+
+            <p class="text-lg text-gray-700 leading-relaxed max-w-3xl mx-auto mb-12">
+                此區塊將解析病毒如何從老鼠傳播給人類，並比較感染後可能引發的兩種截然不同且致命的症候群。
+            </p>
+
+            <!-- Transmission Mechanisms -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8 mb-12">
+                <h3 class="text-2xl font-bold text-primary mb-6 text-center">病毒是如何傳播的？</h3>
+                <div class="grid sm:grid-cols-3 gap-6 text-center">
+                    <div class="p-4">
+                        <div class="text-4xl mb-3">💨</div>
+                        <h4 class="font-bold text-lg mb-2">主要途徑：氣溶膠</h4>
+                        <p class="text-sm text-gray-600">吸入或接觸帶有病毒的老鼠排泄物乾燥後揚起的<strong class="text-primary">飛沫與塵土（氣溶膠）</strong>。</p>
+                    </div>
+                    <div class="p-4 border-l border-r border-gray-100">
+                        <div class="text-4xl mb-3">🦷</div>
+                        <h4 class="font-bold text-lg mb-2">次要途徑：直接咬傷</h4>
+                        <p class="text-sm text-gray-600">少數情況下，會因被帶有病毒的老鼠直接咬傷而感染。</p>
+                    </div>
+                    <div class="p-4 bg-gray-50 rounded-xl">
+                        <div class="text-4xl mb-3">🚫</div>
+                        <h4 class="font-bold text-lg mb-2 text-gray-500">不會這樣傳染</h4>
+                        <p class="text-sm text-gray-500">不會經由蚊蟲叮咬傳播，一般情況下也<strong class="text-gray-700">不會</strong>在人與人之間傳染。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Comparison: HFRS vs HPS -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-200">
+                <div class="flex border-b border-gray-200">
+                    <button id="tab-hfrs" class="flex-1 py-4 px-6 text-lg font-bold text-primary bg-gray-50 hover:bg-gray-100 focus:outline-none transition-colors border-b-4 border-accent" onclick="switchTab('hfrs')">
+                        漢他病毒出血熱<br><span class="text-sm font-normal text-gray-500">併腎症候群 (HFRS)</span>
+                    </button>
+                    <button id="tab-hps" class="flex-1 py-4 px-6 text-lg font-bold text-gray-500 bg-white hover:bg-gray-50 focus:outline-none transition-colors border-b-4 border-transparent" onclick="switchTab('hps')">
+                        漢他病毒肺症候群<br><span class="text-sm font-normal text-gray-500">(HPS)</span>
+                    </button>
+                </div>
+
+                <div class="p-8">
+                    <!-- HFRS Content -->
+                    <div id="content-hfrs" class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <ul class="space-y-4">
+                                <li class="bg-gray-50 p-4 rounded-lg">
+                                    <strong class="block text-sm text-gray-500 uppercase tracking-wider mb-1">主要侵犯靶器官</strong>
+                                    <span class="text-lg text-primary">血管內皮細胞、腎臟</span>
+                                </li>
+                                <li class="bg-gray-50 p-4 rounded-lg">
+                                    <strong class="block text-sm text-gray-500 uppercase tracking-wider mb-1">特異性病理機制</strong>
+                                    <span class="text-lg text-primary">血管通透性增加、血小板低下、出血</span>
+                                </li>
+                                <li class="bg-gray-50 p-4 rounded-lg">
+                                    <strong class="block text-sm text-gray-500 uppercase tracking-wider mb-1">末期重症表現</strong>
+                                    <span class="text-lg text-secondary font-semibold">少尿、休克、急性腎衰竭</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="flex flex-col justify-center items-center">
+                            <h4 class="font-bold text-gray-700 mb-2">平均致死率</h4>
+                            <div class="chart-container max-w-[200px] h-[200px]">
+                                <canvas id="chart-hfrs"></canvas>
+                            </div>
+                            <p class="mt-4 text-sm text-gray-500">致死率約 1% - 15%</p>
+                        </div>
+                    </div>
+
+                    <!-- HPS Content -->
+                    <div id="content-hps" class="hidden grid md:grid-cols-2 gap-8">
+                        <div>
+                            <ul class="space-y-4">
+                                <li class="bg-gray-50 p-4 rounded-lg">
+                                    <strong class="block text-sm text-gray-500 uppercase tracking-wider mb-1">主要侵犯靶器官</strong>
+                                    <span class="text-lg text-primary">肺微血管內皮細胞、心臟</span>
+                                </li>
+                                <li class="bg-gray-50 p-4 rounded-lg">
+                                    <strong class="block text-sm text-gray-500 uppercase tracking-wider mb-1">特異性病理機制</strong>
+                                    <span class="text-lg text-primary">肺泡毛細血管漏出、非心源性肺水腫</span>
+                                </li>
+                                <li class="bg-red-50 p-4 rounded-lg border border-red-100">
+                                    <strong class="block text-sm text-secondary uppercase tracking-wider mb-1">末期重症表現</strong>
+                                    <span class="text-lg text-secondary font-bold">急性呼吸窘迫症候群 (ARDS)、「大白肺」</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="flex flex-col justify-center items-center">
+                            <h4 class="font-bold text-gray-700 mb-2">平均致死率</h4>
+                            <div class="chart-container max-w-[200px] h-[200px]">
+                                <canvas id="chart-hps"></canvas>
+                            </div>
+                            <p class="mt-4 text-sm font-bold text-secondary">致死率約 30% - 40% (極高)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Deep Dive Mechanism -->
+        <section id="mechanism" class="scroll-mt-24">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-primary mb-4">致病機制深探：什麼是「大白肺」？</h2>
+                <div class="w-24 h-1 bg-secondary mx-auto"></div>
+            </div>
+
+            <p class="text-lg text-gray-700 leading-relaxed max-w-3xl mx-auto mb-8">
+                本區塊將逐步拆解漢他病毒肺症候群 (HPS) 引發致命「大白肺」的科學原理。點擊下方按鈕，觀察免疫風暴如何導致呼吸衰竭。
+            </p>
+
+            <div class="bg-primary text-white rounded-2xl p-8 shadow-xl">
+                <div class="flex flex-col md:flex-row gap-8 items-center">
+                    
+                    <!-- Interactive text area -->
+                    <div class="flex-1 space-y-6">
+                        <h3 class="text-2xl font-bold text-accent">免疫風暴 (Cytokine Storm)</h3>
+                        
+                        <div id="mechanism-step-content" class="min-h-[150px] bg-white/10 p-6 rounded-xl border border-white/20">
+                            <!-- Dynamic Content Injected Here -->
+                            <p class="text-lg">點擊右側按鈕開始了解機制。</p>
+                        </div>
+
+                        <div class="flex space-x-4">
+                            <button onclick="mechState.prev()" id="btn-prev" class="px-4 py-2 bg-gray-600 hover:bg-gray-500 rounded font-semibold transition disabled:opacity-50" disabled>上一步</button>
+                            <button onclick="mechState.next()" id="btn-next" class="px-6 py-2 bg-accent hover:bg-blue-400 rounded font-bold transition">開始解析 👉</button>
+                        </div>
+                        
+                        <!-- Progress indicators -->
+                        <div class="flex space-x-2 mt-4" id="progress-dots">
+                            <div class="w-3 h-3 rounded-full bg-white opacity-50 dot-1"></div>
+                            <div class="w-3 h-3 rounded-full bg-white opacity-50 dot-2"></div>
+                            <div class="w-3 h-3 rounded-full bg-white opacity-50 dot-3"></div>
+                            <div class="w-3 h-3 rounded-full bg-white opacity-50 dot-4"></div>
+                        </div>
+                    </div>
+
+                    <!-- Visual abstraction -->
+                    <div class="w-full md:w-1/3 flex justify-center items-center min-h-[250px] bg-slate-800 rounded-xl border-4 border-slate-700 p-4 transition-all duration-500" id="mech-visual">
+                        <div class="text-6xl" id="mech-icon">🫁</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Prevention -->
+        <section id="prevention" class="scroll-mt-24">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-primary mb-4">科學防疫實戰</h2>
+                <div class="w-24 h-1 bg-secondary mx-auto"></div>
+            </div>
+
+            <p class="text-lg text-gray-700 leading-relaxed max-w-3xl mx-auto mb-12">
+                了解風險後，我們必須採取行動。此區塊提供面對潛在病毒威脅時，正確的居家掃除步驟與防鼠政策。
+            </p>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                
+                <!-- Cleaning SOP -->
+                <div>
+                    <h3 class="text-2xl font-bold text-primary mb-6 flex items-center">
+                        <span class="text-3xl mr-3">🧹</span> 居家掃除的「降毒 SOP」
+                    </h3>
+                    <div class="bg-red-50 border-l-4 border-secondary p-4 mb-6 rounded-r-lg">
+                        <p class="text-secondary font-bold">⚠️ 絕對警告：</p>
+                        <p class="text-sm text-gray-700 mt-1">若發現老鼠排泄物，<strong>絕對不可直接使用吸塵器或掃把乾掃！</strong> 這會讓致命的氣溶膠揚起，大幅增加吸入性感染風險。</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start bg-white p-4 rounded-lg shadow-sm border border-gray-100">
+                            <div class="w-8 h-8 rounded-full bg-accent text-white flex items-center justify-center font-bold mr-4 shrink-0">1</div>
+                            <div>
+                                <h4 class="font-bold text-primary">通風</h4>
+                                <p class="text-sm text-gray-600">先打開門窗，通風至少30分鐘。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start bg-white p-4 rounded-lg shadow-sm border border-gray-100">
+                            <div class="w-8 h-8 rounded-full bg-accent text-white flex items-center justify-center font-bold mr-4 shrink-0">2</div>
+                            <div>
+                                <h4 class="font-bold text-primary">防護</h4>
+                                <p class="text-sm text-gray-600">戴上口罩與塑膠/橡膠手套。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start bg-white p-4 rounded-lg shadow-sm border border-gray-100">
+                            <div class="w-8 h-8 rounded-full bg-accent text-white flex items-center justify-center font-bold mr-4 shrink-0">3</div>
+                            <div>
+                                <h4 class="font-bold text-primary">消毒</h4>
+                                <p class="text-sm text-gray-600">使用市售漂白水（1份漂白水：9份清水），小心輕灑在排泄物上。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start bg-white p-4 rounded-lg shadow-sm border border-gray-100">
+                            <div class="w-8 h-8 rounded-full bg-accent text-white flex items-center justify-center font-bold mr-4 shrink-0">4</div>
+                            <div>
+                                <h4 class="font-bold text-primary">靜置與清除</h4>
+                                <p class="text-sm text-gray-600">靜置至少5分鐘後，用紙巾由外向內擦拭清除，最後將廢棄物密封丟棄並徹底洗手。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Three No's -->
+                <div>
+                    <h3 class="text-2xl font-bold text-primary mb-6 flex items-center">
+                        <span class="text-3xl mr-3">🛡️</span> 防鼠三不政策
+                    </h3>
+                    
+                    <div class="grid gap-6">
+                        <div class="group bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:border-accent hover:shadow-md transition-all">
+                            <div class="flex items-center mb-3">
+                                <span class="text-4xl mr-4 group-hover:scale-110 transition-transform">🧱</span>
+                                <h4 class="text-xl font-bold text-primary">不讓鼠來</h4>
+                            </div>
+                            <p class="text-gray-600 ml-14">封住房屋周圍的孔洞及空隙，修補紗窗與門縫。</p>
+                        </div>
+
+                        <div class="group bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:border-accent hover:shadow-md transition-all">
+                            <div class="flex items-center mb-3">
+                                <span class="text-4xl mr-4 group-hover:scale-110 transition-transform">🧹</span>
+                                <h4 class="text-xl font-bold text-primary">不讓鼠住</h4>
+                            </div>
+                            <p class="text-gray-600 ml-14">清除居家周圍的雜物，避免老鼠築巢藏匿。</p>
+                        </div>
+
+                        <div class="group bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:border-accent hover:shadow-md transition-all">
+                            <div class="flex items-center mb-3">
+                                <span class="text-4xl mr-4 group-hover:scale-110 transition-transform">🗑️</span>
+                                <h4 class="text-xl font-bold text-primary">不讓鼠吃</h4>
+                            </div>
+                            <p class="text-gray-600 ml-14">食物妥善密封保存，廚餘與垃圾不過夜或加蓋，斷絕老鼠食物來源。</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-800 text-slate-400 py-8 mt-12 text-center">
+        <div class="max-w-4xl mx-auto px-4">
+            <p>內容來源：挺健康 Team Health 影片《台灣確診曾創25年新高！為何我們無法完全杜絕漢他病毒？》</p>
+            <p class="mt-2 text-sm">本頁面為教學與知識推廣用途，非專業醫療診斷替代品。如有疑似症狀，請儘速就醫並主動告知旅遊史與接觸史。</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- 1. Tab Switching Logic for HFRS/HPS ---
+        function switchTab(tabId) {
+            const hfrsTab = document.getElementById('tab-hfrs');
+            const hpsTab = document.getElementById('tab-hps');
+            const hfrsContent = document.getElementById('content-hfrs');
+            const hpsContent = document.getElementById('content-hps');
+
+            if (tabId === 'hfrs') {
+                // Style tabs
+                hfrsTab.classList.remove('text-gray-500', 'bg-white', 'border-transparent');
+                hfrsTab.classList.add('text-primary', 'bg-gray-50', 'border-accent');
+                hpsTab.classList.add('text-gray-500', 'bg-white', 'border-transparent');
+                hpsTab.classList.remove('text-primary', 'bg-gray-50', 'border-accent');
+                
+                // Show/Hide content
+                hfrsContent.classList.remove('hidden');
+                hpsContent.classList.add('hidden');
+            } else {
+                // Style tabs
+                hpsTab.classList.remove('text-gray-500', 'bg-white', 'border-transparent');
+                hpsTab.classList.add('text-primary', 'bg-gray-50', 'border-accent');
+                hfrsTab.classList.add('text-gray-500', 'bg-white', 'border-transparent');
+                hfrsTab.classList.remove('text-primary', 'bg-gray-50', 'border-accent');
+                
+                // Show/Hide content
+                hpsContent.classList.remove('hidden');
+                hfrsContent.classList.add('hidden');
+            }
+        }
+
+        // --- 2. Chart.js Implementation ---
+        // Common chart options
+        const commonOptions = {
+            responsive: true,
+            maintainAspectRatio: false, // Important for fitting inside constraints
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return context.label + ': ' + context.parsed + '%';
+                        }
+                    }
+                }
+            },
+            cutout: '70%'
+        };
+
+        // Initialize Charts when DOM is loaded
+        document.addEventListener("DOMContentLoaded", function() {
+            // HFRS Chart
+            const ctxHfrs = document.getElementById('chart-hfrs').getContext('2d');
+            new Chart(ctxHfrs, {
+                type: 'doughnut',
+                data: {
+                    labels: ['致死率', '存活率'],
+                    datasets: [{
+                        data: [15, 85], // using upper bound of 1-15%
+                        backgroundColor: ['#e74c3c', '#e2e8f0'],
+                        borderWidth: 0
+                    }]
+                },
+                options: commonOptions
+            });
+
+            // HPS Chart
+            const ctxHps = document.getElementById('chart-hps').getContext('2d');
+            new Chart(ctxHps, {
+                type: 'doughnut',
+                data: {
+                    labels: ['致死率', '存活率'],
+                    datasets: [{
+                        data: [40, 60], // using upper bound of 30-40%
+                        backgroundColor: ['#c0392b', '#e2e8f0'], // Darker red to emphasize higher rate
+                        borderWidth: 0
+                    }]
+                },
+                options: commonOptions
+            });
+            
+            // Initialize mechanism display
+            mechState.updateDisplay();
+        });
+
+        // --- 3. Interactive Mechanism Logic ("White Lung") ---
+        const mechanismSteps = [
+            {
+                title: "階段一：病毒入侵",
+                text: "漢他病毒並非直接「吃掉」肺部組織，而是感染了<strong class='text-accent'>肺微血管內皮細胞</strong>，將其作為繁殖的基地。",
+                icon: "🦠",
+                borderColor: "border-slate-500",
+                bgColor: "bg-slate-800"
+            },
+            {
+                title: "階段二：警報響起",
+                text: "受感染的細胞發出求救訊號，人體免疫系統偵測到入侵者，開始大量派遣免疫細胞前往肺部支援。",
+                icon: "🚨",
+                borderColor: "border-yellow-500",
+                bgColor: "bg-yellow-900/50"
+            },
+            {
+                title: "階段三：免疫風暴爆發",
+                text: "免疫反應過度激烈失控！引發所謂的<strong class='text-secondary'>免疫風暴 (Cytokine storm)</strong>。免疫細胞不分敵我，釋放大量發炎物質。",
+                icon: "🌩️",
+                borderColor: "border-orange-500",
+                bgColor: "bg-orange-900/50"
+            },
+            {
+                title: "階段四：體液溺斃 (大白肺)",
+                text: "強烈的發炎導致血管通透性急劇上升。大量血漿滲入原本應該充滿空氣的肺泡腔中。患者等同於<strong class='text-secondary'>「在自己的體液中溺斃」</strong>，引發嚴重缺氧與呼吸衰竭，X光下呈現「大白肺」。",
+                icon: "🌊",
+                borderColor: "border-red-500",
+                bgColor: "bg-red-900/50"
+            }
+        ];
+
+        const mechState = {
+            currentStep: -1, // Start before the first step
+            
+            next: function() {
+                if (this.currentStep < mechanismSteps.length - 1) {
+                    this.currentStep++;
+                    this.updateDisplay();
+                }
+            },
+            
+            prev: function() {
+                if (this.currentStep > 0) {
+                    this.currentStep--;
+                    this.updateDisplay();
+                }
+            },
+
+            updateDisplay: function() {
+                const contentDiv = document.getElementById('mechanism-step-content');
+                const btnNext = document.getElementById('btn-next');
+                const btnPrev = document.getElementById('btn-prev');
+                const visualDiv = document.getElementById('mech-visual');
+                const iconDiv = document.getElementById('mech-icon');
+
+                // Initial state
+                if (this.currentStep === -1) {
+                    contentDiv.innerHTML = `<p class="text-lg opacity-80">請點擊「開始解析」了解大白肺的成因。</p>`;
+                    btnPrev.disabled = true;
+                    return;
+                }
+
+                const step = mechanismSteps[this.currentStep];
+
+                // Update text
+                contentDiv.innerHTML = `
+                    <h4 class="font-bold text-xl mb-2 text-white">${step.title}</h4>
+                    <p class="text-gray-300 leading-relaxed">${step.text}</p>
+                `;
+
+                // Update visual abstraction
+                iconDiv.innerText = step.icon;
+                // Reset classes
+                visualDiv.className = `w-full md:w-1/3 flex justify-center items-center min-h-[250px] rounded-xl border-4 p-4 transition-all duration-500 ${step.borderColor} ${step.bgColor}`;
+
+                // Update buttons
+                btnPrev.disabled = this.currentStep === 0;
+                
+                if (this.currentStep === mechanismSteps.length - 1) {
+                    btnNext.innerText = "已完成解析";
+                    btnNext.disabled = true;
+                    btnNext.classList.add('opacity-50', 'cursor-not-allowed');
+                } else {
+                    btnNext.innerText = "下一步 👉";
+                    btnNext.disabled = false;
+                    btnNext.classList.remove('opacity-50', 'cursor-not-allowed');
+                }
+
+                // Update progress dots
+                for(let i=1; i<=4; i++) {
+                    const dot = document.querySelector(`.dot-${i}`);
+                    if (i <= this.currentStep + 1) {
+                        dot.classList.remove('opacity-50');
+                        dot.classList.add('opacity-100', 'bg-accent');
+                    } else {
+                        dot.classList.add('opacity-50');
+                        dot.classList.remove('opacity-100', 'bg-accent');
+                    }
+                }
+            }
+        };
+    </script>
+</body>
+</html>
